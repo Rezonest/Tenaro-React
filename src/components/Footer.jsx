@@ -1,0 +1,111 @@
+import { Link } from 'react-router-dom';
+import { COMPANY, CONTACT, FOOTER_ABOUT, NAV, SOCIAL, CERTIFICATIONS } from '../data/site';
+import { Rich, useT } from '../i18n';
+import { Clock, MailIcon, MapPin, PhoneIcon, SOCIAL_ICONS, ShieldCheck } from './Icons';
+
+export default function Footer() {
+  const { t } = useT();
+  return (
+    <footer className="site-footer">
+      <div className="container footer__grid">
+        <div className="footer__brand">
+          <Link to="/" className="footer__logo" aria-label={COMPANY.name}>
+            <img src={COMPANY.logo} alt={COMPANY.name} width="150" height="50" loading="lazy" />
+          </Link>
+          <p>{t('company.blurb')}</p>
+          <ul className="footer__certs" aria-label={t('common.certifications')}>
+            {CERTIFICATIONS.map((c) => (
+              <li key={c.code} title={t(c.nameKey)}>
+                <ShieldCheck size={14} /> {c.code}
+              </li>
+            ))}
+          </ul>
+          <ul className="footer__social">
+            {SOCIAL.map((s) => {
+              const Icon = SOCIAL_ICONS[s.name];
+              return (
+                <li key={s.name}>
+                  <a href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label}>
+                    <Icon size={16} />
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+
+        <div className="footer__col">
+          <h2 className="footer__title">{COMPANY.shortName}</h2>
+          <ul className="footer__links">
+            {NAV.map((l) => (
+              <li key={l.to}>
+                <Link to={l.to}>{t(l.labelKey)}</Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="footer__col">
+          <h2 className="footer__title">{t('footer.aboutTitle')}</h2>
+          <ul className="footer__links">
+            {FOOTER_ABOUT.map((l) => (
+              <li key={l.to}>
+                <Link to={l.to}>{t(l.labelKey)}</Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="footer__col footer__col--contact">
+          <h2 className="footer__title">{t('footer.contactTitle')}</h2>
+          <ul className="footer__contact">
+            <li>
+              <MapPin size={18} />
+              <a href={CONTACT.mapLink} target="_blank" rel="noopener noreferrer">
+                {t('footer.address', { address: CONTACT.address })}
+              </a>
+            </li>
+            <li>
+              <PhoneIcon size={18} />
+              <a href={CONTACT.phoneHref}>{CONTACT.phoneDisplay}</a>
+            </li>
+            <li>
+              <MailIcon size={18} />
+              <span>
+                <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+                <br />
+                <a href={`mailto:${CONTACT.internationalEmail}`}>{CONTACT.internationalEmail}</a>
+              </span>
+            </li>
+            <li>
+              <Clock size={18} />
+              <span>
+                {t(CONTACT.hoursKeys[0])}
+                <br />
+                {t(CONTACT.hoursKeys[1])}
+              </span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div className="footer__bottom">
+        <div className="container footer__bottom-inner">
+          <p>
+            <Rich k="footer.copyright" vars={{ name: COMPANY.name }} />
+          </p>
+          <p className="footer__legal">
+            <Link to="/disclaimer">{t('footer.disclaimer')}</Link>
+            <Link to="/privacy-policy">{t('footer.privacy')}</Link>
+            <span>
+              {t('footer.websiteBy')}{' '}
+              <a href="http://www.rezonest.com" target="_blank" rel="noopener noreferrer">
+                Rezonest.com
+              </a>
+            </span>
+          </p>
+        </div>
+      </div>
+    </footer>
+  );
+}

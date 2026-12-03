@@ -1,0 +1,322 @@
+import { useMemo, useState } from 'react';
+import { useLocation } from 'react-router-dom';
+import Reveal from '../components/Reveal';
+import { IconBadge, PageHero } from '../components/ui';
+import { ArrowUpRight, Clock, Globe, MailIcon, MapPin, PhoneIcon, Send } from '../components/Icons';
+import { COMPANY, CONTACT, OFFICE_HOURS, img } from '../data/site';
+import { CONTACT_REGIONS } from '../data/markets';
+import { CONTACT_COUNTRIES, CONTACT_REQUIREMENTS, OFFICE } from '../data/international';
+import { utcOffset } from '../utils/time';
+import { useT } from '../i18n';
+
+const EMPTY = {
+  first: '',
+  last: '',
+  phone: '',
+  email: '',
+  company: '',
+  country: '',
+  requirement: '',
+  topic: 'EPC project enquiry',
+  region: '',
+  message: '',
+};
+// `value` (English) goes into the enquiry email; `key` is the visible, translated label
+const TOPICS = [
+  { value: 'EPC project enquiry', key: 'contact.topic.epc' },
+  { value: 'Procurement & sourcing', key: 'contact.topic.procurement' },
+  { value: 'Trade & supply', key: 'contact.topic.trade' },
+  { value: 'Partnership', key: 'contact.topic.partnership' },
+  { value: 'Careers', key: 'contact.topic.careers' },
+  { value: 'Other', key: 'contact.topic.other' },
+];
+
+// Router state { country } may be an ISO code ('KE') or an English name ('Kenya')
+const matchCountry = (value) => {
+  if (typeof value !== 'string') return '';
+  const v = value.trim().toLowerCase();
+  return CONTACT_COUNTRIES.find((c) => c.code.toLowerCase() === v || c.name.toLowerCase() === v)?.code ?? '';
+};
+
+const LOCALES = { en: 'en-GB', ar: 'ar-u-nu-latn', fr: 'fr-FR' };
+const IST_OFFSET_MIN = 330; // India Standard Time is UTC+5:30 all year (no daylight saving)
+
+/**
+ * Office hours (OFFICE_HOURS, India time) expressed in the visitor's own time zone, for today's date.
+ * dayShift: -1 if opening falls on the previous day locally, +1 if closing falls on the next day.
+ */
+function officeHoursForVisitor(locale) {
+  const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
+  const now = new Date();
+  const ist = new Date(now.getTime() + IST_OFFSET_MIN * 60_000); // shift so UTC fields read as India date
+  const istMidnightUtc = Date.UTC(ist.getUTCFullYear(), ist.getUTCMonth(), ist.getUTCDate()) - IST_OFFSET_MIN * 60_000;
+  const open = new Date(istMidnightUtc + OFFICE_HOURS.open * 60_000);
+  const close = new Date(istMidnightUtc + OFFICE_HOURS.close * 60_000);
+
+  const time = new Intl.DateTimeFormat(locale, { timeZone: tz, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+  const ymd = (d, zone) => new Intl.DateTimeFormat('en-CA', { timeZone: zone, year: 'numeric', month: '2-digit', day: '2-digit' }).format(d);
+  const dayDiff = (d) => Math.round((Date.parse(ymd(d, tz)) - Date.parse(ymd(d, OFFICE_HOURS.timeZone))) / 86_400_000);
+
+  return {
+    tz,
+    offset: utcOffset(now, tz),
+    sameZone: utcOffset(now, tz) === utcOffset(now, OFFICE_HOURS.timeZone),
+    start: time.format(open),
+    end: time.format(close),
+    startShift: dayDiff(open),
+    endShift: dayDiff(close),
+  };
+}
+
+export default function Contact() {
+  const { t, lang } = useT();
+  const { state } = useLocation();
+  // The Global Presence map links here with { region }, other pages may pass { country }, to pre-select fields
+  const [form, setForm] = useState(() => {
+    const region = CONTACT_REGIONS.some((r) => r.id === state?.region) ? state.region : '';
+    return { ...EMPTY, region, country: matchCountry(state?.country) };
+  });
+  const hours = useMemo(() => officeHoursForVisitor(LOCALES[lang] ?? LOCALES.en), [lang]);
+  const [sent, setSent] = useState(false);
+
+  const update = (e) => setForm((f) => ({ ...f, [e.target.name]: e.target.value }));
+
+  // This static React build has no server, so Submit opens the visitor's email app
+  // with the enquiry addressed to info@tenaroglobal.com. Swap this for your own API/form service if needed.
+  const submit = (e) => {
+    e.preventDefault();
+    const subject = `${form.topic}: website enquiry from ${form.first} ${form.last}`.trim();
+    const body = [
+      `Name: ${form.first} ${form.last}`,
+      `Company: ${form.company}`,
+      `Phone Number: ${form.phone}`,
+      `Email: ${form.email}`,
+      `Country: ${CONTACT_COUNTRIES.find((c) => c.code === form.country)?.name ?? 'Not specified'}`,
+      `Requirement: ${CONTACT_REQUIREMENTS.find((r) => r.id === form.requirement)?.name ?? 'Not specified'}`,
+      `Topic: ${form.topic}`,
+      `Region: ${CONTACT_REGIONS.find((r) => r.id === form.region)?.label ?? 'Not specified'}`,
+      '',
+      form.message,
+    ].join('\n');
+    window.location.href = `mailto:${CONTACT.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    setSent(true);
+  };
+
+  return (
+    <>
+      <PageHero
+        title={t('contact.hero.title')}
+        lead={t('contact.hero.lead')}
+        image={img('2026/04/Untitled-design-15.png')}
+        crumbs={[{ label: t('contact.hero.title') }]}
+        compact
+      />
+
+      <section className="section section--soft">
+        <div className="container contact-layout">
+          <Reveal effect="left" className="contact-cards">
+            <h2 style={{ fontSize: 'clamp(26px, 2.6vw, 34px)' }}>{t('contact.cards.title')}</h2>
+            <div className="contact-card">
+              <IconBadge icon={PhoneIcon} />
+              <div>
+                <h3>{t('contact.cards.phone')}</h3>
+                <p>
+                  <a href={CONTACT.phoneHref}>{CONTACT.phoneDisplay}</a>
+                </p>
+              </div>
+            </div>
+            <div className="contact-card">
+              <IconBadge icon={MailIcon} />
+              <div>
+                <h3>{t('contact.cards.email')}</h3>
+                <p>
+                  <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+                </p>
+              </div>
+            </div>
+            <div className="contact-card">
+              <IconBadge icon={Globe} />
+              <div>
+                <h3>{t('contact.cards.international')}</h3>
+                <p>
+                  <a href={`mailto:${CONTACT.internationalEmail}`}>{CONTACT.internationalEmail}</a>
+                </p>
+              </div>
+            </div>
+            <div className="contact-card">
+              <IconBadge icon={Clock} />
+              <div>
+                <h3>{t('contact.cards.hours')}</h3>
+                <ul>
+                  {CONTACT.hoursKeys.map((k) => (
+                    <li key={k}>{t(k)}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+            <div className="contact-card">
+              <IconBadge icon={MapPin} />
+              <div>
+                <h3>{t('contact.cards.office')}</h3>
+                <p>
+                  <a href={CONTACT.mapLink} target="_blank" rel="noopener noreferrer">
+                    {t('contact.cards.address', { address: CONTACT.address })}
+                  </a>
+                </p>
+              </div>
+            </div>
+          </Reveal>
+
+          <Reveal effect="right" className="form-card">
+            <h2>{t('contact.form.title')}</h2>
+            <p>{t('contact.form.required')}</p>
+            <form onSubmit={submit} className="form-grid">
+              <div className="field">
+                <label htmlFor="f-first">
+                  {t('contact.form.first')} <span className="req">*</span>
+                </label>
+                <input id="f-first" name="first" required autoComplete="given-name" value={form.first} onChange={update} />
+              </div>
+              <div className="field">
+                <label htmlFor="f-last">
+                  {t('contact.form.last')} <span className="req">*</span>
+                </label>
+                <input id="f-last" name="last" required autoComplete="family-name" value={form.last} onChange={update} />
+              </div>
+              <div className="field">
+                <label htmlFor="f-phone">
+                  {t('contact.form.phone')} <span className="req">*</span>
+                </label>
+                <input id="f-phone" name="phone" type="tel" inputMode="tel" pattern="[0-9+ ()-]{6,}" required autoComplete="tel" value={form.phone} onChange={update} />
+              </div>
+              <div className="field">
+                <label htmlFor="f-email">
+                  {t('contact.form.email')} <span className="req">*</span>
+                </label>
+                <input id="f-email" name="email" type="email" required autoComplete="email" value={form.email} onChange={update} />
+              </div>
+              <div className="field">
+                <label htmlFor="f-company">{t('contact.form.company')}</label>
+                <input id="f-company" name="company" autoComplete="organization" value={form.company} onChange={update} />
+              </div>
+              <div className="field">
+                <label htmlFor="f-country">
+                  {t('contact.country.label')} <span className="req">*</span>
+                </label>
+                <select id="f-country" name="country" required value={form.country} onChange={update}>
+                  <option value="" disabled>
+                    {t('contact.country.placeholder')}
+                  </option>
+                  {CONTACT_COUNTRIES.map((c) => (
+                    <option key={c.code} value={c.code}>
+                      {c.code === 'other' ? t('contact.country.other') : t(`map.country.${c.code}`)}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div className="field">
+                <label htmlFor="f-requirement">{t('contact.req.label')}</label>
+                <select id="f-requirement" name="requirement" value={form.requirement} onChange={update}>
+                  <option value="">{t('contact.req.placeholder')}</option>
+                  {CONTACT_REQUIREMENTS.map((r) => (
+                    <option key={r.id} value={r.id}>
+                      {t(r.key)}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div className="field">
+                <label htmlFor="f-topic">{t('contact.form.topic')}</label>
+                <select id="f-topic" name="topic" value={form.topic} onChange={update}>
+                  {TOPICS.map((topic) => (
+                    <option key={topic.value} value={topic.value}>
+                      {t(topic.key)}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div className="field">
+                <label htmlFor="f-region">{t('contact.region.label')}</label>
+                <select id="f-region" name="region" value={form.region} onChange={update}>
+                  <option value="">{t('contact.region.placeholder')}</option>
+                  {CONTACT_REGIONS.map((r) => (
+                    <option key={r.id} value={r.id}>
+                      {t(r.key)}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div className="field field--full">
+                <label htmlFor="f-message">{t('contact.form.message')}</label>
+                <textarea id="f-message" name="message" rows={5} placeholder={t('contact.form.messagePlaceholder')} value={form.message} onChange={update} />
+              </div>
+              <div className="field--full form-actions">
+                <button type="submit" className="btn btn--primary">
+                  {t('contact.form.submit')} <Send size={18} />
+                </button>
+                {sent && (
+                  <p className="form-note" role="status">
+                    {/* {email} in the translated sentence is replaced by the mailto link */}
+                    {t('contact.form.sent').split('{email}')[0]}
+                    <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+                    {t('contact.form.sent').split('{email}')[1]}
+                  </p>
+                )}
+              </div>
+            </form>
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="section" style={{ paddingTop: 0, background: 'var(--bg-soft)' }}>
+        <div className="container">
+          <section className="book-call" aria-labelledby="book-call-title">
+            <IconBadge icon={Clock} />
+            <div className="book-call__body">
+              <h2 id="book-call-title">{t('book.title')}</h2>
+              <p>
+                {t('book.officeHours')}{' '}
+                {hours.sameZone ? (
+                  <span>{t('book.sameZone')}</span>
+                ) : (
+                  <>
+                    {t('book.yourTime', { tz: hours.tz.replace(/_/g, ' ') })}{' '}
+                    <strong dir="ltr">
+                      {hours.start}–{hours.end}
+                    </strong>{' '}
+                    <span dir="ltr">({hours.offset})</span>
+                    {hours.startShift < 0 && <> {t('book.prevDay')}</>}
+                    {hours.endShift > 0 && <> {t('book.nextDay')}</>}
+                  </>
+                )}
+              </p>
+              <p className="book-call__note">{t('book.sundayClosed')}</p>
+              {OFFICE.responseTime && <p className="book-call__response">{OFFICE.responseTime}</p>}
+            </div>
+            <div className="book-call__actions">
+              <a href={CONTACT.phoneHref} className="btn btn--primary btn--sm">
+                <PhoneIcon size={16} /> {CONTACT.phoneDisplay}
+              </a>
+              <a
+                href={`mailto:${CONTACT.internationalEmail}?subject=${encodeURIComponent(t('book.mailSubject'))}`}
+                className="btn btn--outline btn--sm"
+              >
+                <MailIcon size={16} /> {t('book.requestCall')}
+              </a>
+            </div>
+          </section>
+          <div className="map-embed">
+            <iframe title={t('contact.map.iframeTitle', { name: COMPANY.name })} src={CONTACT.mapEmbed} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+            <div className="map-embed__card">
+              <strong>{COMPANY.name}</strong>
+              <p>{CONTACT.address}</p>
+              <a href={CONTACT.mapLink} target="_blank" rel="noopener noreferrer" className="text-link">
+                {t('contact.map.directions')} <ArrowUpRight size={16} />
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
