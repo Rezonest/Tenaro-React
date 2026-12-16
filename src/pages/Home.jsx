@@ -21,7 +21,7 @@ import {
   Wrench,
   Zap,
 } from '../components/Icons';
-import { img } from '../data/site';
+import { img, publicUrl } from '../data/site';
 import { Rich, useT } from '../i18n';
 
 // Text lives in src/i18n/<lang>.js; each entry's `id` builds its translation keys.
@@ -42,14 +42,14 @@ const CAPABILITIES = [
 // Real photos (no AI images). Sources and licences: src/data/photoCredits.js (shown on the Disclaimer page).
 // `pos` moves the crop focus where the subject is off-centre.
 const SECTORS = [
-  { id: 'thermal', image: '/images/sectors/thermal-power.jpg' },
-  { id: 'wte', image: '/images/sectors/waste-to-energy.jpg' },
-  { id: 'sugar', image: '/images/sectors/sugar-ethanol.jpg' },
-  { id: 'chem', image: '/images/sectors/chemicals.jpg' },
-  { id: 'heavy', image: '/images/sectors/heavy-engineering.jpg' },
-  { id: 'apc', image: '/images/sectors/air-pollution-control.jpg' },
-  { id: 'water', image: '/images/sectors/water-wastewater.jpg' },
-  { id: 'nuclear', image: '/images/sectors/nuclear-defense.jpg', pos: '30% 50%' },
+  { id: 'thermal', image: publicUrl('/images/sectors/thermal-power.jpg') },
+  { id: 'wte', image: publicUrl('/images/sectors/waste-to-energy.jpg') },
+  { id: 'sugar', image: publicUrl('/images/sectors/sugar-ethanol.jpg') },
+  { id: 'chem', image: publicUrl('/images/sectors/chemicals.jpg') },
+  { id: 'heavy', image: publicUrl('/images/sectors/heavy-engineering.jpg') },
+  { id: 'apc', image: publicUrl('/images/sectors/air-pollution-control.jpg') },
+  { id: 'water', image: publicUrl('/images/sectors/water-wastewater.jpg') },
+  { id: 'nuclear', image: publicUrl('/images/sectors/nuclear-defense.jpg'), pos: '30% 50%' },
 ];
 
 const WHY = [

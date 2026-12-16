@@ -7,9 +7,11 @@ import { WEBP } from './webp';
 // Where a smaller WebP copy exists (listed in webp.js) it is served instead: '/images/Hero.png.webp'.
 // All file names are currently unique; keep them unique when adding images.
 export { UPLOADS };
+export const publicUrl = (path) => `${import.meta.env.BASE_URL}${path.replace(/^\/+/, '')}`;
+
 export const img = (path) => {
   const file = path.split('/').pop();
-  return WEBP.has(file) ? `/images/${file}.webp` : `/images/${file}`;
+  return publicUrl(WEBP.has(file) ? `/images/${file}.webp` : `/images/${file}`);
 };
 
 // Public site address (no trailing slash): used for og:url and the canonical link.
@@ -18,7 +20,7 @@ export const SITE_URL = 'https://tenaroglobal.com';
 
 export const COMPANY = {
   name: 'Tenaro Global EPC Private Limited',
-  logo: '/images/tenaro-logo.png', // 900 × 270, transparent background
+  logo: publicUrl('/images/tenaro-logo.png'), // 900 × 270, transparent background
 };
 
 export const CONTACT = {

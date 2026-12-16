@@ -3,13 +3,13 @@ import { useLocation } from 'react-router-dom';
 import Reveal from '../components/Reveal';
 import { Checklist, CtaBand, IconBadge, PageHero, SectionHead } from '../components/ui';
 import { ChevronLeft, ChevronRight, ClipboardCheck, Compass, Factory, HardHat, Layers, Package, Scale, Ship, Users, Wrench, Zap } from '../components/Icons';
-import { img } from '../data/site';
+import { img, publicUrl } from '../data/site';
 
 // The nine capability verticals of the DEC 2026 company profile. Checklist items are the section headings
 // of each vertical's page in the brochure; pictures are taken from the brochure.
 const VERTICALS = [
   {
-    image: '/images/solutions-01-bim-model.jpg',
+    image: publicUrl('/images/solutions-01-bim-model.jpg'),
     contain: true,
     icon: Compass,
     title: 'Multidisciplinary Engineering, Simulation & BIM',
@@ -25,7 +25,7 @@ const VERTICALS = [
     ],
   },
   {
-    image: '/images/solutions-02-fabricated-parts.jpg',
+    image: publicUrl('/images/solutions-02-fabricated-parts.jpg'),
     contain: true,
     icon: Factory,
     title: 'Heavy Manufacturing & Certified Pressure Equipment and Vessels',
@@ -41,7 +41,7 @@ const VERTICALS = [
     ],
   },
   {
-    image: '/images/vertical-03-epc-waste-to-energy.jpg',
+    image: publicUrl('/images/vertical-03-epc-waste-to-energy.jpg'),
     icon: Layers,
     title: 'Turnkey EPC, Energy, Biofuels & Waste-to-Energy',
     short: 'Turnkey EPC & Energy',
@@ -55,7 +55,7 @@ const VERTICALS = [
     ],
   },
   {
-    image: '/images/vertical-04-civil-erection-rigging.jpg',
+    image: publicUrl('/images/vertical-04-civil-erection-rigging.jpg'),
     icon: HardHat,
     title: 'Civil & Ground Engineering, Heavy Erection & Rigging',
     short: 'Civil & Erection',
@@ -68,7 +68,7 @@ const VERTICALS = [
     ],
   },
   {
-    image: '/images/vertical-05-plant-revamping.jpg',
+    image: publicUrl('/images/vertical-05-plant-revamping.jpg'),
     icon: Wrench,
     title: 'Plant Revamping, Modernisation & Emissions Retrofits',
     short: 'Revamping & Retrofits',
@@ -80,7 +80,7 @@ const VERTICALS = [
     ],
   },
   {
-    image: '/images/vertical-06-operations-maintenance.jpg',
+    image: publicUrl('/images/vertical-06-operations-maintenance.jpg'),
     icon: Zap,
     title: 'Operations, Maintenance & Plant Field Services',
     short: 'O&M & Field Services',
@@ -93,7 +93,7 @@ const VERTICALS = [
     ],
   },
   {
-    image: '/images/solutions-07-air-cargo.jpg',
+    image: publicUrl('/images/solutions-07-air-cargo.jpg'),
     contain: true,
     icon: Package,
     title: 'Strategic Sourcing, Specialty Materials & Project Logistics',
@@ -107,7 +107,7 @@ const VERTICALS = [
     ],
   },
   {
-    image: '/images/vertical-08-quality-ndt.jpg',
+    image: publicUrl('/images/vertical-08-quality-ndt.jpg'),
     icon: ClipboardCheck,
     title: 'Quality Assurance, Third-Party Inspection & NDT',
     short: 'QA, Inspection & NDT',
@@ -119,7 +119,7 @@ const VERTICALS = [
     ],
   },
   {
-    image: '/images/vertical-09-industrial-staffing.jpg',
+    image: publicUrl('/images/vertical-09-industrial-staffing.jpg'),
     icon: Users,
     title: 'Industrial Staffing, Technical Recruitment & Global Deputation',
     short: 'Staffing & Deputation',

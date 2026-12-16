@@ -1,3 +1,5 @@
+import { publicUrl } from './site';
+
 // Third-party photos used on the site, with the credit their licence requires.
 // Shown on the Disclaimer page under "Photo credits". All were resized and cropped for the site.
 // CC BY-SA photos must keep this credit wherever they are used; CC0 photos need none but are listed for the record.
@@ -22,7 +24,7 @@ const LICENCES = {
 /** @type {(PhotoCredit & { licenceUrl: string })[]} */
 export const PHOTO_CREDITS = [
   {
-    file: '/images/sectors/thermal-power.jpg',
+    file: publicUrl('/images/sectors/thermal-power.jpg'),
     usedFor: 'Home — Thermal & Captive Power Generation',
     title: 'ChubuElectricPower Hekinan thermal power plant',
     author: 'Jihara19',
@@ -30,7 +32,7 @@ export const PHOTO_CREDITS = [
     licence: 'CC BY-SA 3.0',
   },
   {
-    file: '/images/sectors/waste-to-energy.jpg',
+    file: publicUrl('/images/sectors/waste-to-energy.jpg'),
     usedFor: 'Home — Waste-to-Energy & Biomass',
     title: 'Javelin Park Energy From Waste Facility',
     author: 'Anthony Parkes',
@@ -38,7 +40,7 @@ export const PHOTO_CREDITS = [
     licence: 'CC BY-SA 2.0',
   },
   {
-    file: '/images/sectors/sugar-ethanol.jpg',
+    file: publicUrl('/images/sectors/sugar-ethanol.jpg'),
     usedFor: 'Home — Sugar Mills & Ethanol Distilleries',
     title: 'Slutsk sugar refinery silo',
     author: 'Wizardist',
@@ -46,21 +48,21 @@ export const PHOTO_CREDITS = [
     licence: 'CC BY-SA 3.0',
   },
   {
-    file: '/images/sectors/chemicals.jpg',
+    file: publicUrl('/images/sectors/chemicals.jpg'),
     usedFor: 'Home — Chemicals & Petrochemicals',
     title: 'Factory structure',
     source: 'https://www.rawpixel.com/image/6037545/factory-structure-free-public-domain-cc0-photo',
     licence: 'CC0',
   },
   {
-    file: '/images/sectors/heavy-engineering.jpg',
+    file: publicUrl('/images/sectors/heavy-engineering.jpg'),
     usedFor: 'Home — Heavy Engineering & Metals',
     title: 'Gerdau St. Paul Steel Mill',
     source: 'https://www.rawpixel.com/image/5964902/gerdau-st-paul-steel-mill-minnesota',
     licence: 'CC0',
   },
   {
-    file: '/images/sectors/air-pollution-control.jpg',
+    file: publicUrl('/images/sectors/air-pollution-control.jpg'),
     usedFor: 'Home — Environmental Air Pollution Control',
     title: 'Electrostatic precipitator in Gdansk',
     author: 'LukaszKatlewa',
@@ -68,7 +70,7 @@ export const PHOTO_CREDITS = [
     licence: 'CC BY-SA 3.0',
   },
   {
-    file: '/images/sectors/water-wastewater.jpg',
+    file: publicUrl('/images/sectors/water-wastewater.jpg'),
     usedFor: 'Home — Industrial Water & Wastewater Infrastructure',
     title: 'Secondary settling tank, Prague Central Wastewater Treatment',
     author: 'Pavel Hrdlička',
@@ -76,7 +78,7 @@ export const PHOTO_CREDITS = [
     licence: 'CC BY-SA 4.0',
   },
   {
-    file: '/images/sectors/nuclear-defense.jpg',
+    file: publicUrl('/images/sectors/nuclear-defense.jpg'),
     usedFor: 'Home — Nuclear & Defense Utilities',
     title: 'Power plant',
     source: 'https://www.rawpixel.com/image/5925350/photo-image-public-domain-free-building',

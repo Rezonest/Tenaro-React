@@ -1,7 +1,7 @@
 import Reveal from '../components/Reveal';
 import { CtaBand, IconBadge, PageHero, SectionHead } from '../components/ui';
 import { Atom, Award, CheckCircle, Droplet, Factory, Flame, Layers, Leaf, Lightbulb, LinkIcon, Refresh, ShieldCheck, Wrench, Zap } from '../components/Icons';
-import { img } from '../data/site';
+import { img, publicUrl } from '../data/site';
 
 const ECOSYSTEM = [
   'Heavy Equipment Manufacturing & Precision Engineering',
@@ -64,11 +64,11 @@ export default function OurLegacy() {
           // Dehu and Tenaro slide in from either side and meet with a flash (once, on load)
           <div className="merge" role="group" aria-label="Dehu Group and Tenaro Global">
             <span className="merge__tile merge__tile--dehu">
-              <img src="/images/dehu-logo.webp" alt="Dehu" width="207" height="96" />
+              <img src={publicUrl('/images/dehu-logo.webp')} alt="Dehu" width="207" height="96" />
             </span>
             <span className="merge__seam" aria-hidden="true" />
             <span className="merge__tile merge__tile--tenaro">
-              <img src="/images/tenaro-wordmark.png" alt="Tenaro" width="600" height="139" />
+              <img src={publicUrl('/images/tenaro-wordmark.png')} alt="Tenaro" width="600" height="139" />
             </span>
           </div>
         }

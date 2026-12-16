@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import Reveal from '../components/Reveal';
 import { CtaBand, PageHero, SectionHead } from '../components/ui';
-import { img } from '../data/site';
+import { img, publicUrl } from '../data/site';
 
 // Group companies, as listed in the "Kasiraj Ganapathy · Group Companies" profile.
 // Each card shows only the logo and the company name. A company listed at more than one location
 // appears once. Logos live in public/images/partners/; a missing logo shows the company's initials.
-const L = (file) => `/images/partners/${file}.png`;
+const L = (file) => publicUrl(`/images/partners/${file}.png`);
 const TENARO = L('tenaro');
 const DEHU = L('dehu');
 const POWERGENT = L('powergent');
