@@ -3839,9 +3839,6 @@ button {
     transform: translateX(-50%);
   }
 }
-[dir='rtl'] .logo-strip__track {
-  animation-direction: reverse;
-}
 @media (max-width: 680px) {
   .logo-strip__copy {
     gap: 36px;
@@ -4192,43 +4189,6 @@ button {
   .primary-nav__foot .lang-switch--menu {
     display: flex;
   }
-}
-
-/* ---------- Right-to-left (Arabic) ---------- */
-/* Mirror directional icons (ArrowRight, ArrowUpRight, ChevronLeft/Right). `scale` composes with the
-   existing hover `transform: translateX(...)`, so hover nudges also point the right way. */
-[dir='rtl'] svg:has(> path[d='M13 6l6 6-6 6']),
-[dir='rtl'] svg:has(> path[d='M8 7h9v9']),
-[dir='rtl'] svg:has(> path[d='m9 18 6-6-6-6']),
-[dir='rtl'] svg:has(> path[d='m15 18-6-6 6-6']) {
-  scale: -1 1;
-}
-/* Mobile drawer slides in from the left in RTL */
-@media (max-width: 1060px) {
-  [dir='rtl'] .primary-nav:not(.is-open) {
-    transform: translateX(-105%);
-  }
-}
-
-/* Arabic typography: IBM Plex Sans Arabic, Latin fonts kept as fallback for numbers and brand names.
-   Letter-spacing breaks Arabic letter joining, so it is reset. */
-html:lang(ar) {
-  --font-head: 'IBM Plex Sans Arabic', 'Archivo', 'Helvetica Neue', Arial, sans-serif;
-  --font-body: 'IBM Plex Sans Arabic', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-}
-/* Elements explicitly in Arabic (the whole page, or e.g. the "العربية" switcher label on an English page) */
-[lang='ar'] {
-  font-family: 'IBM Plex Sans Arabic', var(--font-body);
-}
-:lang(ar) {
-  letter-spacing: normal !important;
-}
-html:lang(ar) h1,
-html:lang(ar) h2,
-html:lang(ar) h3,
-html:lang(ar) h4 {
-  font-stretch: normal;
-  line-height: 1.35;
 }
 
 /* ---------- Performance: keep the Global Presence map cheap ---------- */

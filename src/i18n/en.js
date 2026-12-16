@@ -1,4 +1,4 @@
-// English source strings. Every key here must also exist in ar.js and fr.js.
+// English source strings. Every key here should also exist in es.js.
 // Keys are flat and grouped by area: common, nav, about, cert, hours, header, footer, cta, home, map.
 // Strings may contain {placeholders} (filled by t(key, vars)) and simple <em>/<strong>/<span> tags
 // (rendered only through <Rich k="..." />).

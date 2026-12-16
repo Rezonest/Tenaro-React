@@ -38,7 +38,7 @@ const matchCountry = (value) => {
   return CONTACT_COUNTRIES.find((c) => c.code.toLowerCase() === v || c.name.toLowerCase() === v)?.code ?? '';
 };
 
-const LOCALES = { en: 'en-GB', ar: 'ar-u-nu-latn', fr: 'fr-FR' };
+const LOCALES = { en: 'en-GB', es: 'es-ES' };
 const IST_OFFSET_MIN = 330; // India Standard Time is UTC+5:30 all year (no daylight saving)
 
 /**

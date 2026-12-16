@@ -2,7 +2,7 @@ import { createContext, Fragment, useCallback, useContext, useEffect, useLayoutE
 import en from './en';
 
 // Lightweight i18n, no libraries.
-// - Strings live in flat dictionaries (en.js is the source of truth; ar.js / fr.js mirror its keys).
+// - Strings live in flat dictionaries (en.js is the source of truth; es.js mirrors its keys).
 // - t(key, vars) looks up the active language, falls back to English, then to the key itself.
 // - <Rich k="..." /> renders strings containing whitelisted inline tags (<em>, <strong>, <span>)
 //   as React elements, without dangerouslySetInnerHTML.
@@ -13,15 +13,13 @@ export const DEFAULT_LANGUAGE = 'en';
 
 export const LANGUAGES = {
   en: { label: 'English', dir: 'ltr' },
-  ar: { label: 'العربية', dir: 'rtl' },
-  fr: { label: 'Français', dir: 'ltr' },
+  es: { label: 'Español', dir: 'ltr' },
 };
 
-// English ships with the site; Arabic and French are separate files downloaded only when chosen
+// English ships with the site; Spanish is a separate file downloaded only when chosen
 // (English shows until they arrive, a fraction of a second).
 const LOADERS = {
-  ar: () => import('./ar'),
-  fr: () => import('./fr'),
+  es: () => import('./es'),
 };
 const DICTIONARIES = { en };
 

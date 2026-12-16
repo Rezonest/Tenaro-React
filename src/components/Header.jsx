@@ -4,7 +4,7 @@ import { COMPANY, CONTACT, NAV, SOCIAL } from '../data/site';
 import { LANGUAGES, useT } from '../i18n';
 import { ArrowRight, ChevronDown, CloseIcon, Download, MailIcon, MenuIcon, PhoneIcon, SOCIAL_ICONS } from './Icons';
 
-// English / العربية / Français. Each label is tagged with its own language so screen readers pronounce it correctly.
+// English / Español. Each label is tagged with its own language so screen readers pronounce it correctly.
 function LanguageSwitcher({ className = '' }) {
   const { t, lang, setLanguage } = useT();
   return (
