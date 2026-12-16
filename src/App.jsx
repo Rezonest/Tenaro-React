@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect } from 'react';
-import { Route, Routes, useLocation } from 'react-router-dom';
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import ChatWidget from './components/ChatWidget';
@@ -9,7 +9,6 @@ import { HAS_PROJECTS, SITE_URL } from './data/site';
 
 // Home loads with the first visit; every other page is downloaded only when it is opened,
 // so the first load is smaller. Each lazy page is a separate file in the build.
-const AboutUs = lazy(() => import('./pages/AboutUs'));
 const CompanyProfile = lazy(() => import('./pages/CompanyProfile'));
 const MissionVision = lazy(() => import('./pages/MissionVision'));
 const OurLegacy = lazy(() => import('./pages/OurLegacy'));
@@ -28,7 +27,6 @@ import { useT } from './i18n';
 // Path -> id; the page's title and description are meta.<id>.title / meta.<id>.description in src/i18n.
 const PAGE_META = {
   '/': 'home',
-  '/about-us': 'about',
   '/company-profile': 'companyProfile',
   '/mission-vision': 'missionVision',
   '/our-legacy': 'legacy',
@@ -104,7 +102,8 @@ export default function App() {
         <Suspense fallback={<div style={{ minHeight: "70vh" }} aria-busy="true" />}>
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/about-us" element={<AboutUs />} />
+          {/* The About Us page was removed; old links land on Company Profile */}
+          <Route path="/about-us" element={<Navigate to="/company-profile" replace />} />
           <Route path="/company-profile" element={<CompanyProfile />} />
           <Route path="/mission-vision" element={<MissionVision />} />
           <Route path="/our-legacy" element={<OurLegacy />} />

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { DOT_COLS, DOT_LAT_TOP, DOT_ROWS, DOT_STEP } from '../data/worldDots';
 import { HQ, REGIONS, REGIONAL_VIEW_BOUNDS, REGIONAL_VIEW_REGIONS } from '../data/markets';
@@ -10,7 +10,9 @@ import { ArrowRight, CloseIcon } from './Icons';
 // A dotted world (no network requests, no map library) with trade routes that draw out
 // from the Pune head office, pulses travelling along each route and clickable markers.
 // Choosing a region (filter, marker or list) opens its detail panel; Esc closes it and returns focus.
-// On phones the map can zoom between the world and an India–Middle East–Africa view.
+// On phones the map can zoom between the world and a Europe, Africa & India view.
+// A band of light sweeps west to east across the map, lighting the land and making each Tenaro location
+// flare as it passes (one requestAnimationFrame loop drives beam and markers, so they stay in step).
 
 const W = 1200;
 const LAT_TOP = DOT_LAT_TOP + DOT_STEP / 2;
@@ -25,6 +27,12 @@ const REGIONAL_VB = (() => {
   return [x1, y1, x2 - x1, y2 - y1];
 })();
 const ZOOM_MS = 650;
+
+// Light sweep: time for the beam to cross the visible map, pause between crossings, beam width (map units)
+const SWEEP_MS = 3800;
+const SWEEP_GAP_MS = 2400;
+const BAND = 240;
+const SWEEP_FIRST_DELAY_MS = 2600; // let the routes finish drawing first
 
 const TOTAL = REGIONS.reduce((n, r) => n + r.places.length, 0);
 const DETAILS = Object.fromEntries(REGION_DETAILS.map((d) => [d.region, d]));
@@ -87,7 +95,7 @@ function useAnimatedViewBox(target, instant) {
 
 export default function WorldMap() {
   const { t } = useT();
-  const placeName = (p) => t(`map.country.${p.code}`);
+  const placeName = (p) => (p.city ? `${p.city}, ${t(`map.country.${p.code}`)}` : t(`map.country.${p.code}`));
   const regionName = (id) => t(`map.region.${id}`);
 
   const wrapRef = useRef(null);
@@ -124,16 +132,16 @@ export default function WorldMap() {
 
   const hq = useMemo(() => project(HQ.lon, HQ.lat), []);
 
+  // `i` orders the draw-in animation west to east, so routes appear from left to right
   const routes = useMemo(() => {
-    let i = 0;
-    return REGIONS.flatMap((r) =>
+    const list = REGIONS.flatMap((r) =>
       r.places.map((p) => {
         const to = project(p.lon, p.lat);
-        const route = { ...p, region: r.id, x: to[0], y: to[1], d: arcPath(hq, to), i };
-        i += 1;
-        return route;
+        return { ...p, region: r.id, x: to[0], y: to[1], d: arcPath(hq, to) };
       })
     );
+    const order = [...list].sort((a, b) => a.x - b.x);
+    return list.map((r) => ({ ...r, i: order.indexOf(r) }));
   }, [hq]);
 
   useEffect(() => {
@@ -179,6 +187,40 @@ export default function WorldMap() {
     if (paused) svg.pauseAnimations();
     else svg.unpauseAnimations();
   }, [paused]);
+
+  // Light sweep. Moves two gradients and sets --glow (0–1) on each marker by its distance from the beam.
+  // Writes attributes directly (no React re-render per frame); stops while paused or with reduced motion.
+  const beamRef = useRef(null);
+  const litRef = useRef(null);
+  const hqRef = useRef(null);
+  const vbRef = useRef(vb);
+  useLayoutEffect(() => {
+    vbRef.current = vb;
+  }, [vb]);
+  const sweepClock = useRef(-SWEEP_FIRST_DELAY_MS);
+  useEffect(() => {
+    if (!live || reduced || paused) return undefined;
+    let raf;
+    let last = performance.now();
+    const tick = (now) => {
+      sweepClock.current += now - last;
+      last = now;
+      const clock = sweepClock.current;
+      const [vx, , vw] = vbRef.current;
+      const cycle = clock < 0 ? Infinity : clock % (SWEEP_MS + SWEEP_GAP_MS);
+      // Between crossings the beam waits just off the left edge
+      const x = cycle < SWEEP_MS ? vx - BAND + (cycle / SWEEP_MS) * (vw + 2 * BAND) : vx - 2 * BAND;
+      const tr = `translate(${x.toFixed(1)} 0)`;
+      beamRef.current?.setAttribute('gradientTransform', tr);
+      litRef.current?.setAttribute('gradientTransform', tr);
+      const glowAt = (px) => Math.max(0, 1 - Math.abs(x - px) / (BAND * 0.5)).toFixed(3);
+      routes.forEach((r) => markerRefs.current[r.name]?.style.setProperty('--glow', glowAt(r.x)));
+      hqRef.current?.style.setProperty('--glow', glowAt(hq[0]));
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [live, reduced, paused, routes, hq]);
 
   // Nearest-marker hover for mouse: measured at most once per animation frame
   const hoverFrame = useRef(0);
@@ -312,9 +354,59 @@ export default function WorldMap() {
               <stop offset="0%" stopColor="#7cc4ff" />
               <stop offset="100%" stopColor="#d6ecff" />
             </linearGradient>
+            {/* sweep gradients: centred on x = 0, moved across the map by the sweep loop */}
+            <linearGradient
+              id="wm-beam"
+              ref={beamRef}
+              gradientUnits="userSpaceOnUse"
+              x1={-BAND / 2}
+              y1="0"
+              x2={BAND / 2}
+              y2="0"
+              gradientTransform={`translate(${-2 * BAND} 0)`}
+            >
+              <stop offset="0%" stopColor="#5cb3ff" stopOpacity="0" />
+              <stop offset="50%" stopColor="#7cc4ff" stopOpacity="0.16" />
+              <stop offset="100%" stopColor="#5cb3ff" stopOpacity="0" />
+            </linearGradient>
+            <linearGradient
+              id="wm-lit"
+              ref={litRef}
+              gradientUnits="userSpaceOnUse"
+              x1={-BAND / 2}
+              y1="0"
+              x2={BAND / 2}
+              y2="0"
+              gradientTransform={`translate(${-2 * BAND} 0)`}
+            >
+              <stop offset="0%" stopColor="#5cb3ff" stopOpacity="0" />
+              <stop offset="50%" stopColor="#d6ecff" stopOpacity="1" />
+              <stop offset="100%" stopColor="#5cb3ff" stopOpacity="0" />
+            </linearGradient>
+            {/* fades the light band out towards the top and bottom of the map */}
+            <linearGradient id="wm-beam-fade-g" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#fff" stopOpacity="0" />
+              <stop offset="25%" stopColor="#fff" stopOpacity="1" />
+              <stop offset="75%" stopColor="#fff" stopOpacity="1" />
+              <stop offset="100%" stopColor="#fff" stopOpacity="0" />
+            </linearGradient>
+            <mask id="wm-beam-fade" maskContentUnits="objectBoundingBox">
+              <rect width="1" height="1" fill="url(#wm-beam-fade-g)" />
+            </mask>
+            <radialGradient id="wm-flare">
+              <stop offset="0%" stopColor="#ffffff" stopOpacity="0.95" />
+              <stop offset="35%" stopColor="#9bd4ff" stopOpacity="0.6" />
+              <stop offset="100%" stopColor="#5cb3ff" stopOpacity="0" />
+            </radialGradient>
           </defs>
 
           <path d={dotPath} className="wm__land" />
+          {!reduced && (
+            <g className="wm__sweep" aria-hidden="true">
+              <rect x={vb[0]} y={vb[1]} width={vb[2]} height={vb[3]} fill="url(#wm-beam)" mask="url(#wm-beam-fade)" />
+              <path d={dotPath} className="wm__land-lit" stroke="url(#wm-lit)" />
+            </g>
+          )}
 
           {/* soft light pools under every active location */}
           {routes.map((r) => (
@@ -328,7 +420,9 @@ export default function WorldMap() {
               <path d={r.d} className="wm__arc-glow" pathLength="1" style={{ '--d': `${r.i * 140}ms` }} />
               <path d={r.d} className="wm__arc" pathLength="1" style={{ '--d': `${r.i * 140}ms` }} />
               {live && !reduced && isOn(r) && (
-                <circle r="3.2" className="wm__comet">
+                <circle r="3.2" className="wm__comet" opacity="0">
+                  {/* hidden until its first run, otherwise it waits at the SVG origin (top-left corner) */}
+                  <set attributeName="opacity" to="1" begin={`${1.4 + r.i * 0.14}s`} />
                   <animateMotion dur={`${2.6 + (r.i % 4) * 0.45}s`} begin={`${1.4 + r.i * 0.14}s`} repeatCount="indefinite" path={r.d} keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines="0.45 0 0.55 1" />
                 </circle>
               )}
@@ -370,12 +464,12 @@ export default function WorldMap() {
               ref={(el) => {
                 markerRefs.current[r.name] = el;
               }}
-              className={`wm__marker ${isOn(r) ? '' : 'is-dim'} ${isHot(r) ? 'is-hot' : ''}`}
+              className={`wm__marker wm__marker--${r.kind} ${isOn(r) ? '' : 'is-dim'} ${isHot(r) ? 'is-hot' : ''}`}
               transform={`translate(${r.x.toFixed(1)} ${r.y.toFixed(1)})`}
               style={{ '--d': `${r.i * 140 + 900}ms` }}
               tabIndex={0}
               role="button"
-              aria-label={`${placeName(r)}${r.note ? `, ${r.note}` : ''} (${regionName(r.region)})`}
+              aria-label={`${placeName(r)}, ${r.note} (${regionName(r.region)})`}
               aria-controls={`wm-panel-${r.region}`}
               onClick={(e) => activate(e, r)}
               onKeyDown={(e) => activate(e, r)}
@@ -384,15 +478,22 @@ export default function WorldMap() {
               onFocus={() => setHover(r.name)}
               onBlur={() => setHover(null)}
             >
+              <circle r="22" className="wm__flare" fill="url(#wm-flare)" />
               <circle r="13" className="wm__focus" />
               <circle r="8" className="wm__hit" />
               <circle r="9" className="wm__ring" />
               <circle r="4.2" className="wm__dot" />
+              {r.kind === 'office' && (
+                <text className="wm__brand" y="-14" textAnchor="middle" aria-hidden="true">
+                  TENARO
+                </text>
+              )}
             </g>
           ))}
 
           {/* head office */}
-          <g className="wm__hq" transform={`translate(${hq[0].toFixed(1)} ${hq[1].toFixed(1)})`}>
+          <g className="wm__hq" ref={hqRef} transform={`translate(${hq[0].toFixed(1)} ${hq[1].toFixed(1)})`}>
+            <circle r="34" className="wm__flare" fill="url(#wm-flare)" />
             <circle r="10" className="wm__hq-ring" />
             <circle r="10" className="wm__hq-ring wm__hq-ring--late" />
             <circle r="7.5" className="wm__hq-core" />
@@ -436,11 +537,21 @@ export default function WorldMap() {
       <div className="wm__deck">
         <div className={`wm__card ${region === 'all' ? 'is-open' : ''}`} inert={region !== 'all'}>
           <p className="wm__hint">{t('map.panel.hint')}</p>
+          <ul className="wm__legend">
+            <li>
+              <i className="is-office" aria-hidden="true" />
+              {t('map.legend.office')}
+            </li>
+            <li>
+              <i className="is-partner" aria-hidden="true" />
+              {t('map.legend.partner')}
+            </li>
+          </ul>
           <ul className="wm__places" aria-label={t('map.allLocations')}>
             {routes.map((r) => (
               <li key={`p-${r.name}`}>
                 <button {...listButtonProps(r)} aria-controls={`wm-panel-${r.region}`} onClick={(e) => openRegion(r.region, r.name, e.currentTarget)}>
-                  <i aria-hidden="true" />
+                  <i className={`is-${r.kind}`} aria-hidden="true" />
                   {placeName(r)}
                 </button>
               </li>
@@ -485,10 +596,10 @@ export default function WorldMap() {
                   .map((r) => (
                     <li key={`c-${r.name}`}>
                       <button {...listButtonProps(r)} aria-pressed={picked === r.name} onClick={() => setPicked(r.name)}>
-                        <i aria-hidden="true" />
+                        <i className={`is-${r.kind}`} aria-hidden="true" />
                         <span>
                           {placeName(r)}
-                          {r.note && <small>{t('map.panel.partner', { name: r.note })}</small>}
+                          <small>{t(r.kind === 'office' ? 'map.panel.office' : 'map.panel.partner', { name: r.note })}</small>
                         </span>
                       </button>
                     </li>

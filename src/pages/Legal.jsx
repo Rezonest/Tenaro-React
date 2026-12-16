@@ -1,4 +1,5 @@
 import { PageHero } from '../components/ui';
+import { PHOTO_CREDITS } from '../data/photoCredits';
 
 export function Disclaimer() {
   return (
@@ -18,6 +19,27 @@ export function Disclaimer() {
           RESULT OF THE USE OF THE. YOUR USE OF THE SITE AND YOUR RELIANCE ON ANY INFORMATION ON THE SITE ISSOLELY AT
           YOUR OWN RISK.
         </p>
+
+        <h2 id="photo-credits">Photo credits</h2>
+        <p>
+          Some photographs on this Site are used under Creative Commons licences. They have been resized and cropped
+          for the Site.
+        </p>
+        <ul>
+          {PHOTO_CREDITS.map((c) => (
+            <li key={c.file}>
+              {c.usedFor}: “
+              <a href={c.source} target="_blank" rel="noopener noreferrer">
+                {c.title}
+              </a>
+              ”{c.author ? ` by ${c.author}` : ''},{' '}
+              <a href={c.licenceUrl} target="_blank" rel="noopener noreferrer">
+                {c.licence}
+              </a>
+              .
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
     </>

@@ -7,40 +7,50 @@ import LogoMarquee from '../components/LogoMarquee';
 import { CtaBand, IconBadge, SectionHead } from '../components/ui';
 import {
   ArrowRight,
-  Coins,
+  ClipboardCheck,
+  Compass,
   Factory,
-  Flame,
   Globe,
   HardHat,
   Landmark,
   Layers,
   Package,
-  Scale,
   ShieldCheck,
-  Sun,
   Target,
+  Users,
   Wrench,
   Zap,
 } from '../components/Icons';
-import { COMPANY, CERTIFICATIONS, img } from '../data/site';
+import { img } from '../data/site';
 import { Rich, useT } from '../i18n';
 
 // Text lives in src/i18n/<lang>.js; each entry's `id` builds its translation keys.
 
 const CAPABILITIES = [
-  { id: 'epc', image: img('2026/04/small.png'), icon: Layers },
-  { id: 'engineering', image: img('2026/04/3.png'), icon: Wrench },
-  { id: 'procurement', image: img('2026/04/2.png'), icon: Package },
-  { id: 'construction', image: img('2026/04/3-1.png'), icon: HardHat },
-  { id: 'trade', image: img('2026/04/1-1.png'), icon: Scale },
+// Images are taken from the DEC 2026 company profile brochure, one per vertical.
+  { id: 'eng', image: img('vertical-01-engineering-bim.jpg'), icon: Compass },
+  { id: 'mfg', image: img('vertical-02-heavy-manufacturing.jpg'), icon: Factory },
+  { id: 'epc', image: img('vertical-03-epc-waste-to-energy.jpg'), icon: Layers },
+  { id: 'civil', image: img('vertical-04-civil-erection-rigging.jpg'), icon: HardHat },
+  { id: 'revamp', image: img('vertical-05-plant-revamping.jpg'), icon: Wrench },
+  { id: 'ops', image: img('vertical-06-operations-maintenance.jpg'), icon: Zap },
+  { id: 'sourcing', image: img('vertical-07-sourcing-logistics.jpg'), icon: Package },
+  { id: 'qa', image: img('vertical-08-quality-ndt.jpg'), icon: ClipboardCheck },
+  { id: 'staffing', image: img('vertical-09-industrial-staffing.jpg'), icon: Users },
 ];
 
+// Real photos (no AI images). Sources and licences: src/data/photoCredits.js (shown on the Disclaimer page).
+// `pos` moves the crop focus where the subject is off-centre.
 const SECTORS = [
-  { id: 'energy', image: img('2026/04/solar.png'), icon: Sun },
-  { id: 'oilGas', image: img('2026/04/Untitled-design-15.png'), icon: Flame },
-  { id: 'process', image: img('2026/04/process.png'), icon: Factory },
+  { id: 'thermal', image: '/images/sectors/thermal-power.jpg' },
+  { id: 'wte', image: '/images/sectors/waste-to-energy.jpg' },
+  { id: 'sugar', image: '/images/sectors/sugar-ethanol.jpg' },
+  { id: 'chem', image: '/images/sectors/chemicals.jpg' },
+  { id: 'heavy', image: '/images/sectors/heavy-engineering.jpg' },
+  { id: 'apc', image: '/images/sectors/air-pollution-control.jpg' },
+  { id: 'water', image: '/images/sectors/water-wastewater.jpg' },
+  { id: 'nuclear', image: '/images/sectors/nuclear-defense.jpg', pos: '30% 50%' },
 ];
-const SECTOR_ITEMS = [1, 2, 3, 4];
 
 const WHY = [
   { id: 'agility', icon: Zap },
@@ -48,12 +58,10 @@ const WHY = [
   { id: 'precision', icon: Target },
 ];
 
-// "Why international clients choose Tenaro": every line is taken from existing site copy.
+// "Why international clients choose Tenaro"
 const INTL_WHY = [
   { id: 'heritage', icon: Landmark },
-  { id: 'iso', icon: ShieldCheck },
-  { id: 'lean', icon: Zap },
-  { id: 'sourcing', icon: Coins },
+  { id: 'compliance', icon: ShieldCheck },
 ];
 
 const FACTS = [
@@ -72,9 +80,6 @@ export default function Home() {
         <div className="home-hero__grid" aria-hidden="true" />
 
         <div className="container home-hero__inner">
-          <Reveal as="p" effect="up" className="home-hero__name">
-            <i aria-hidden="true" /> {COMPANY.name}
-          </Reveal>
           <Reveal as="h1" effect="up" delay={80}>
             <Rich k="home.hero.title" />
           </Reveal>
@@ -82,7 +87,7 @@ export default function Home() {
             {t('home.hero.lead')}
           </Reveal>
           <Reveal effect="up" delay={240} className="home-hero__ctas">
-            <Link to="/services" className="btn btn--light">
+            <Link to="/products-solutions" className="btn btn--light">
               {t('home.hero.ctaCapabilities')} <ArrowRight size={18} />
             </Link>
             <Link to="/contact" className="btn btn--ghost-light">
@@ -140,7 +145,7 @@ export default function Home() {
           <SectionHead kicker={t('home.caps.kicker')} title={t('home.caps.title')} lead={t('home.caps.lead')} />
           <div className="caps">
             {CAPABILITIES.map((c, i) => (
-              <Reveal key={c.id} effect="up" delay={(i % 3) * 90} as={Link} to="/services" className="cap-card">
+              <Reveal key={c.id} effect="up" delay={(i % 3) * 90} as={Link} to={`/products-solutions#vertical-${String(i + 1).padStart(2, '0')}`} className="cap-card">
                 <figure className="cap-card__img">
                   <img src={c.image} alt="" loading="lazy" />
                 </figure>
@@ -178,19 +183,10 @@ export default function Home() {
           <SectionHead kicker={t('home.sectors.kicker')} title={t('home.sectors.title')} lead={t('home.sectors.lead')} />
           <div className="sectors">
             {SECTORS.map((s, i) => (
-              <Reveal key={s.id} effect="up" delay={i * 100} as={Link} to="/products-solutions" className="sector-tile">
-                <img src={s.image} alt="" loading="lazy" />
-                <IconBadge icon={s.icon} tone="glass" />
+              <Reveal key={s.id} as="article" effect="up" delay={(i % 4) * 90} className="sector-tile">
+                <img src={s.image} alt="" loading="lazy" style={s.pos ? { objectPosition: s.pos } : undefined} />
                 <h3>{t(`home.sectors.${s.id}.title`)}</h3>
                 <p>{t(`home.sectors.${s.id}.text`)}</p>
-                <ul>
-                  {SECTOR_ITEMS.map((n) => (
-                    <li key={n}>{t(`home.sectors.${s.id}.item${n}`)}</li>
-                  ))}
-                </ul>
-                <span className="cap-card__more">
-                  {t('home.sectors.viewSolutions')} <ArrowRight size={16} />
-                </span>
               </Reveal>
             ))}
           </div>
@@ -226,8 +222,12 @@ export default function Home() {
 
       <section className="section section--soft" style={{ paddingTop: 0 }} aria-labelledby="intl-why-title">
         <div className="container">
-          <SectionHead kicker={t('home.intlWhy.kicker')} title={<span id="intl-why-title">{t('home.intlWhy.title')}</span>} />
-          <ul className="intl-why">
+          <SectionHead
+            className="section-head--wide"
+            kicker={t('home.intlWhy.kicker')}
+            title={<span id="intl-why-title">{t('home.intlWhy.title')}</span>}
+          />
+          <ul className="intl-why intl-why--two">
             {INTL_WHY.map((w, i) => (
               <Reveal as="li" key={w.id} effect="up" delay={i * 80} className="intl-why__item">
                 <IconBadge icon={w.icon} />
@@ -236,28 +236,14 @@ export default function Home() {
               </Reveal>
             ))}
           </ul>
-        </div>
-      </section>
-
-      <section className="section section--soft" style={{ paddingTop: 0 }}>
-        <div className="container">
-          <Reveal effect="up" className="cert-strip">
+          <Reveal effect="up" className="cert-strip cert-strip--compact">
             <div>
               <h2>{t('home.creds.title')}</h2>
               <p>{t('home.creds.text')}</p>
-              <Link to="/certifications" className="text-link">
-                {t('home.creds.link')} <ArrowRight size={18} />
-              </Link>
             </div>
-            <ul className="cert-strip__list">
-              {CERTIFICATIONS.map((c) => (
-                <li key={c.code}>
-                  <ShieldCheck size={26} />
-                  <strong>{c.code}</strong>
-                  <span>{t(c.nameKey)}</span>
-                </li>
-              ))}
-            </ul>
+            <Link to="/certifications" className="text-link">
+              {t('home.creds.link')} <ArrowRight size={18} />
+            </Link>
           </Reveal>
         </div>
       </section>

@@ -8,60 +8,68 @@ export const HQ = { code: 'IN', name: 'Pune, India', lon: 73.82, lat: 18.61 };
 /**
  * @typedef {Object} Place
  * @property {string} code   ISO 3166-1 alpha-2 code (translation key map.country.<code>).
- * @property {string} name   English name; also the stable id for hover/selection state.
+ * @property {string} name   English "City, Country" name; also the stable id for hover/selection state.
+ * @property {string} [city] City shown before the country name (a proper name, not translated). Omit for city-states.
  * @property {number} lon
  * @property {number} lat
- * @property {string} [note] Partner company at this location (a proper name, not translated).
+ * @property {'office' | 'partner'} kind  A Tenaro Global office, or a partner company's office.
+ * @property {string} note   Company at this location (a proper name, not translated).
  */
 
 /**
- * Highlighted countries carried over from the live site, plus the international partner locations.
- * @type {{ id: 'me' | 'af' | 'am' | 'ap', label: string, places: Place[] }[]}
+ * The Tenaro Global network: Tenaro offices and partner hubs, as shown in the DEC 2026 company profile.
+ * Listed west to east within each region; the map also draws its routes west to east.
+ * @type {{ id: 'am' | 'eu' | 'me' | 'af' | 'ap', label: string, places: Place[] }[]}
  */
 export const REGIONS = [
+  {
+    id: 'am',
+    label: 'Americas',
+    places: [
+      { code: 'GT', name: 'Guatemala City, Guatemala', city: 'Guatemala City', lon: -90.51, lat: 14.63, kind: 'partner', note: 'Stratech' },
+      { code: 'US', name: 'Jacksonville, United States', city: 'Jacksonville', lon: -81.66, lat: 30.33, kind: 'office', note: 'Tenaro Global USA LLC' },
+      { code: 'CA', name: 'Toronto, Canada', city: 'Toronto', lon: -79.38, lat: 43.65, kind: 'office', note: 'Tenaro Global Canada Inc' },
+      { code: 'BR', name: 'Brasília, Brazil', city: 'Brasília', lon: -47.88, lat: -15.79, kind: 'office', note: 'Tenaro Global Brazil' },
+    ],
+  },
+  {
+    id: 'eu',
+    label: 'Europe',
+    places: [
+      { code: 'GB', name: 'London, United Kingdom', city: 'London', lon: -0.13, lat: 51.51, kind: 'partner', note: 'Grandspan Engineering & Projects Limited' },
+      { code: 'DE', name: 'Frankfurt, Germany', city: 'Frankfurt', lon: 8.68, lat: 50.11, kind: 'office', note: 'Tenaro Global UG' },
+    ],
+  },
   {
     id: 'me',
     label: 'Middle East',
     places: [
-      { code: 'SA', name: 'Saudi Arabia', lon: 46.7, lat: 24.7 },
-      { code: 'AE', name: 'United Arab Emirates', lon: 55.3, lat: 25.2 },
-      { code: 'OM', name: 'Oman', lon: 58.4, lat: 23.6 },
-      { code: 'YE', name: 'Yemen', lon: 44.2, lat: 15.4 },
+      { code: 'AE', name: 'Dubai, United Arab Emirates', city: 'Dubai', lon: 55.27, lat: 25.2, kind: 'office', note: 'Tenaro Global LLC' },
     ],
   },
   {
     id: 'af',
     label: 'Africa',
     places: [
-      { code: 'NG', name: 'Nigeria', lon: 3.4, lat: 6.5 },
-      { code: 'ET', name: 'Ethiopia', lon: 38.7, lat: 9.0 },
-      { code: 'KE', name: 'Kenya', lon: 36.8, lat: -1.3 },
-      { code: 'TZ', name: 'Tanzania', lon: 39.3, lat: -6.8 },
-      { code: 'MW', name: 'Malawi', lon: 33.8, lat: -14.0 },
-      { code: 'ZM', name: 'Zambia', lon: 28.3, lat: -15.4 },
-      { code: 'ZA', name: 'South Africa', lon: 28.0, lat: -26.2 },
+      { code: 'GH', name: 'Accra, Ghana', city: 'Accra', lon: -0.19, lat: 5.6, kind: 'partner', note: 'Stochos Engineering & Projects Ltd' },
+      { code: 'KE', name: 'Nairobi, Kenya', city: 'Nairobi', lon: 36.82, lat: -1.29, kind: 'partner', note: 'Tekno Vyote Engineering Solutions Limited' },
     ],
-  },
-  {
-    id: 'am',
-    label: 'Americas',
-    places: [{ code: 'US', name: 'United States', lon: -95.4, lat: 29.8 }],
   },
   {
     id: 'ap',
     label: 'Asia-Pacific',
     places: [
-      { code: 'SG', name: 'Singapore', note: 'Fusion EPC Global Pte Ltd', lon: 103.8, lat: 1.35 },
-      { code: 'AU', name: 'Australia', note: 'Apex Projects & Services Pty Ltd', lon: 151.2, lat: -33.9 },
+      { code: 'SG', name: 'Singapore', lon: 103.82, lat: 1.35, kind: 'partner', note: 'Fusion Global EPC Pte Ltd' },
+      { code: 'AU', name: 'Perth, Australia', city: 'Perth', lon: 115.86, lat: -31.95, kind: 'partner', note: 'Apex Projects & Services' },
     ],
   },
 ];
 
-/** Region ids covered by the zoomed "India–Middle East–Africa" map view. */
-export const REGIONAL_VIEW_REGIONS = ['me', 'af'];
+/** Region ids covered by the zoomed "Europe, Africa & India" map view on phones. */
+export const REGIONAL_VIEW_REGIONS = ['eu', 'me', 'af'];
 
 /** Bounds of the zoomed map view, in degrees. */
-export const REGIONAL_VIEW_BOUNDS = { west: -20, east: 92, north: 40, south: -37 };
+export const REGIONAL_VIEW_BOUNDS = { west: -20, east: 92, north: 60, south: -12 };
 
 /** Regions a visitor can pick on the Contact form ('in' and 'other' are not map regions). */
 export const CONTACT_REGIONS = [

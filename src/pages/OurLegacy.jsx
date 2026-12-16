@@ -1,6 +1,6 @@
 import Reveal from '../components/Reveal';
 import { CtaBand, IconBadge, PageHero, SectionHead } from '../components/ui';
-import { CheckCircle, Factory, Leaf, LinkIcon, Award, Lightbulb } from '../components/Icons';
+import { Atom, Award, CheckCircle, Droplet, Factory, Flame, Layers, Leaf, Lightbulb, LinkIcon, Refresh, ShieldCheck, Wrench, Zap } from '../components/Icons';
 import { img } from '../data/site';
 
 const ECOSYSTEM = [
@@ -10,7 +10,19 @@ const ECOSYSTEM = [
   'Industrial Trading, International Logistics & Supply Chain Coordination',
 ];
 
-const SECTORS = ['Utility Power Generation', 'Sugar & Distillery', 'Industrial Water Management', 'Oil & Gas Infrastructure', 'Heavy Process Industries'];
+// Sectors served, each with an icon (shown as a two-column grid)
+const SECTORS = [
+  { label: 'Utility Power Generation', icon: Zap },
+  { label: 'Sugar & Distillery', icon: Leaf },
+  { label: 'Industrial Water Management', icon: Droplet },
+  { label: 'Oil & Gas Infrastructure', icon: Flame },
+  { label: 'Heavy Process Industries', icon: Factory },
+  { label: 'Waste-to-Energy & Biomass', icon: Refresh },
+  { label: 'Chemicals & Petrochemicals', icon: Layers },
+  { label: 'Heavy Engineering & Metals', icon: Wrench },
+  { label: 'Environmental Air Pollution Control', icon: ShieldCheck },
+  { label: 'Nuclear & Defense Utilities', icon: Atom },
+];
 
 const CAPABILITIES = [
   {
@@ -44,10 +56,22 @@ export default function OurLegacy() {
   return (
     <>
       <PageHero
-        title="Building the Future with Combined Expertise."
-        lead="A strategic extension of the international ambitions of the Dehu Group of Companies."
+        title="Tenaro is a strategic extension of the Dehu Group of Companies"
+        lead="Building the Future with Combined Expertise."
         image={img('2026/06/legacy-bg.png')}
-        crumbs={[{ label: 'About Us', to: '/about-us' }, { label: 'Our Legacy' }]}
+        crumbs={[{ label: 'About Us', plain: true }, { label: 'Our Legacy' }]}
+        above={
+          // Dehu and Tenaro slide in from either side and meet with a flash (once, on load)
+          <div className="merge" role="group" aria-label="Dehu Group and Tenaro Global">
+            <span className="merge__tile merge__tile--dehu">
+              <img src="/images/dehu-logo.webp" alt="Dehu" width="207" height="96" />
+            </span>
+            <span className="merge__seam" aria-hidden="true" />
+            <span className="merge__tile merge__tile--tenaro">
+              <img src="/images/tenaro-wordmark.png" alt="Tenaro" width="600" height="139" />
+            </span>
+          </div>
+        }
       />
 
 
@@ -70,7 +94,7 @@ export default function OurLegacy() {
             </p>
           </Reveal>
           <Reveal effect="right">
-            <h2 style={{ fontSize: 'clamp(24px, 2.4vw, 32px)' }}>Leveraging a Diversified B2B Industrial Ecosystem</h2>
+            <SectionHead kicker="The Dehu Group Ecosystem" title="Leveraging a Diversified B2B Industrial Ecosystem" className="section-head--tight" />
             <p>
               Through this foundational synergy, Tenaro seamlessly inherits the operational background of the Dehu Group
               of Companies. Dehu stands as a heavily diversified industrial ecosystem possessing deep capabilities
@@ -83,26 +107,32 @@ export default function OurLegacy() {
                 </li>
               ))}
             </ul>
-            <p>Collectively, this collaborative ecosystem serves mission-critical global sectors including:</p>
-            <ul className="chips">
-              {SECTORS.map((s) => (
-                <li key={s}>{s}</li>
-              ))}
-            </ul>
           </Reveal>
+        </div>
+
+        {/* Sectors served: a full-width row under both columns, so neither column is left with empty space */}
+        <div className="container">
+          <div className="sector-block">
+          <Reveal as="p" effect="up" className="sector-block__intro">
+            Collectively, this collaborative ecosystem serves mission-critical global sectors including:
+          </Reveal>
+          <Reveal as="ul" effect="up" delay={80} className="sector-list">
+            {SECTORS.map(({ label, icon: Icon }) => (
+              <li key={label}>
+                <span className="sector-list__icon" aria-hidden="true">
+                  <Icon size={18} />
+                </span>
+                {label}
+              </li>
+            ))}
+          </Reveal>
+          </div>
         </div>
       </section>
 
       <section className="section section--soft">
         <div className="container">
-          <div className="split split--top" style={{ marginBottom: 'clamp(36px, 4vw, 56px)' }}>
-            <SectionHead kicker="Our Global Growth Platform" title="End-to-End Capabilities" className="section-head--tight" />
-            <Reveal as="p" effect="up" className="lead" style={{ margin: 0 }}>
-              The mission of Tenaro is to serve as the international growth platform for the Dehu Group, leveraging this
-              foundation of engineering excellence, manufacturing strength and project execution capability to pursue
-              large-scale EPC opportunities and develop long-term partnerships across global markets.
-            </Reveal>
-          </div>
+          <SectionHead kicker="Our Global Growth Platform" title="End-to-End Capabilities" />
           <div className="card-grid card-grid--5">
             {CAPABILITIES.map((c, i) => (
               <Reveal key={c.title} effect="up" delay={(i % 3) * 90} className="feature-card">
@@ -112,9 +142,6 @@ export default function OurLegacy() {
               </Reveal>
             ))}
           </div>
-          <Reveal effect="up" className="legacy-diagram" style={{ maxWidth: 520, margin: 'clamp(36px, 4vw, 56px) auto 0' }}>
-            <img src={img('2026/06/Our-Legacy.png')} alt="Dehu Group ecosystem: engineering, manufacturing and logistics" loading="lazy" />
-          </Reveal>
         </div>
       </section>
 

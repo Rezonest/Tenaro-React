@@ -36,10 +36,13 @@ export default function Header() {
   const subRef = useRef(null);
   const topbarRef = useRef(null);
 
-  useEffect(() => {
+  // Close the menus when the page changes (adjusted during render, not in an effect)
+  const [lastPath, setLastPath] = useState(pathname);
+  if (pathname !== lastPath) {
+    setLastPath(pathname);
     setMobileOpen(false);
     setSubOpen(false);
-  }, [pathname]);
+  }
 
   // Read scroll position at most once per frame
   useEffect(() => {
@@ -95,8 +98,7 @@ export default function Header() {
     return () => document.removeEventListener('pointerdown', onDown);
   }, [subOpen]);
 
-  const isParentActive = (item) =>
-    item.children && (pathname === item.to || item.children.some((c) => c.to === pathname));
+  const isParentActive = (item) => item.children?.some((c) => c.to === pathname);
 
   return (
     <header
@@ -139,7 +141,7 @@ export default function Header() {
       <div className="mainbar">
         <div className="container mainbar__inner">
           <Link to="/" className="brand" aria-label={t('header.homeLink', { name: COMPANY.name })}>
-            <img src={COMPANY.logo} alt={COMPANY.name} className="brand__logo" width="600" height="197" />
+            <img src={COMPANY.logo} alt={COMPANY.name} className="brand__logo" width="900" height="270" />
           </Link>
 
           <nav className={`primary-nav ${mobileOpen ? 'is-open' : ''}`} aria-label={t('header.primaryNav')}>
@@ -153,27 +155,24 @@ export default function Header() {
               {NAV.map((item) =>
                 item.children ? (
                   <li
-                    key={item.to}
+                    key={item.id}
                     ref={subRef}
                     className={`has-sub ${subOpen ? 'is-open' : ''}`}
                     onMouseEnter={() => window.matchMedia('(hover: hover)').matches && setSubOpen(true)}
                     onMouseLeave={() => window.matchMedia('(hover: hover)').matches && setSubOpen(false)}
                   >
-                    <div className="has-sub__row">
-                      <NavLink to={item.to} className={() => `nav-link ${isParentActive(item) ? 'active' : ''}`}>
-                        {t(item.labelKey)}
-                      </NavLink>
-                      <button
-                        type="button"
-                        className="sub-toggle"
-                        aria-label={t('header.submenu', { label: t(item.labelKey) })}
-                        aria-expanded={subOpen}
-                        onClick={() => setSubOpen((v) => !v)}
-                      >
-                        <ChevronDown size={16} />
-                      </button>
-                    </div>
-                    <div className="sub-menu">
+                    {/* A menu-only tab: the label itself opens the sub-menu */}
+                    <button
+                      type="button"
+                      className={`nav-link nav-link--menu ${isParentActive(item) ? 'active' : ''}`}
+                      aria-expanded={subOpen}
+                      aria-controls={`sub-${item.id}`}
+                      onClick={() => setSubOpen((v) => !v)}
+                    >
+                      {t(item.labelKey)}
+                      <ChevronDown size={16} aria-hidden="true" />
+                    </button>
+                    <div className="sub-menu" id={`sub-${item.id}`}>
                       <ul>
                         {item.children.map((c) => (
                           <li key={c.to}>
@@ -196,9 +195,9 @@ export default function Header() {
               )}
             </ul>
             <div className="primary-nav__foot">
-              <a href={COMPANY.brochure} target="_blank" rel="noopener noreferrer" className="btn btn--outline">
+              <Link to="/contact#downloads" className="btn btn--outline" onClick={() => setMobileOpen(false)}>
                 <Download size={18} /> {t('common.brochure')}
-              </a>
+              </Link>
               <Link to="/contact" className="btn btn--primary">
                 {t('common.submitEnquiry')} <ArrowRight size={18} />
               </Link>
@@ -210,9 +209,15 @@ export default function Header() {
           </nav>
 
           <div className="mainbar__actions">
-            <a href={COMPANY.brochure} target="_blank" rel="noopener noreferrer" className="btn btn--outline btn--sm">
-              <Download size={16} /> {t('common.brochure')}
-            </a>
+            {/* Opens the Downloads cards on the Contact page */}
+            <Link
+              to="/contact#downloads"
+              className="btn btn--outline btn--sm mainbar__brochure"
+              aria-label={t('common.brochure')}
+              title={t('common.brochure')}
+            >
+              <Download size={16} /> <span className="mainbar__brochure-label">{t('common.brochure')}</span>
+            </Link>
             <Link to="/contact" className="btn btn--primary btn--sm">
               {t('header.enquireNow')}
             </Link>

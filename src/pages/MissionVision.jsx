@@ -1,6 +1,6 @@
 import Reveal from '../components/Reveal';
 import { CtaBand, IconBadge, PageHero, SectionHead } from '../components/ui';
-import { Clock, Coins, Globe, LinkIcon, Refresh, Wrench } from '../components/Icons';
+import { Clock, Globe, LinkIcon, Refresh } from '../components/Icons';
 import { img } from '../data/site';
 
 const MISSION = [
@@ -33,7 +33,7 @@ export default function MissionVision() {
         title="Our Mission & Vision"
         lead="About Tenaro Global EPC Private Limited — what we are building, and how we intend to deliver it."
         image={img('2026/04/Gemini_Generated_Image_xd09c7xd09c7xd09.jpg')}
-        crumbs={[{ label: 'About Us', to: '/about-us' }, { label: 'Our Mission & Vision' }]}
+        crumbs={[{ label: 'About Us', plain: true }, { label: 'Our Mission & Vision' }]}
       />
 
       <section className="section">
@@ -61,25 +61,6 @@ export default function MissionVision() {
               </Reveal>
             ))}
           </div>
-        </div>
-      </section>
-
-      <section className="section section--navy">
-        <div className="container">
-          <SectionHead light align="center" kicker="Our model" title="Engineering and Commerce" lead="Engineering capability on one side, market opportunity on the other — Tenaro is the bridge." />
-          <Reveal effect="zoom" className="bridge">
-            <div className="bridge__node">
-              <IconBadge icon={Wrench} tone="glass" />
-              <h3>Engineering</h3>
-              <p>Design, execution and technical discipline</p>
-            </div>
-            <span className="bridge__link" aria-hidden="true" />
-            <div className="bridge__node">
-              <IconBadge icon={Coins} tone="glass" />
-              <h3>Commerce</h3>
-              <p>Sourcing, trade and commercial clarity</p>
-            </div>
-          </Reveal>
         </div>
       </section>
 
