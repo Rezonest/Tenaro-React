@@ -19,7 +19,7 @@ const en = {
   'nav.products': 'Products & Solutions',
   'nav.services': 'Services',
   'nav.career': 'Career',
-  'nav.contact': 'Contact us',
+  'nav.contact': 'Contact Us',
 
   // ---- About Us sub-menu ----
   'about.companyProfile': 'Company Profile',
@@ -40,7 +40,7 @@ const en = {
   'globalPresence.title': 'A Truly <span>Global Engineering Network</span>',
   'globalPresence.lead':
     'A worldwide network delivering engineering excellence across key markets. Click any pin to see the companies in that location.',
-  'globalPresence.pinLabel': '{location} - show companies',
+  'globalPresence.pinLabel': '{location}: show companies',
   'globalPresence.close': 'Close',
   'meta.globalPresence.title': 'Our Global Presence',
   'meta.globalPresence.description': 'A worldwide network delivering engineering excellence across key markets.',
@@ -52,7 +52,7 @@ const en = {
 
   // ---- Office hours ----
   'hours.weekdays': 'Monday – Saturday: 9:00 AM – 6:00 PM',
-  'hours.sunday': 'Sunday — Closed',
+  'hours.sunday': 'Sunday: Closed',
   'hours.timezone': 'Time Zone: IST (UTC+5:30)',
   'hours.short': 'Mon – Sat · 9:00 AM – 6:00 PM IST',
 
@@ -69,7 +69,7 @@ const en = {
 
   // ---- Footer ----
   'footer.aboutTitle': 'About Us',
-  'footer.contactTitle': 'Contact us',
+  'footer.contactTitle': 'Contact Us',
   'footer.address': '{address}, India.',
   'footer.copyright': '© Copyright <strong>{name}</strong> 2026. All rights reserved.',
   'footer.disclaimer': 'Disclaimer',
@@ -83,31 +83,21 @@ const en = {
   // ---- Home: hero ----
   'home.hero.title': 'From concept to commissioning, with <em>speed, precision and clarity.</em>',
   'home.hero.lead':
-    'A multi-sector Engineering, Procurement and Construction company delivering efficient project execution and strategic trade solutions across global markets.',
+    'We are a multi-sector Engineering, Procurement and Construction company delivering efficient project execution and strategic trade solutions across global markets.',
   'home.hero.ctaCapabilities': 'Explore Our Capabilities',
 
   // ---- Home: key facts under the hero ----
   'home.facts.est.title': 'Est. 2026',
-  'home.facts.est.text': 'Backed by the Dehu Group',
-  'home.facts.iso.title': 'ISO 9001 · 14001 · 45001',
-  'home.facts.iso.text': 'Certified management systems',
-  'home.facts.reach.title': 'India · Middle East · Africa',
-  'home.facts.reach.text': 'Cross-border execution',
-  'home.facts.partners.title': '23 partner companies',
-  'home.facts.partners.text': 'Domestic, international & associates',
+  'home.facts.est.text': 'Supported by the Dehu Group',
+  'home.facts.reach.title': 'Presence across 11 global locations',
 
   // ---- Home: who we are ----
-  'home.intro.kicker': 'Who we are',
-  'home.intro.title': 'Engineering discipline, commercial intelligence.',
+  'home.intro.title': 'We take projects from concept to commissioning.',
   'home.intro.statement':
-    'Tenaro Global EPC Private Limited is a <span>multi-sector Engineering, Procurement and Construction</span> company focused on delivering efficient project execution and strategic trade solutions across global markets.',
-  'home.intro.lead':
-    'We combine engineering discipline with commercial intelligence to move projects from concept to commissioning with speed, precision and clarity.',
+    'Focused on delivering efficient project execution and strategic trade solutions across global markets.',
   'home.intro.linkProfile': 'Company Profile',
   'home.intro.linkLegacy': 'Our Legacy',
   'home.intro.imageAlt': 'Tenaro Global site team at an industrial plant',
-  'home.intro.badgeTitle': 'A strategic extension of the Dehu Group',
-  'home.intro.badgeText': 'Decades of engineering heritage',
 
   // ---- Home: key capabilities ----
   'home.caps.kicker': 'What we do',
@@ -119,7 +109,7 @@ const en = {
     'End-to-end delivery from design to commissioning, ensuring cost control, schedule adherence and quality assurance.',
   'home.caps.engineering.title': 'Engineering Services',
   'home.caps.engineering.text':
-    'Technical design optimization, system integration and project planning aligned to real-world execution challenges.',
+    'Technical design optimization, system integration and project planning aligned with real-world execution challenges.',
   'home.caps.procurement.title': 'Procurement and Global Sourcing',
   'home.caps.procurement.text':
     'Strategic sourcing of equipment, materials and systems, leveraging global supplier networks and cost advantages.',
@@ -140,7 +130,7 @@ const en = {
   'home.sectors.kicker': 'Sectors we serve',
   'home.sectors.title': 'Sector-focused solutions',
   'home.sectors.lead':
-    'EPC contracting, procurement and global supply solutions across energy, oil and gas and process industries.',
+    'EPC contracting, procurement and global supply solutions across the energy, oil and gas, and process industries.',
   'home.sectors.viewSolutions': 'View solutions',
   'home.sectors.energy.title': 'Energy',
   'home.sectors.energy.text': 'Renewable and conventional — support for solar, wind and thermal power projects.',
@@ -385,7 +375,7 @@ const en = {
     'A strong and reliable industrial ecosystem of manufacturing partners, engineering collaborators and supplier networks across India and international markets.',
   'meta.products.title': 'Products & Solutions',
   'meta.products.description':
-    'Sector-focused solutions across energy, oil and gas and process industries through a combination of EPC contracting, procurement and global supply solutions.',
+    'Sector-focused solutions across the energy, oil and gas, and process industries through a combination of EPC contracting, procurement and global supply solutions.',
   'meta.services.title': 'Services',
   'meta.services.description':
     'A comprehensive suite of engineering and commercial services designed to navigate the complexities of modern industrial projects.',
@@ -407,7 +397,7 @@ const en = {
   // ---- Contact: book a call ----
   'book.title': 'Book a call',
   'book.officeHours': 'Our office hours are Monday to Saturday, 09:00–18:00 India time (IST).',
-  'book.yourTime': 'In your time zone ({tz}) that is',
+  'book.yourTime': 'In your time zone ({tz}), that is',
   'book.sameZone': 'That matches your local time.',
   'book.prevDay': '(starting the previous day for you)',
   'book.nextDay': '(ending the next day for you)',

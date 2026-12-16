@@ -109,9 +109,9 @@ export default function AboutUs() {
               </div>
               <blockquote>
                 <p>
-                  “In the world of EPC, precision is not a luxury, but a necessity. Tenaro believes that trust is
+                  “In the world of EPC, precision is not a luxury but a necessity. Tenaro believes that trust is
                   generated only through a combination of competence and speed. We don’t just build EPC projects around
-                  the world, we build the trust that sustains global industry.”
+                  the world; we build the trust that sustains global industry.”
                 </p>
                 <cite>
                   <span>

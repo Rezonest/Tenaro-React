@@ -57,7 +57,7 @@ export default function ProductsSolutions() {
     <>
       <PageHero
         title="Products and Solutions"
-        lead="Sector-focused solutions across energy, oil and gas and process industries through a combination of EPC contracting, procurement and global supply solutions."
+        lead="Sector-focused solutions across the energy, oil and gas, and process industries through a combination of EPC contracting, procurement and global supply solutions."
         image={img('2026/04/ps1-1.png')}
         crumbs={[{ label: 'Products & Solutions' }]}
       />

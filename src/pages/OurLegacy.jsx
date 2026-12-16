@@ -58,7 +58,7 @@ export default function OurLegacy() {
             <p className="lead">
               Tenaro Global EPC Private Limited was established as a definitive, strategic extension of the international
               business development activities originally engineered within Dehu Engineering (India) Private Limited.
-              Driven by the next-generation family leadership, the transition marks an evolution from localized
+              Driven by next-generation family leadership, the transition marks an evolution from localized
               industrial execution to global scale.
             </p>
             <p>

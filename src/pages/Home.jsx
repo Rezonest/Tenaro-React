@@ -7,7 +7,6 @@ import LogoMarquee from '../components/LogoMarquee';
 import { CtaBand, IconBadge, SectionHead } from '../components/ui';
 import {
   ArrowRight,
-  Award,
   Coins,
   Factory,
   Flame,
@@ -20,7 +19,6 @@ import {
   ShieldCheck,
   Sun,
   Target,
-  Users,
   Wrench,
   Zap,
 } from '../components/Icons';
@@ -60,9 +58,7 @@ const INTL_WHY = [
 
 const FACTS = [
   { id: 'est', icon: Landmark },
-  { id: 'iso', icon: ShieldCheck },
-  { id: 'reach', icon: Globe },
-  { id: 'partners', icon: Users },
+  { id: 'reach', icon: Globe, single: true },
 ];
 
 export default function Home() {
@@ -106,7 +102,7 @@ export default function Home() {
                 <f.icon size={26} />
                 <span>
                   <strong>{t(`home.facts.${f.id}.title`)}</strong>
-                  <span>{t(`home.facts.${f.id}.text`)}</span>
+                  {!f.single && <span>{t(`home.facts.${f.id}.text`)}</span>}
                 </span>
               </li>
             ))}
@@ -120,11 +116,10 @@ export default function Home() {
       <section className="section">
         <div className="container intro">
           <Reveal effect="left">
-            <SectionHead kicker={t('home.intro.kicker')} title={t('home.intro.title')} className="section-head--tight" />
+            <SectionHead title={t('home.intro.title')} className="section-head--tight" />
             <p className="intro__statement">
               <Rich k="home.intro.statement" />
             </p>
-            <p className="lead">{t('home.intro.lead')}</p>
             <div className="intro__links">
               <Link to="/company-profile" className="text-link">
                 {t('home.intro.linkProfile')} <ArrowRight size={18} />
@@ -136,13 +131,6 @@ export default function Home() {
           </Reveal>
           <Reveal effect="right" className="intro__media">
             <img src={img('2026/04/ab-1.png')} alt={t('home.intro.imageAlt')} loading="lazy" />
-            <div className="intro__badge">
-              <IconBadge icon={Award} tone="solid" />
-              <span>
-                <strong>{t('home.intro.badgeTitle')}</strong>
-                <span>{t('home.intro.badgeText')}</span>
-              </span>
-            </div>
           </Reveal>
         </div>
       </section>

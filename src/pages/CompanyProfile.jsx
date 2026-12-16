@@ -37,7 +37,7 @@ export default function CompanyProfile() {
               focused on project execution, global procurement and trade-driven solutions across international markets.
             </p>
             <p>
-              The company has been established with a clear intent to build a structured and execution-focused EPC
+              The company was established with a clear intent to build a structured and execution-focused EPC
               platform that combines engineering understanding with commercial awareness.
             </p>
           </Reveal>

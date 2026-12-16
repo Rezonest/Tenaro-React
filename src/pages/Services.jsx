@@ -105,7 +105,7 @@ const SERVICES = [
       <>
         Site execution is where the plan meets the ground. Tenaro’s construction management team prioritises ground
         mobilisation, safety and the schedule. We deploy agile on-ground coordination to manage labour, machinery and
-        logistics resources. Our goal is a Zero Accident workplace and a construct that meets every structural
+        logistics resources. Our goal is a zero-accident workplace and a build that meets every structural
         objective.
       </>
     ),
@@ -175,7 +175,7 @@ export default function Services() {
         <div className="container">
           <Reveal as="p" effect="up" className="statement" style={{ fontSize: 'clamp(19px, 1.9vw, 24px)', color: 'var(--ink)', lineHeight: 1.55 }}>
             <strong>Tenaro Global</strong> provides a comprehensive suite of engineering and commercial services designed
-            to navigate the complexities of modern industrial projects. From the initial blueprint to the final
+            to navigate the complexities of modern industrial projects. From the initial blueprint to final
             commissioning, we provide a unified framework that ensures cost efficiency, safety and global standards of
             excellence.
           </Reveal>

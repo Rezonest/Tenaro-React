@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import Reveal from '../components/Reveal';
 import { IconBadge, PageHero } from '../components/ui';
-import { ArrowUpRight, Clock, Globe, MailIcon, MapPin, PhoneIcon, Send } from '../components/Icons';
+import { ArrowUpRight, Clock, MailIcon, MapPin, PhoneIcon, Send } from '../components/Icons';
 import { COMPANY, CONTACT, OFFICE_HOURS, img } from '../data/site';
 import { CONTACT_REGIONS } from '../data/markets';
 import { CONTACT_COUNTRIES, CONTACT_REQUIREMENTS, OFFICE } from '../data/international';
@@ -129,18 +129,13 @@ export default function Contact() {
               <IconBadge icon={MailIcon} />
               <div>
                 <h3>{t('contact.cards.email')}</h3>
-                <p>
-                  <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
-                </p>
-              </div>
-            </div>
-            <div className="contact-card">
-              <IconBadge icon={Globe} />
-              <div>
-                <h3>{t('contact.cards.international')}</h3>
-                <p>
-                  <a href={`mailto:${CONTACT.internationalEmail}`}>{CONTACT.internationalEmail}</a>
-                </p>
+                <ul>
+                  {[CONTACT.internationalEmail, CONTACT.businessEmail, CONTACT.email].map((mail) => (
+                    <li key={mail}>
+                      <a href={`mailto:${mail}`}>{mail}</a>
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
             <div className="contact-card">
@@ -298,7 +293,7 @@ export default function Contact() {
                 <PhoneIcon size={16} /> {CONTACT.phoneDisplay}
               </a>
               <a
-                href={`mailto:${CONTACT.internationalEmail}?subject=${encodeURIComponent(t('book.mailSubject'))}`}
+                href={`mailto:${CONTACT.mdEmail},${CONTACT.businessEmail}?subject=${encodeURIComponent(t('book.mailSubject'))}`}
                 className="btn btn--outline btn--sm"
               >
                 <MailIcon size={16} /> {t('book.requestCall')}

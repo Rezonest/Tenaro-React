@@ -82,31 +82,21 @@ const es = {
   // ---- Home: hero ----
   'home.hero.title': 'Del concepto a la puesta en marcha, con <em>rapidez, precisión y claridad.</em>',
   'home.hero.lead':
-    'Una empresa multisectorial de Ingeniería, Compras y Construcción que ofrece una ejecución eficiente de proyectos y soluciones comerciales estratégicas en los mercados globales.',
+    'Somos una empresa multisectorial de Ingeniería, Compras y Construcción que ofrece una ejecución eficiente de proyectos y soluciones comerciales estratégicas en los mercados globales.',
   'home.hero.ctaCapabilities': 'Descubra nuestras capacidades',
 
   // ---- Home: key facts under the hero ----
   'home.facts.est.title': 'Fundada en 2026',
-  'home.facts.est.text': 'Respaldada por el Grupo Dehu',
-  'home.facts.iso.title': 'ISO 9001 · 14001 · 45001',
-  'home.facts.iso.text': 'Sistemas de gestión certificados',
-  'home.facts.reach.title': 'India · Oriente Medio · África',
-  'home.facts.reach.text': 'Ejecución transfronteriza',
-  'home.facts.partners.title': '23 empresas asociadas',
-  'home.facts.partners.text': 'Nacionales, internacionales y asociadas',
+  'home.facts.est.text': 'Con el apoyo del Grupo Dehu',
+  'home.facts.reach.title': 'Presencia en 11 ubicaciones globales',
 
   // ---- Home: who we are ----
-  'home.intro.kicker': 'Quiénes somos',
-  'home.intro.title': 'Disciplina de ingeniería, inteligencia comercial.',
+  'home.intro.title': 'Llevamos los proyectos del concepto a la puesta en marcha.',
   'home.intro.statement':
-    'Tenaro Global EPC Private Limited es una empresa <span>multisectorial de Ingeniería, Compras y Construcción</span> centrada en ofrecer una ejecución eficiente de proyectos y soluciones comerciales estratégicas en los mercados globales.',
-  'home.intro.lead':
-    'Combinamos la disciplina de la ingeniería con la inteligencia comercial para llevar los proyectos del concepto a la puesta en marcha con rapidez, precisión y claridad.',
+    'Centrados en ofrecer una ejecución eficiente de proyectos y soluciones comerciales estratégicas en los mercados globales.',
   'home.intro.linkProfile': 'Perfil de la empresa',
   'home.intro.linkLegacy': 'Nuestro legado',
   'home.intro.imageAlt': 'Equipo de obra de Tenaro Global en una planta industrial',
-  'home.intro.badgeTitle': 'Una extensión estratégica del Grupo Dehu',
-  'home.intro.badgeText': 'Décadas de tradición en ingeniería',
 
   // ---- Home: key capabilities ----
   'home.caps.kicker': 'Qué hacemos',

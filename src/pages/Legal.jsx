@@ -7,10 +7,10 @@ export function Disclaimer() {
     <section className="legal">
       <div className="container legal__inner">
         <p>
-          The information provided by Tenaro Global EPC Private Limited (“we, “us”, or “our”) on{' '}
+          The information provided by Tenaro Global EPC Private Limited (“we”, “us” or “our”) on{' '}
           <a href="https://tenaroglobal.com/" target="_blank" rel="noopener noreferrer">https://tenaroglobal.com/</a> (the
-          “Site”) is for general informational purposes only. All information on the Site is provided in good faith,
-          however we make no representation or warranty of any kind, express or implied, regarding the accuracy,
+          “Site”) is for general informational purposes only. All information on the Site is provided in good faith;
+          however, we make no representation or warranty of any kind, express or implied, regarding the accuracy,
           adequacy, validity, reliability, availability, or completeness of any information on the Site.
         </p>
         <p>
@@ -56,9 +56,9 @@ export function PrivacyPolicy() {
 
         <p>
           <strong>Last updated April 13, 2026</strong> This privacy notice for Tenaro Global EPC Private Limited
-          (‘<strong>Company</strong>‘, ‘<strong>we</strong>‘, ‘<strong>us</strong>‘, or ‘<strong>our</strong>‘),
-          describes how and why we might collect, store, use and/or share (‘<strong>process</strong>‘) your information
-          when you use our services (‘<strong>Services</strong>‘), such as when you:
+          (‘<strong>Company</strong>’, ‘<strong>we</strong>’, ‘<strong>us</strong>’ or ‘<strong>our</strong>’)
+          describes how and why we might collect, store, use and/or share (‘<strong>process</strong>’) your information
+          when you use our services (‘<strong>Services</strong>’), such as when you:
         </p>
         <ul className="square">
           <li>
@@ -174,8 +174,8 @@ export function PrivacyPolicy() {
           <li>
             <strong>To send you marketing and promotional communications. </strong>We may process the personal
             information you send to us for our marketing purposes, if this is in accordance with your marketing
-            preferences. You can opt out of our marketing emails at any time. For more information, see ‘
-            <a href="#privacyrights">WHAT ARE YOUR PRIVACY RIGHTS?</a>‘ below).
+            preferences. You can opt out of our marketing emails at any time. For more information, see{' '}
+            ‘<a href="#privacyrights">WHAT ARE YOUR PRIVACY RIGHTS?</a>’ below.
           </li>
         </ul>
 
@@ -223,7 +223,7 @@ export function PrivacyPolicy() {
         <p>
           We have implemented appropriate and reasonable technical and organisational security measures designed to
           protect the security of any personal information we process. However, despite our safeguards and efforts to
-          secure your information, no electronic transmission over the Internet or information storage technology can be
+          secure your information, no electronic transmission over the internet or information storage technology can be
           guaranteed to be 100% secure, so we cannot promise or guarantee that hackers, cybercriminals, or other
           unauthorised third parties will not be able to defeat our security and improperly collect, access, steal, or
           modify your information. Although we will do our best to protect your personal information, transmission of
@@ -255,7 +255,7 @@ export function PrivacyPolicy() {
         <p>
           <strong>Withdrawing your consent:</strong> If we are relying on your consent to process your personal
           information, which may be express and/or implied consent depending on the applicable law, you have the right
-          to withdraw your consent at any time. You can withdraw your consent at any time by contacting us by using the
+          to withdraw your consent at any time. You can withdraw your consent at any time by contacting us using the
           contact details provided in the section <a href="#contact">‘HOW CAN YOU CONTACT US ABOUT THIS NOTICE?’</a>{' '}
           below. However, please note that this will not affect the lawfulness of the processing before its withdrawal
           nor, when applicable law allows, will it affect the processing of your personal information conducted in
@@ -265,13 +265,13 @@ export function PrivacyPolicy() {
           <strong>Opting out of marketing and promotional communications: </strong>You can unsubscribe from our
           marketing and promotional communications at any time by clicking on the unsubscribe link in the emails that we
           send, or by contacting us using the details provided in the section{' '}
-          <a href="#contact">‘HOW CAN YOU CONTACT US ABOUT THIS NOTICE?</a>‘ below. You will then be removed from the
+          <a href="#contact">‘HOW CAN YOU CONTACT US ABOUT THIS NOTICE?</a>’ below. You will then be removed from the
           marketing lists. However, we may still communicate with you — for example, to send you service-related
           messages that are necessary for the administration and use of your account, to respond to service requests,
           or for other non-marketing purposes.
         </p>
         <p>
-          <strong>Cookies and similar technologies:</strong> Most Web browsers are set to accept cookies by default. If
+          <strong>Cookies and similar technologies:</strong> Most web browsers are set to accept cookies by default. If
           you prefer, you can usually choose to set your browser to remove cookies and to reject cookies. If you choose
           to remove cookies or reject cookies, this could affect certain features or services of our Services. You may
           also <a href="http://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer">opt out of interest-based advertising by advertisers</a>{' '}
@@ -283,7 +283,7 @@ export function PrivacyPolicy() {
         <p>
           Most web browsers and some mobile operating systems and mobile applications include a Do-Not-Track (‘DNT’)
           feature or setting you can activate to signal your privacy preference not to have data about your online
-          browsing activities monitored and collected. At this stage no uniform technology standard for recognising and
+          browsing activities monitored and collected. At this stage, no uniform technology standard for recognising and
           implementing DNT signals has been finalised. As such, we do not currently respond to DNT browser signals or any
           other mechanism that automatically communicates your choice not to be tracked online. If a standard for online
           tracking is adopted that we must follow in the future, we will inform you about that practice in a revised
@@ -293,13 +293,13 @@ export function PrivacyPolicy() {
         <h4 id="caresidents">10. DO CALIFORNIA RESIDENTS HAVE SPECIFIC PRIVACY RIGHTS?</h4>
         <InShort>Yes, if you are a resident of California, you are granted specific rights regarding access to your personal information.</InShort>
         <p>
-          California Civil Code Section 1798.83, also known as the ‘Shine The Light’ law, permits our users who are
+          California Civil Code Section 1798.83, also known as the ‘Shine the Light’ law, permits our users who are
           California residents to request and obtain from us, once a year and free of charge, information about
           categories of personal information (if any) we disclosed to third parties for direct marketing purposes and
           the names and addresses of all third parties with which we shared personal information in the immediately
           preceding calendar year. If you are a California resident and would like to make such a request, please submit
           your request in writing to us using the contact information provided below. If you are under 18 years of age,
-          reside in California, and have a registered account with Services, you have the right to request removal of
+          reside in California, and have a registered account with the Services, you have the right to request removal of
           unwanted data that you publicly post on the Services. To request removal of such data, please contact us using
           the contact information provided below and include the email address associated with your account and a
           statement that you reside in California. We will make sure the data is not publicly displayed on the Services,
@@ -319,9 +319,9 @@ export function PrivacyPolicy() {
 
         <h4 id="contact">12. HOW CAN YOU CONTACT US ABOUT THIS NOTICE?</h4>
         <p>
-          If you have questions or comments about this notice, you may email us at Businessdevelopment@dehu.in or by
-          post to: Tenaro Global EPC Private Limited Gera’s Imperium Gateway, C Tower, C-346, Nashik Phata Metro, behind
-          Bhosari Metro Station, Bhosari, Pune, Maharashtra 411034 __________ India
+          If you have questions or comments about this notice, you may email us at Businessdevelopment@dehu.in or write
+          to us at: Tenaro Global EPC Private Limited, Gera’s Imperium Gateway, C Tower, C-346, Nashik Phata Metro, behind
+          Bhosari Metro Station, Bhosari, Pune, Maharashtra 411034, India.
         </p>
 
         <h4 id="request">13. HOW CAN YOU REVIEW, UPDATE, OR DELETE THE DATA WE COLLECT FROM YOU?</h4>

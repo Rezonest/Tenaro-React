@@ -33,6 +33,8 @@ export const CONTACT = {
   phoneHref: 'tel:+919096309116',
   email: 'info@tenaroglobal.com',
   internationalEmail: 'international.business@tenaroglobal.com',
+  businessEmail: 'business@tenaroglobal.com',
+  mdEmail: 'md@tenaroglobal.com',
   hrEmail: 'hr@tenaroglobal.com',
   address:
     'Gera’s Imperium Gateway, C Tower, C-346, Nashik Phata Metro, Bhosari, Pune, Maharashtra 411034',

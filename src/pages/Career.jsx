@@ -129,7 +129,7 @@ export default function Career() {
           <Reveal effect="left">
             <SectionHead kicker="Life at Tenaro" title="More Than Just Engineering." className="section-head--tight" />
             <p className="lead">
-              Life at Tenaro is about collaboration. We celebrate milestones, encourage ‘First-Principles’ thinking and
+              Life at Tenaro is about collaboration. We celebrate milestones, encourage first-principles thinking and
               ensure a healthy work-life balance. Whether it’s a site celebration or a technical brainstorming session,
               you are part of a family.
             </p>
@@ -161,7 +161,7 @@ export default function Career() {
             <Reveal effect="left" className="training-card">
               <img src={img('2026/04/c3.jpg')} alt="" loading="lazy" />
               <h3>For Freshers</h3>
-              <p>3-month structured internship covering P&amp;IDs, project planning and site coordination.</p>
+              <p>A three-month structured internship covering P&amp;IDs, project planning and site coordination.</p>
             </Reveal>
             <Reveal effect="right" className="training-card">
               <img src={img('2026/04/c5.jpg')} alt="" loading="lazy" />
