@@ -44,7 +44,6 @@ const SERVICES = [
     title: 'Turnkey EPC Execution',
     sub: 'One Partner. Zero Complexity.',
     image: img('2026/04/Untitled-design-15.png'),
-    tag: 'Single Point Responsibility',
     body: (
       <>
         Our <strong>Engineering, Procurement and Construction (EPC) model</strong> is built on the principle of ‘Single
@@ -63,7 +62,6 @@ const SERVICES = [
     sub: 'Designing for Real World Performance.',
     // Engineering drawings photo: CC0 / public domain, via rawpixel.com/image/5946602 (no attribution required)
     image: img('value-engineering-blueprint.webp'),
-    tag: 'Value Engineering',
     body: (
       <>
         At Tenaro, engineering is more than just drafting; it is about optimization. We bridge the gap between
@@ -81,7 +79,6 @@ const SERVICES = [
     title: 'Strategic Global Sourcing',
     sub: 'Global Reach. Local Cost Advantage.',
     image: img('2026/04/2.png'),
-    tag: 'Price Arbitrage',
     body: (
       <>
         Leveraging our deep roots in the Dehu Group’s supply chain history, Tenaro Global provides a strategic advantage
@@ -100,7 +97,6 @@ const SERVICES = [
     title: 'Precision Construction & Management',
     sub: 'On Schedule. On Budget. Beyond Safety Standards.',
     image: img('2026/04/3-1.png'),
-    tag: 'Zero Accident Workplace',
     body: (
       <>
         Site execution is where the plan meets the ground. Tenaro’s construction management team prioritises ground
@@ -118,7 +114,6 @@ const SERVICES = [
     title: 'Strategic Trade & Commercial Bridges',
     sub: 'Efficient Flows for Global Markets.',
     image: img('2026/04/serv-5-1.png'),
-    tag: 'India · Middle East · Africa',
     body: (
       <>
         Beyond physical construction, Tenaro Global acts as a commercial bridge. We identify cross-border trade
@@ -207,9 +202,6 @@ export default function Services() {
             </Reveal>
             <Reveal effect={i % 2 ? 'left' : 'right'} className="svc-block__media">
               <img src={s.image} alt={s.title} loading="lazy" />
-              <span className="svc-block__tag">
-                <ShieldCheck size={20} /> {s.tag}
-              </span>
             </Reveal>
           </div>
         </section>

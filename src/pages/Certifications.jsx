@@ -27,12 +27,13 @@ export default function Certifications() {
         title="Our Industry Credentials"
         lead="Compliance & Quality — we adhere to the most stringent international standards for quality and safety."
         image={img('2026/04/Untitled-design-15.png')}
-        crumbs={[{ label: 'About Us', to: '/about-us' }, { label: 'Certifications' }]}
+        crumbs={[{ label: 'About Us', plain: true }, { label: 'Certifications' }]}
       />
 
       <section className="section section--soft">
         <div className="container">
           <SectionHead
+            className="section-head--wide"
             kicker="Certified management systems"
             title="Quality, environment, health and safety"
             lead="Click a certificate to view it full size."

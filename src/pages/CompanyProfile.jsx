@@ -21,9 +21,9 @@ export default function CompanyProfile() {
     <>
       <PageHero
         title="Company Profile"
-        lead="A structured, execution-focused EPC platform that combines engineering understanding with commercial awareness."
+        lead="A multi-sector EPC company with strong engineering and commercial expertise."
         image={img('2026/04/Untitled-design-15.png')}
-        crumbs={[{ label: 'About Us', to: '/about-us' }, { label: 'Company Profile' }]}
+        crumbs={[{ label: 'About Us', plain: true }, { label: 'Company Profile' }]}
       />
 
       <section className="section">
@@ -40,21 +40,6 @@ export default function CompanyProfile() {
               The company was established with a clear intent to build a structured and execution-focused EPC
               platform that combines engineering understanding with commercial awareness.
             </p>
-          </Reveal>
-        </div>
-        <div className="container" style={{ marginTop: 'clamp(36px, 5vw, 64px)' }}>
-          <Reveal effect="up" className="journey">
-            <span className="journey__year" aria-hidden="true">
-              2026
-            </span>
-            <div>
-              <h2>Established 2026: Our Early Journey</h2>
-              <p>
-                As a new organisation, established in 2026, Tenaro is in the early stages of its journey. Our immediate
-                focus is on building strong execution capability, developing reliable partnerships and delivering
-                consistent performance from the very first engagement.
-              </p>
-            </div>
           </Reveal>
         </div>
       </section>
@@ -76,7 +61,7 @@ export default function CompanyProfile() {
 
       <section className="section section--navy">
         <div className="container">
-          <SectionHead light kicker="Our strengths" title="What we bring to every engagement" />
+          <SectionHead light kicker="Our strengths" title="What we bring to the table" />
           <div className="strengths">
             {STRENGTHS.map((s, i) => (
               <Reveal key={s} effect="up" delay={i * 110} className="strength">
@@ -92,9 +77,8 @@ export default function CompanyProfile() {
         <div className="container">
           <Reveal effect="up" className="statement">
             <h2>
-              Tenaro is designed to be <span>lean, responsive and globally oriented</span>
+              Tenaro is designed to be <span>lean, responsive and globally oriented</span>.
             </h2>
-            <p>with a strong emphasis on learning, adaptability and continuous improvement.</p>
           </Reveal>
         </div>
       </section>

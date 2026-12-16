@@ -60,22 +60,6 @@ export const CASE_STUDIES = [];
 export const CLIENT_LOGOS = [];
 
 /**
- * A member of the leadership team.
- * @typedef {Object} Leader
- * Shown as a grid on About Us, after the Managing Director's message. Hidden while empty.
- * @property {string} name
- * @property {string} role            Job title, e.g. 'Managing Director'.
- * @property {string} bio             Short (40–60 word) biography.
- * @property {{ src: string, width: number, height: number } | null} photo  Professional headshot, or null (initials are shown).
- * @property {string} [linkedin]      Public LinkedIn profile URL.
- * @property {string[]} [languages]   Languages the person can do business in, e.g. ['en', 'hi', 'ar'].
- */
-
-/** @type {Leader[]} */
-// TODO_REAL_DATA: leadership names, titles, short bios, headshots and LinkedIn URLs (with each person's consent).
-export const LEADERSHIP = [];
-
-/**
  * An engineering, product or industry standard Tenaro actually designs, fabricates, supplies or tests to.
  * Separate from the ISO management-system certificates in site.js (CERTIFICATIONS).
  * Shown as chips on Services ("Standards & codes we work to"). Hidden while empty.

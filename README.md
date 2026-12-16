@@ -5,7 +5,7 @@ A redesigned React (Vite + React Router) build of https://tenaroglobal.com. Same
 ## What changed in the redesign
 
 - **Theme:** deep navy + Tenaro brand blue (`#134a96`) with a sky-blue accent. Headings in Archivo, body in Inter. All colours, radii and shadows are CSS variables at the top of `src/index.css`.
-- **Header:** sticky header with a slim top bar (phone, email, hours, social), mega-style About dropdown with descriptions, Brochure + Enquire buttons, and a slide-in drawer menu on mobile.
+- **Header:** sticky header with a slim top bar (phone, email, hours, social), an About Us menu (dropdown only) with descriptions, a Brochure button (opens the Downloads on the Contact page) + Enquire button, and a slide-in drawer menu on mobile.
 - **Home:** full-height hero with headline, key facts strip, intro with photo, five capability cards, an **animated world map**, sector tiles, "Why Tenaro", ISO credential strip and a closing call-to-action.
 - **Animated Global Presence map** (`src/components/WorldMap.jsx`): dotted world drawn from `src/data/worldDots.js` (no map library, no network request), routes that draw out from the Pune head office, pulses travelling along each route, pulsing markers, hover labels and region filters. Edit the countries in the `REGIONS` list at the top of the file. Respects "reduce motion".
 - **Inner pages:** shared page banner with breadcrumbs (`PageHero` in `src/components/ui.jsx`), consistent section headings, icon cards, and a call-to-action band on every page.
@@ -23,6 +23,7 @@ A redesigned React (Vite + React Router) build of https://tenaroglobal.com. Same
 npm install
 npm run dev        # http://localhost:5173
 npm run build      # production files in /dist
+npm run lint       # ESLint check
 npm run preview    # preview the production build
 ```
 
@@ -33,7 +34,7 @@ Requires Node 18+.
 | Route | Page |
 |---|---|
 | `/` | Home (hero, intro, Key Capabilities, animated Global Presence map, Sectors, Why Tenaro, credentials) |
-| `/about-us` | About Us (MD message, Pillars) |
+| `/about-us` | Redirects to Company Profile (About Us is a menu only) |
 | `/company-profile` | Company Profile |
 | `/mission-vision` | Our Mission & Vision |
 | `/our-legacy` | Our Legacy |
@@ -47,7 +48,8 @@ Requires Node 18+.
 
 ## Where to edit things
 
-- **Phone, emails, address, map, social links, brochure, logo:** `src/data/site.js`
+- **Phone, emails, address, map, social links, logo:** `src/data/site.js`
+- **Downloads (Contact page, 5 PDFs):** `src/data/downloads.js`, files in `public/downloads/`
 - **Page text:** `src/pages/*.jsx`
 - **Header / footer / chat button / map:** `src/components/`
 - **Shared blocks (page banner, section heading, call-to-action):** `src/components/ui.jsx`
@@ -55,7 +57,7 @@ Requires Node 18+.
 
 ## Images
 
-All images, the logo and the brochure PDF load straight from the existing WordPress media library (`https://tenaroglobal.com/wp-content/uploads/...`).
+Older images load straight from the existing WordPress media library (`https://tenaroglobal.com/wp-content/uploads/...`).
 **Before you shut down the WordPress site**, download those files into `public/uploads/` (same folder structure) and change `UPLOADS` in `src/data/site.js` to `'/uploads'`.
 
 ## Notes

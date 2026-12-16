@@ -1,11 +1,12 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import Reveal from '../components/Reveal';
 import { IconBadge, PageHero } from '../components/ui';
-import { ArrowUpRight, Clock, MailIcon, MapPin, PhoneIcon, Send } from '../components/Icons';
+import { ArrowUpRight, Clock, Download, MailIcon, MapPin, PhoneIcon, Send } from '../components/Icons';
 import { COMPANY, CONTACT, OFFICE_HOURS, img } from '../data/site';
 import { CONTACT_REGIONS } from '../data/markets';
 import { CONTACT_COUNTRIES, CONTACT_REQUIREMENTS, OFFICE } from '../data/international';
+import { DOWNLOADS } from '../data/downloads';
 import { utcOffset } from '../utils/time';
 import { useT } from '../i18n';
 
@@ -70,7 +71,18 @@ function officeHoursForVisitor(locale) {
 
 export default function Contact() {
   const { t, lang } = useT();
-  const { state } = useLocation();
+  const { state, hash } = useLocation();
+  const downloadsRef = useRef(null);
+  useEffect(() => {
+    if (hash !== '#downloads') return undefined;
+    const go = () => downloadsRef.current?.scrollIntoView({ block: 'start', behavior: 'auto' });
+    const t1 = setTimeout(go, 60);
+    const t2 = setTimeout(go, 400);
+    return () => {
+      clearTimeout(t1);
+      clearTimeout(t2);
+    };
+  }, [hash]);
   // The Global Presence map links here with { region }, other pages may pass { country }, to pre-select fields
   const [form, setForm] = useState(() => {
     const region = CONTACT_REGIONS.some((r) => r.id === state?.region) ? state.region : '';
@@ -160,6 +172,41 @@ export default function Contact() {
                 </p>
               </div>
             </div>
+            <section className="book-call book-call--stacked" aria-labelledby="book-call-title">
+              <IconBadge icon={Clock} />
+              <div className="book-call__body">
+                <h2 id="book-call-title">{t('book.title')}</h2>
+                <p>
+                  {t('book.officeHours')}{' '}
+                  {hours.sameZone ? (
+                    <span>{t('book.sameZone')}</span>
+                  ) : (
+                    <>
+                      {t('book.yourTime', { tz: hours.tz.replace(/_/g, ' ') })}{' '}
+                      <strong dir="ltr">
+                        {hours.start}–{hours.end}
+                      </strong>{' '}
+                      <span dir="ltr">({hours.offset})</span>
+                      {hours.startShift < 0 && <> {t('book.prevDay')}</>}
+                      {hours.endShift > 0 && <> {t('book.nextDay')}</>}
+                    </>
+                  )}
+                </p>
+                <p className="book-call__note">{t('book.sundayClosed')}</p>
+                {OFFICE.responseTime && <p className="book-call__response">{OFFICE.responseTime}</p>}
+              </div>
+              <div className="book-call__actions">
+                <a href={CONTACT.phoneHref} className="btn btn--primary btn--sm">
+                  <PhoneIcon size={16} /> {CONTACT.phoneDisplay}
+                </a>
+                <a
+                  href={`mailto:${CONTACT.mdEmail},${CONTACT.businessEmail}?subject=${encodeURIComponent(t('book.mailSubject'))}`}
+                  className="btn btn--outline btn--sm"
+                >
+                  <MailIcon size={16} /> {t('book.requestCall')}
+                </a>
+              </div>
+            </section>
           </Reveal>
 
           <Reveal effect="right" className="form-card">
@@ -261,45 +308,34 @@ export default function Contact() {
             </form>
           </Reveal>
         </div>
+
+        <section className="container downloads" id="downloads" ref={downloadsRef} aria-labelledby="downloads-title">
+          <div className="downloads__head">
+            <h2 id="downloads-title">Downloads</h2>
+            <p>Company profile, brochure and documents to share with your team.</p>
+          </div>
+          <ul className="downloads__grid">
+            {DOWNLOADS.map((d, i) => (
+              <Reveal as="li" key={d.id} effect="up" delay={(i % 5) * 70} className="dl-card">
+                <a href={d.file} target="_blank" rel="noopener noreferrer" download className="dl-card__link">
+                  <div className="dl-card__cover">
+                    <img src={d.cover} alt="" loading="lazy" width="480" height="680" />
+                  </div>
+                  <div className="dl-card__body">
+                    <h3>{d.title}</h3>
+                    <span className="btn btn--primary btn--sm dl-card__btn">
+                      <Download size={16} /> Download PDF
+                    </span>
+                  </div>
+                </a>
+              </Reveal>
+            ))}
+          </ul>
+        </section>
       </section>
 
       <section className="section" style={{ paddingTop: 0, background: 'var(--bg-soft)' }}>
         <div className="container">
-          <section className="book-call" aria-labelledby="book-call-title">
-            <IconBadge icon={Clock} />
-            <div className="book-call__body">
-              <h2 id="book-call-title">{t('book.title')}</h2>
-              <p>
-                {t('book.officeHours')}{' '}
-                {hours.sameZone ? (
-                  <span>{t('book.sameZone')}</span>
-                ) : (
-                  <>
-                    {t('book.yourTime', { tz: hours.tz.replace(/_/g, ' ') })}{' '}
-                    <strong dir="ltr">
-                      {hours.start}–{hours.end}
-                    </strong>{' '}
-                    <span dir="ltr">({hours.offset})</span>
-                    {hours.startShift < 0 && <> {t('book.prevDay')}</>}
-                    {hours.endShift > 0 && <> {t('book.nextDay')}</>}
-                  </>
-                )}
-              </p>
-              <p className="book-call__note">{t('book.sundayClosed')}</p>
-              {OFFICE.responseTime && <p className="book-call__response">{OFFICE.responseTime}</p>}
-            </div>
-            <div className="book-call__actions">
-              <a href={CONTACT.phoneHref} className="btn btn--primary btn--sm">
-                <PhoneIcon size={16} /> {CONTACT.phoneDisplay}
-              </a>
-              <a
-                href={`mailto:${CONTACT.mdEmail},${CONTACT.businessEmail}?subject=${encodeURIComponent(t('book.mailSubject'))}`}
-                className="btn btn--outline btn--sm"
-              >
-                <MailIcon size={16} /> {t('book.requestCall')}
-              </a>
-            </div>
-          </section>
           <div className="map-embed">
             <iframe title={t('contact.map.iframeTitle', { name: COMPANY.name })} src={CONTACT.mapEmbed} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
             <div className="map-embed__card">

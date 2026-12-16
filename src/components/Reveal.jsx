@@ -30,16 +30,14 @@ function observe(el, onVisible) {
 // Scroll-triggered entrance animation. effect: up | fade | left | right | zoom
 export default function Reveal({ as: Tag = 'div', effect = 'up', delay = 0, className = '', style, children, ...rest }) {
   const ref = useRef(null);
-  const [visible, setVisible] = useState(false);
+  // Without IntersectionObserver (very old browsers) everything is shown straight away
+  const [visible, setVisible] = useState(() => typeof IntersectionObserver === 'undefined');
 
   useEffect(() => {
     const el = ref.current;
-    if (!el) return undefined;
-    if (typeof IntersectionObserver === 'undefined') {
-      setVisible(true);
-      return undefined;
-    }
+    if (!el || visible) return undefined;
     return observe(el, () => setVisible(true));
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- observe once, on mount
   }, []);
 
   return (

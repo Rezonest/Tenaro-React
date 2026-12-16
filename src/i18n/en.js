@@ -16,6 +16,7 @@ const en = {
   // ---- Main navigation ----
   'nav.home': 'Home',
   'nav.about': 'About Us',
+  'nav.globalPresence': 'Global Presence',
   'nav.products': 'Products & Solutions',
   'nav.services': 'Services',
   'nav.career': 'Career',
@@ -33,7 +34,6 @@ const en = {
   'about.partners': 'Our Partners',
   'about.partners.note': 'Our industrial ecosystem',
   'about.globalPresence': 'Our Global Presence',
-  'about.globalPresence.note': 'A truly global engineering network',
 
   // ---- Our Global Presence page (copy from tenaroglobal.com/our-global-presence) ----
   'globalPresence.kicker': 'Our Global Presence',
@@ -63,7 +63,6 @@ const en = {
   'header.menu': 'Menu',
   'header.openMenu': 'Open menu',
   'header.closeMenu': 'Close menu',
-  'header.submenu': '{label} submenu',
   'header.enquireNow': 'Enquire Now',
   'header.language': 'Language',
 
@@ -103,89 +102,101 @@ const en = {
   'home.caps.kicker': 'What we do',
   'home.caps.title': 'Key Capabilities',
   'home.caps.lead':
-    'Five integrated capabilities under one roof, so every project moves from blueprint to handover with a single accountable partner.',
-  'home.caps.epc.title': 'EPC Project Execution',
+    'Nine integrated capabilities under one roof, so every project moves from blueprint to handover with a single accountable partner.',
+  'home.caps.eng.title': 'Multidisciplinary Engineering, Simulation & BIM',
+  'home.caps.eng.text':
+    'Multidisciplinary design, simulation and BIM modelling to plan projects before they reach site.',
+  'home.caps.mfg.title': 'Heavy Manufacturing & Certified Pressure Equipment and Vessels',
+  'home.caps.mfg.text':
+    'Heavy fabrication of certified pressure equipment and vessels for industrial clients.',
+  'home.caps.epc.title': 'Turnkey EPC, Energy, Biofuels & Waste-to-Energy',
   'home.caps.epc.text':
-    'End-to-end delivery from design to commissioning, ensuring cost control, schedule adherence and quality assurance.',
-  'home.caps.engineering.title': 'Engineering Services',
-  'home.caps.engineering.text':
-    'Technical design optimization, system integration and project planning aligned with real-world execution challenges.',
-  'home.caps.procurement.title': 'Procurement and Global Sourcing',
-  'home.caps.procurement.text':
-    'Strategic sourcing of equipment, materials and systems, leveraging global supplier networks and cost advantages.',
-  'home.caps.construction.title': 'Construction and Site Execution',
-  'home.caps.construction.text':
-    'On-ground coordination, installation supervision and execution management across industrial projects.',
-  'home.caps.trade.title': 'Trade and Commercial Solutions',
-  'home.caps.trade.text':
-    'Identification and execution of cross-border trade opportunities, creating value through price arbitrage and supply chain efficiency.',
+    'Turnkey EPC delivery across energy, biofuels and waste-to-energy projects, from design to commissioning.',
+  'home.caps.civil.title': 'Civil & Ground Engineering, Heavy Erection & Rigging',
+  'home.caps.civil.text':
+    'Civil and ground works, heavy erection and rigging, carried out on site under one team.',
+  'home.caps.revamp.title': 'Plant Revamping, Modernisation & Emissions Retrofits',
+  'home.caps.revamp.text':
+    'Revamping and modernising existing plants, including emissions retrofits.',
+  'home.caps.ops.title': 'Operations, Maintenance & Plant Field Services',
+  'home.caps.ops.text':
+    'Operations, maintenance and field services that keep plants running after handover.',
+  'home.caps.sourcing.title': 'Strategic Sourcing, Specialty Materials & Project Logistics',
+  'home.caps.sourcing.text':
+    'Strategic sourcing of specialty materials, moved to site through managed project logistics.',
+  'home.caps.qa.title': 'Quality Assurance, Third-Party Inspection & NDT',
+  'home.caps.qa.text':
+    'Quality assurance, third-party inspection and non-destructive testing (NDT) at every stage.',
+  'home.caps.staffing.title': 'Industrial Staffing, Technical Recruitment & Global Deputation',
+  'home.caps.staffing.text':
+    'Industrial staffing, technical recruitment and global deputation of skilled people to project sites.',
 
   // ---- Home: global presence ----
   'home.presence.kicker': 'Global Presence',
   'home.presence.title': 'Connecting engineering capability with market opportunity.',
   'home.presence.note':
-    'From our head office in <strong>Pune, India</strong>, we move industrial goods, materials and project expertise between India, the Middle East and Africa — supported by partners in Singapore and Australia.',
+    'With offices and partner hubs spanning six continents, from North America and Europe to Oceania, Tenaro brings international engineering standards directly to the regions we serve. By uniting dedicated local expertise with a cohesive global network, we deliver reliable, grounded execution wherever our clients operate.',
 
   // ---- Home: sectors ----
   'home.sectors.kicker': 'Sectors we serve',
-  'home.sectors.title': 'Sector-focused solutions',
+  'home.sectors.title': 'Industries & sectors served',
   'home.sectors.lead':
-    'EPC contracting, procurement and global supply solutions across the energy, oil and gas, and process industries.',
-  'home.sectors.viewSolutions': 'View solutions',
+    'Our capabilities are most valuable where equipment performance, operational reliability and successful execution must work together.',
+  'home.sectors.thermal.title': 'Thermal & Captive Power Generation',
+  'home.sectors.thermal.text':
+    'Industrial boilers, captive power facilities, cogeneration packages, boiler pressure parts, turbine balance-of-plant systems and operational support for power and steam utilities.',
+  'home.sectors.wte.title': 'Waste-to-Energy & Biomass',
+  'home.sectors.wte.text':
+    'Municipal solid waste processing, RDF preparation and combustion, biomass- and agro-residue-fired energy systems, and associated environmental controls.',
+  'home.sectors.sugar.title': 'Sugar Mills & Ethanol Distilleries',
+  'home.sectors.sugar.text':
+    'Sugarcane preparation and milling, juice evaporation and crystallisation, distillation utilities, ethanol infrastructure and integrated energy-efficiency improvements.',
+  'home.sectors.chem.title': 'Chemicals & Petrochemicals',
+  'home.sectors.chem.text':
+    'Engineered vessels, heat exchangers and tanks, process piping, instrumentation, utility networks and complete equipment integration.',
+  'home.sectors.heavy.title': 'Heavy Engineering & Metals',
+  'home.sectors.heavy.text':
+    'Structural fabrication, equipment erection, mechanical integration, steel-plant utilities and specialist industrial process equipment.',
+  'home.sectors.apc.title': 'Environmental Air Pollution Control',
+  'home.sectors.apc.text':
+    'ESP systems, baghouses, flue-gas desulfurization, de-NOx technologies, emission-control retrofits and industrial exhaust management.',
+  'home.sectors.water.title': 'Industrial Water & Wastewater Infrastructure',
+  'home.sectors.water.text':
+    'Industrial water-handling, wastewater treatment infrastructure, ZLD integration, process utilities and connected piping systems.',
+  'home.sectors.nuclear.title': 'Nuclear & Defense Utilities',
+  'home.sectors.nuclear.text':
+    'Specialised engineering, precision manufacturing and industrial utility infrastructure, subject to applicable client qualifications, project approvals and statutory requirements.',
+  // Earlier sector names, still used to label project case studies (CaseStudy.sector)
   'home.sectors.energy.title': 'Energy',
-  'home.sectors.energy.text': 'Renewable and conventional — support for solar, wind and thermal power projects.',
-  'home.sectors.energy.item1': 'Solar PV modules',
-  'home.sectors.energy.item2': 'Wind auxiliary systems',
-  'home.sectors.energy.item3': 'Thermal power',
-  'home.sectors.energy.item4': 'Electrical infrastructure',
   'home.sectors.oilGas.title': 'Oil and Gas',
-  'home.sectors.oilGas.text': 'Support for upstream, midstream and downstream facilities.',
-  'home.sectors.oilGas.item1': 'Static equipment',
-  'home.sectors.oilGas.item2': 'Piping systems',
-  'home.sectors.oilGas.item3': 'Structural fabrication',
-  'home.sectors.oilGas.item4': 'Procurement',
   'home.sectors.process.title': 'Process Industries',
-  'home.sectors.process.text': 'Support for manufacturing, chemical and industrial production.',
-  'home.sectors.process.item1': 'Industrial machinery',
-  'home.sectors.process.item2': 'Fluid handling',
-  'home.sectors.process.item3': 'Fabrication components',
-  'home.sectors.process.item4': 'Project support',
 
   // ---- Home: why Tenaro ----
   'home.why.kicker': 'Why Tenaro',
   'home.why.title': 'Global Reach. Personalized Precision.',
   'home.why.lead': 'The stability of an established engineering group, the speed of a lean global team.',
   'home.why.imageAlt': 'Large industrial construction site with tower cranes',
-  'home.why.agility.title': 'Engineered for Agility',
+  'home.why.agility.title': 'Quick to Respond',
   'home.why.agility.text':
-    'In a rapidly shifting global market, speed is a strategic asset. Unlike traditional bureaucratic giants, Tenaro operates with a lean decision-making structure. We respond to site challenges in real time, accelerating project timelines from concept to commissioning without compromising on complexity.',
-  'home.why.legacy.title': 'Legacy of the Dehu Group',
+    'Large contractors often need several layers of approval before anything changes on site. We keep our decision-making lean, so when a problem comes up, the people who can solve it are already involved. That keeps projects moving, even when the work is complex.',
+  'home.why.legacy.title': 'Part of the Dehu Group',
   'home.why.legacy.text':
-    'Tenaro Global is not a startup; it is an evolution. Backed by the decades-long technical heritage of Dehu Engineering, we bring a proven track record of industrial success to the global stage. Our clients benefit from the stability of an established firm paired with the innovative spirit of a global partner.',
-  'home.why.precision.title': 'Uncompromising Precision',
+    'Tenaro Global may be a new name to some clients, but our technical background goes back decades through Dehu Engineering. You get the stability of an established firm and a team that is open to new ideas.',
+  'home.why.precision.title': 'Careful at Every Stage',
   'home.why.precision.text':
-    'Precision is our baseline, not our goal. We implement rigorous Quality Assurance (QA) and Quality Control (QC) protocols at every stage of the EPC lifecycle. By prioritizing strict schedule adherence and technical optimization, we ensure that every project meets the highest international safety and performance standards.',
+    'We carry out QA and QC checks throughout the EPC lifecycle. We also watch the schedule closely and look for technical improvements as the work progresses, so that each project meets international safety and performance standards.',
 
   // ---- Home: why international clients choose Tenaro (wording taken from existing site copy) ----
   'home.intlWhy.kicker': 'For international clients',
   'home.intlWhy.title': 'Why international clients choose Tenaro',
   'home.intlWhy.heritage.title': 'Legacy of the Dehu Group',
   'home.intlWhy.heritage.text':
-    'Backed by the decades-long technical heritage of Dehu Engineering: the stability of an established engineering group.',
-  'home.intlWhy.iso.title': 'ISO 9001 · 14001 · 45001',
-  'home.intlWhy.iso.text':
-    'Certified Quality, Environmental and Occupational Health & Safety Management Systems.',
-  'home.intlWhy.lean.title': 'Engineered for Agility',
-  'home.intlWhy.lean.text':
-    'A lean decision-making structure. We respond to site challenges in real time, from concept to commissioning.',
-  'home.intlWhy.sourcing.title': 'Procurement and Global Sourcing',
-  'home.intlWhy.sourcing.text':
-    'Strategic sourcing of equipment, materials and systems, leveraging global supplier networks and cost advantages.',
+    '19 years of experience, backed by the technical heritage of Dehu Engineering and the stability of an established engineering group.',
+  'home.intlWhy.compliance.title': 'Certified Compliance',
+  'home.intlWhy.compliance.text':
+    'Our quality, environmental, and occupational health and safety management systems are certified to international standards.',
 
   // ---- About Us: leadership ----
-  'leaders.kicker': 'Leadership',
-  'leaders.title': 'Our leadership team',
-  'leaders.linkedin': '{name} on LinkedIn',
 
   // ---- Services: standards & codes ----
   'standards.kicker': 'Quality',
@@ -200,13 +211,13 @@ const en = {
 
   // ---- Global presence map ----
   'map.aria':
-    "Map of Tenaro Global's presence: head office in Pune, India, with routes to {count} countries across the Middle East, Africa, the Americas and Asia-Pacific.",
+    'Map of the Tenaro Global network: head office in Pune, India, with routes to {count} offices and partner hubs across the Americas, Europe, the Middle East, Africa and Asia-Pacific.',
   'map.hq.name': 'Pune, India',
   'map.hq.note': 'Head office',
   'map.filterGroup': 'Filter by region',
   'map.allRegions': 'All regions',
   'map.allLocations': 'All locations',
-  'map.regionLocations': '{region} locations',
+  'map.region.eu': 'Europe',
   'map.region.me': 'Middle East',
   'map.region.af': 'Africa',
   'map.region.am': 'Americas',
@@ -227,13 +238,16 @@ const en = {
   'map.country.AU': 'Australia',
   'map.country.IN': 'India',
   'map.viewGroup': 'Map view',
-  'map.view.regional': 'India–Middle East–Africa',
+  'map.view.regional': 'Europe, Africa & India',
   'map.view.world': 'World',
   'map.panel.hint': 'Select a region, a marker or a country to see details.',
   'map.panel.kicker': 'Region',
   'map.panel.close': 'Close region details',
   'map.panel.countries': 'Countries',
   'map.panel.partner': 'Partner: {name}',
+  'map.panel.office': 'Office: {name}',
+  'map.legend.office': 'Tenaro office',
+  'map.legend.partner': 'Partner hub',
   'map.panel.sectors': 'Sectors served',
   'map.panel.scope': 'Typical scope',
   'map.panel.cta': 'Talk to our team for this region',
@@ -304,7 +318,6 @@ const en = {
   'contact.cards.title': 'Get in Touch',
   'contact.cards.phone': 'Contact Numbers',
   'contact.cards.email': 'Email',
-  'contact.cards.international': 'International Business',
   'contact.cards.hours': 'Business Hours',
   'contact.cards.office': 'Head Office',
   'contact.cards.address': '{address}, India.',
@@ -356,12 +369,9 @@ const en = {
   'meta.home.title': 'Home',
   'meta.home.description':
     'Tenaro Global EPC Private Limited is a multi-sector Engineering, Procurement and Construction company delivering project execution and strategic trade solutions across India, the Middle East and Africa.',
-  'meta.about.title': 'About Us',
-  'meta.about.description':
-    'Tenaro Global EPC Private Limited represents the strategic evolution of the Dehu Engineering Group.',
   'meta.companyProfile.title': 'Company Profile',
   'meta.companyProfile.description':
-    'A structured, execution-focused EPC platform that combines engineering understanding with commercial awareness.',
+    'A multi-sector EPC company with strong engineering and commercial expertise.',
   'meta.missionVision.title': 'Our Mission & Vision',
   'meta.missionVision.description':
     'About Tenaro Global EPC Private Limited — what we are building, and how we intend to deliver it.',

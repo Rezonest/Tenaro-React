@@ -1,11 +1,11 @@
 import { Link } from 'react-router-dom';
 import Reveal from './Reveal';
 import { ArrowRight, ChevronRight, Download } from './Icons';
-import { COMPANY } from '../data/site';
 import { useT } from '../i18n';
 
 // Inner-page banner: breadcrumb, title and a short lead over a darkened photo.
-export function PageHero({ title, lead, image, crumbs = [], children, compact = false }) {
+// `above` (optional) is shown between the breadcrumb and the title, e.g. a logo lock-up.
+export function PageHero({ title, lead, image, crumbs = [], children, above, compact = false }) {
   const { t } = useT();
   return (
     <section
@@ -18,10 +18,17 @@ export function PageHero({ title, lead, image, crumbs = [], children, compact = 
           {crumbs.map((c) => (
             <span key={c.label} className="crumbs__item">
               <ChevronRight size={14} />
-              {c.to ? <Link to={c.to}>{c.label}</Link> : <span aria-current="page">{c.label}</span>}
+              {c.to ? (
+                <Link to={c.to}>{c.label}</Link>
+              ) : c.plain ? (
+                <span>{c.label}</span>
+              ) : (
+                <span aria-current="page">{c.label}</span>
+              )}
             </span>
           ))}
         </nav>
+        {above}
         <Reveal as="h1" effect="up" className="page-hero__title">
           {title}
         </Reveal>
@@ -74,9 +81,9 @@ export function CtaBand({ title, text, primary }) {
               {primary.label} <ArrowRight size={18} />
             </Link>
           )}
-          <a href={COMPANY.brochure} target="_blank" rel="noopener noreferrer" className="btn btn--ghost-light">
+          <Link to="/contact#downloads" className="btn btn--ghost-light">
             <Download size={18} /> {t('common.downloadBrochure')}
-          </a>
+          </Link>
         </Reveal>
       </div>
     </section>

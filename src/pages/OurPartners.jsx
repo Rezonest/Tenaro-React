@@ -1,54 +1,146 @@
 import { useState } from 'react';
 import Reveal from '../components/Reveal';
 import { CtaBand, PageHero, SectionHead } from '../components/ui';
-import { MapPin } from '../components/Icons';
 import { img } from '../data/site';
 
-const DEHU = img('2026/04/Untitled-design-20.png');
+// Group companies, as listed in the "Kasiraj Ganapathy · Group Companies" profile.
+// Each card shows only the logo and the company name. A company listed at more than one location
+// appears once. Logos live in public/images/partners/; a missing logo shows the company's initials.
+const L = (file) => `/images/partners/${file}.png`;
+const TENARO = L('tenaro');
+const DEHU = L('dehu');
+const POWERGENT = L('powergent');
 
 const GROUPS = [
   {
     id: 'domestic',
     title: 'Domestic',
-    partners: [
-      { logo: DEHU, name: 'Dehu Engineering & Services', city: 'Chennai' },
-      { logo: DEHU, name: 'Dehu Projects & Constructions', city: 'Tiruchirappalli' },
-      { logo: img('2026/04/website-logo-size-1.png'), name: 'Radiant Engineering & Services', city: 'Pune' },
-      { logo: DEHU, name: 'Dehu Engineering (India) Private Limited', city: 'Pune' },
-      { logo: img('2026/04/Stratix-Logo-original-File-1.pdf-1.png'), name: 'Stratix Engineering & Services', city: 'Ahmedabad' },
-      { logo: img('2026/04/Untitled-design-7.jpg'), name: 'Lero Engineering & Services', city: 'Chennai' },
-      { logo: img('2026/04/Maxima-Logo-original-File-2-1.png'), name: 'Maxima Engineering', city: 'Tiruchirappalli' },
-      { logo: img('2026/04/Untitled-design-6.jpg'), name: 'DK Engineers', city: 'Bangalore' },
-      { logo: img('2026/04/Untitled-design-2.jpg'), name: 'Flowsun Equipment & Services', city: 'Chennai' },
-      { logo: img('2026/04/Untitled-design-3.jpg'), name: 'Total Energy Engineering & Services', city: 'Bangalore' },
-      { logo: img('2026/04/Glory-website.png'), name: 'Glory Energy Consultant & Engineering Services', city: 'Mysore' },
-      { logo: img('2026/04/website-logo-size.png'), name: 'Sourcebridge Solutions', city: 'Hyderabad' },
+    sectors: [
+      {
+        title: 'EPC Companies',
+        companies: [
+          { name: 'Dehu Engineering India Private Limited', logo: DEHU },
+          { name: 'Tenaro Global EPC Private Limited', logo: TENARO },
+          { name: 'Dehu Engineering & Services', logo: DEHU },
+          { name: 'Glory Energy Engineering and Consultant', logo: L('glory-energy') },
+          { name: 'Powergent Engineering & Technologies', logo: POWERGENT },
+          { name: 'CoreAxis Global Solutions', logo: L('coreaxis') },
+        ],
+      },
+      {
+        title: 'Engineering',
+        companies: [
+          { name: 'Lero Engineering & Services', logo: L('lero') },
+          { name: 'Vaarahi Engineering', logo: null },
+          { name: 'Bhumatech Engineering & Services', logo: L('bhumatech') },
+          { name: 'DK Engineering', logo: L('dk-engineering') },
+          { name: 'Vrihad Engineering & Services', logo: L('vrihad') },
+          { name: 'DraftAxis Engineering & Services', logo: L('draftaxis') },
+        ],
+      },
+      {
+        title: 'Manufacturing',
+        companies: [
+          { name: 'Flowsun Equipment & Services', logo: L('flowsun') },
+          { name: 'Trois Plus Industries LLP', logo: L('trois-plus') },
+          { name: 'Akaya Engineering LLP', logo: L('akaya') },
+          { name: 'Source Bridge Solutions', logo: L('source-bridge') },
+          { name: 'Total Energy Engineering & Services', logo: L('total-energy') },
+          { name: 'Axcel Force Manufacturing & Services', logo: L('axcel-force') },
+          { name: 'Vertex Fabricators & Services', logo: L('vertex') },
+          { name: 'Unique Engineering', logo: L('unique-engineering') },
+        ],
+      },
+      {
+        title: 'Services – Construction',
+        companies: [
+          { name: 'Dehu Projects & Construction', logo: DEHU },
+          { name: 'SR Engineers', logo: L('sr-engineers') },
+          { name: 'GEM Projects & Services', logo: L('gem') },
+          { name: 'Powergent Projects & Construction', logo: POWERGENT },
+        ],
+      },
+      {
+        title: 'Services – O&M',
+        companies: [
+          { name: 'Radiant Engineering & Services', logo: L('radiant') },
+          { name: 'Latent Energy Solutions', logo: L('latent-energy') },
+        ],
+      },
+      {
+        title: 'External Services',
+        companies: [
+          { name: 'Rezonest Digital & Services', logo: L('rezonest') },
+          { name: 'Third Eye Quality Inspection & Services', logo: L('third-eye') },
+          { name: 'Special Talent Services', logo: L('special-talent') },
+        ],
+      },
+      {
+        title: 'Marketing',
+        companies: [
+          { name: 'GRV Engineering', logo: L('grv') },
+          { name: 'SpectrOm Engineering & Services', logo: L('spectrom') },
+        ],
+      },
+      {
+        title: 'FMCG Business',
+        companies: [
+          { name: 'Miruthika Enterprises', logo: L('miruthika') },
+          { name: 'Kalgidhar Enterprises & Solutions', logo: L('kalgidhar') },
+          { name: 'Maysiri Enterprises', logo: L('maysiri') },
+        ],
+      },
+      {
+        title: 'Hotels & Restaurants',
+        companies: [
+          { name: 'News Kitchen', logo: L('news-kitchen') },
+          { name: 'Shree Lakshmi Vilas', logo: L('shree-lakshmi-vilas') },
+        ],
+      },
+      {
+        title: 'Fitness & Hospitals',
+        companies: [{ name: 'Her Space Fitness Studio', logo: L('her-space') }],
+      },
+      {
+        title: 'Real Estate & Land Development',
+        companies: [{ name: 'Grove Spaces', logo: L('grove-spaces') }],
+      },
     ],
   },
   {
     id: 'international',
     title: 'International',
-    partners: [
-      { logo: img('2026/04/website-logo-size-2.png'), name: 'Fusion EPC Global Pte Ltd', city: 'Singapore' },
-      { logo: img('2026/04/website-logo-size.jpeg'), name: 'Apex Projects & Services Pty Ltd', city: 'Australia' },
-    ],
-  },
-  {
-    id: 'associates',
-    title: 'Associate Companies',
-    partners: [
-      { logo: img('2026/04/website-logo-size-3.png'), name: 'Bhumatech Engineering & Services', city: 'Tiruchirappalli' },
-      { logo: img('2026/04/website-logo-size-1.jpeg'), name: 'Sugavi Enterprises', city: 'Coimbatore' },
-      { logo: img('2026/04/website-logo-size-8.png'), name: 'Powergent Consultancy Services', city: 'Tiruchirappalli' },
-      { logo: img('2026/04/website-logo-size-_1_.jpeg'), name: 'GRV Engineering & Services', city: 'Tiruchirappalli' },
-      { logo: img('2026/04/website-logo-size-5.png'), name: 'RK Projects & Services', city: 'Mumbai' },
-      { logo: img('2026/04/website-logo-size-1-1.png'), name: 'Core Axis Global Solutions', city: 'New Delhi' },
-      { logo: img('2026/04/website-logo-size-4.png'), name: 'Vinay Trans Logistics', city: 'Pune' },
-      { logo: img('2026/04/website-logo-size-2-1.png'), name: 'Trois Plus Industries LLP', city: 'Ahmedabad' },
-      { logo: img('2026/04/website-logo-size-6.png'), name: 'Akaya Engineering LLP', city: 'New Delhi' },
+    sectors: [
+      {
+        title: 'Tenaro Global EPC',
+        companies: [
+          { name: 'Apex Projects & Services', logo: L('apex') },
+          { name: 'Fusion Global EPC Pte Ltd', logo: L('fusion-global') },
+          { name: 'Tekno Vyote Engineering Solutions Limited', logo: L('tekno-vyote') },
+          { name: 'Grandspan Engineering & Projects Limited', logo: L('grandspan') },
+          { name: 'Stochos Engineering & Projects Limited', logo: L('stochos') },
+          { name: 'Tenaro Global UG', logo: TENARO },
+          { name: 'Stratech', logo: img('2026/11/stratech.png') },
+          { name: 'Tenaro Global Canada', logo: TENARO },
+          { name: 'Tenaro Global USA', logo: TENARO },
+          { name: 'Tenaro Global LLC', logo: TENARO },
+          { name: 'Tenaro Global Brazil', logo: TENARO },
+        ],
+      },
+      {
+        title: 'Powergent',
+        companies: [
+          { name: 'Powergent Energy Solutions SDN BHD', logo: POWERGENT },
+          { name: 'Powergent Engineering (Thailand) Co Ltd', logo: POWERGENT },
+          { name: 'Powerget Trading Corporation', logo: POWERGENT },
+          { name: 'Powergent Energy Solutions', logo: POWERGENT },
+        ],
+      },
     ],
   },
 ];
+
+const countOf = (g) => g.sectors.reduce((n, s) => n + s.companies.length, 0);
 
 const initials = (name) =>
   name
@@ -62,14 +154,14 @@ const initials = (name) =>
 
 function Logo({ src, name }) {
   const [failed, setFailed] = useState(false);
-  if (failed) return <span className="partner__mono" aria-hidden="true">{initials(name)}</span>;
-  return <img src={src} alt={name} loading="lazy" onError={() => setFailed(true)} />;
+  if (!src || failed) return <span className="partner__mono" aria-hidden="true">{initials(name)}</span>;
+  return <img src={src} alt="" loading="lazy" onError={() => setFailed(true)} />;
 }
 
 export default function OurPartners() {
   const [tab, setTab] = useState('all');
   const groups = tab === 'all' ? GROUPS : GROUPS.filter((g) => g.id === tab);
-  const total = GROUPS.reduce((n, g) => n + g.partners.length, 0);
+  const total = GROUPS.reduce((n, g) => n + countOf(g), 0);
 
   return (
     <>
@@ -77,7 +169,7 @@ export default function OurPartners() {
         title="Our Partners"
         lead="A strong and reliable industrial ecosystem of manufacturing partners, engineering collaborators and supplier networks across India and international markets."
         image={img('2026/04/3.jpeg')}
-        crumbs={[{ label: 'About Us', to: '/about-us' }, { label: 'Our Partners' }]}
+        crumbs={[{ label: 'About Us', plain: true }, { label: 'Our Partners' }]}
       />
 
       <section className="section">
@@ -101,11 +193,11 @@ export default function OurPartners() {
       <section className="section section--soft">
         <div className="container">
           <div className="partners-label">
-            <h2>Boilers &amp; Powerplants (EPC)</h2>
-            <p>{total} partner and associate companies</p>
+            <h2>Group Companies</h2>
+            <p>{total} companies in India and abroad</p>
           </div>
 
-          <div className="tabs" role="tablist" aria-label="Partner groups">
+          <div className="tabs" role="tablist" aria-label="Company groups">
             <button type="button" role="tab" aria-selected={tab === 'all'} className={tab === 'all' ? 'is-active' : ''} onClick={() => setTab('all')}>
               All <span>{total}</span>
             </button>
@@ -118,29 +210,31 @@ export default function OurPartners() {
                 className={tab === g.id ? 'is-active' : ''}
                 onClick={() => setTab(g.id)}
               >
-                {g.title} <span>{g.partners.length}</span>
+                {g.title} <span>{countOf(g)}</span>
               </button>
             ))}
           </div>
 
           {groups.map((g) => (
-            <div key={g.id} style={{ marginBottom: 40 }}>
-              {tab === 'all' && <h3 style={{ marginBottom: 16 }}>{g.title}</h3>}
-              <div className="partner-grid">
-                {g.partners.map((p, i) => (
-                  <Reveal key={p.name} effect="up" delay={(i % 4) * 60} className="partner">
-                    <figure className="partner__logo">
-                      <Logo src={p.logo} name={p.name} />
-                    </figure>
-                    <div className="partner__body">
-                      <strong>{p.name}</strong>
-                      <span>
-                        <MapPin size={14} /> {p.city}
-                      </span>
-                    </div>
-                  </Reveal>
-                ))}
-              </div>
+            <div key={g.id} className="partner-group">
+              {tab === 'all' && <h3 className="partner-group__title">{g.title}</h3>}
+              {g.sectors.map((s) => (
+                <div key={s.title} className="partner-sector">
+                  <h4 className="partner-sector__title">
+                    {s.title} <span>{s.companies.length}</span>
+                  </h4>
+                  <ul className="partner-grid">
+                    {s.companies.map((p, i) => (
+                      <Reveal as="li" key={p.name} effect="up" delay={(i % 4) * 60} className="partner">
+                        <figure className="partner__logo">
+                          <Logo src={p.logo} name={p.name} />
+                        </figure>
+                        <strong className="partner__name">{p.name}</strong>
+                      </Reveal>
+                    ))}
+                  </ul>
+                </div>
+              ))}
             </div>
           ))}
         </div>

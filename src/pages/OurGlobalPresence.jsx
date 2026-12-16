@@ -6,7 +6,7 @@ import { DOT_COLS, DOT_LAT_TOP, DOT_ROWS, DOT_STEP } from '../data/worldDots';
 import { img } from '../data/site';
 import { Rich, useT } from '../i18n';
 
-// "Our Global Presence" (About Us sub-page): content and data from https://tenaroglobal.com/our-global-presence/.
+// "Our Global Presence" (its own tab in the main navigation): content and data from https://tenaroglobal.com/our-global-presence/.
 // The live page draws its map with d3 + a CDN world atlas; here the site's own dotted world is used instead
 // (no extra libraries, no network requests). Card positions match the live layout on the same 1752 × 897 stage.
 // From 900px: company cards sit around the map, linked to their pins. Below: pins on the map, cards in a list.
@@ -138,7 +138,7 @@ export default function OurGlobalPresence() {
       <PageHero
         title={t('globalPresence.kicker')}
         image={img('2026/04/Untitled-design-15.png')}
-        crumbs={[{ label: t('nav.about'), to: '/about-us' }, { label: t('globalPresence.kicker') }]}
+        crumbs={[{ label: t('globalPresence.kicker') }]}
         compact
       />
 

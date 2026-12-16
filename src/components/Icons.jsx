@@ -88,6 +88,15 @@ export const Factory = make(
 export const Leaf = make(
   'M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z|M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12'
 );
+export const Droplet = make('M12 2.7c-3.3 4.6-6 8-6 11.3a6 6 0 0 0 12 0c0-3.3-2.7-6.7-6-11.3z');
+export const Atom = make('', (
+  <>
+    <circle cx="12" cy="12" r="1" />
+    <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)" />
+    <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-60 12 12)" />
+    <ellipse cx="12" cy="12" rx="10" ry="4" />
+  </>
+));
 export const Sun = make('M12 2v2|M12 20v2|m4.93 4.93 1.41 1.41|m17.66 17.66 1.41 1.41|M2 12h2|M20 12h2|m6.34 17.66-1.41 1.41|m19.07 4.93-1.41 1.41', (
   <circle cx="12" cy="12" r="4" />
 ));

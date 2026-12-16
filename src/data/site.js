@@ -18,13 +18,7 @@ export const SITE_URL = 'https://tenaroglobal.com';
 
 export const COMPANY = {
   name: 'Tenaro Global EPC Private Limited',
-  shortName: 'Tenaro Global EPC Pvt Ltd',
-  logo: '/images/tenaro-logo.png', // 600 × 197, transparent background
-  favicon: img('2026/04/cropped-fav.png'),
-  brochure: img('2026/05/Tenaro-Brochure.pdf'),
-  tagline: 'Global Reach. Personalized Precision.',
-  blurb:
-    'A multi-sector Engineering, Procurement and Construction company delivering efficient project execution and strategic trade solutions across global markets.',
+  logo: '/images/tenaro-logo.png', // 900 × 270, transparent background
 };
 
 export const CONTACT = {
@@ -72,7 +66,6 @@ export const ABOUT_MENU = [
   { label: 'Our Legacy', labelKey: 'about.legacy', to: '/our-legacy', note: 'A strategic extension of the Dehu Group', noteKey: 'about.legacy.note' },
   { label: 'Certifications', labelKey: 'about.certifications', to: '/certifications', note: 'ISO 9001, 14001 and 45001', noteKey: 'about.certifications.note' },
   { label: 'Our Partners', labelKey: 'about.partners', to: '/our-partners', note: 'Our industrial ecosystem', noteKey: 'about.partners.note' },
-  { label: 'Our Global Presence', labelKey: 'about.globalPresence', to: '/our-global-presence', note: 'A truly global engineering network', noteKey: 'about.globalPresence.note' },
 ];
 
 // "Projects" appears only once there is at least one case study to show.
@@ -80,7 +73,9 @@ export const HAS_PROJECTS = CASE_STUDIES.length > 0;
 
 export const NAV = [
   { label: 'Home', labelKey: 'nav.home', to: '/' },
-  { label: 'About Us', labelKey: 'nav.about', to: '/about-us', children: ABOUT_MENU },
+  // "About Us" is a menu only (no page of its own): it opens the list of About pages
+  { label: 'About Us', labelKey: 'nav.about', id: 'about', children: ABOUT_MENU },
+  { label: 'Global Presence', labelKey: 'nav.globalPresence', to: '/our-global-presence' },
   { label: 'Products & Solutions', labelKey: 'nav.products', to: '/products-solutions' },
   { label: 'Services', labelKey: 'nav.services', to: '/services' },
   ...(HAS_PROJECTS ? [{ label: 'Projects', labelKey: 'nav.projects', to: '/projects' }] : []),

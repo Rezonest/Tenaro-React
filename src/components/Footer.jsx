@@ -10,7 +10,7 @@ export default function Footer() {
       <div className="container footer__grid">
         <div className="footer__brand">
           <Link to="/" className="footer__logo" aria-label={COMPANY.name}>
-            <img src={COMPANY.logo} alt={COMPANY.name} width="600" height="197" loading="lazy" />
+            <img src={COMPANY.logo} alt={COMPANY.name} width="900" height="270" loading="lazy" />
           </Link>
           <p>{t('company.blurb')}</p>
           <ul className="footer__certs" aria-label={t('common.certifications')}>
@@ -35,9 +35,9 @@ export default function Footer() {
         </div>
 
         <div className="footer__col">
-          <h2 className="footer__title">{COMPANY.shortName}</h2>
+          <h2 className="footer__title">{COMPANY.name}</h2>
           <ul className="footer__links">
-            {NAV.map((l) => (
+            {NAV.filter((l) => l.to).map((l) => (
               <li key={l.to}>
                 <Link to={l.to}>{t(l.labelKey)}</Link>
               </li>
