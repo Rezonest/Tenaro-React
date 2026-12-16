@@ -472,9 +472,8 @@ button {
   color: var(--ink);
 }
 .brand__logo {
-  width: 132px;
+  width: 160px;
   height: auto;
-  margin: -6px -8px -4px;
 }
 /* Logo, then "Global EPC", then "Private Limited", stacked */
 .brand__text {
@@ -1785,7 +1784,7 @@ button {
   margin-bottom: 20px;
 }
 .footer__logo img {
-  width: 140px;
+  width: 180px;
 }
 .footer__brand p {
   max-width: 360px;
@@ -3608,7 +3607,7 @@ button {
     justify-content: center;
   }
   .brand__logo {
-    width: 112px;
+    width: 130px;
   }
   .brand__text strong {
     font-size: 11px;

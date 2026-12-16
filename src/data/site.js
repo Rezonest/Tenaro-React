@@ -19,7 +19,7 @@ export const SITE_URL = 'https://tenaroglobal.com';
 export const COMPANY = {
   name: 'Tenaro Global EPC Private Limited',
   shortName: 'Tenaro Global EPC Pvt Ltd',
-  logo: img('2026/03/cropped-WhatsApp-Image-2026-03-13-at-3.46.09-PM.jpeg'),
+  logo: '/images/tenaro-logo.png', // 600 × 197, transparent background
   favicon: img('2026/04/cropped-fav.png'),
   brochure: img('2026/05/Tenaro-Brochure.pdf'),
   tagline: 'Global Reach. Personalized Precision.',

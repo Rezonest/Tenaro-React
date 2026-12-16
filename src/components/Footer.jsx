@@ -10,7 +10,7 @@ export default function Footer() {
       <div className="container footer__grid">
         <div className="footer__brand">
           <Link to="/" className="footer__logo" aria-label={COMPANY.name}>
-            <img src={COMPANY.logo} alt={COMPANY.name} width="150" height="50" loading="lazy" />
+            <img src={COMPANY.logo} alt={COMPANY.name} width="600" height="197" loading="lazy" />
           </Link>
           <p>{t('company.blurb')}</p>
           <ul className="footer__certs" aria-label={t('common.certifications')}>

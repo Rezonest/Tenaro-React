@@ -139,11 +139,7 @@ export default function Header() {
       <div className="mainbar">
         <div className="container mainbar__inner">
           <Link to="/" className="brand" aria-label={t('header.homeLink', { name: COMPANY.name })}>
-            <img src={COMPANY.logo} alt={COMPANY.name} className="brand__logo" width="150" height="50" />
-            <span className="brand__text">
-              <strong>Global EPC</strong>
-              <span>Private Limited</span>
-            </span>
+            <img src={COMPANY.logo} alt={COMPANY.name} className="brand__logo" width="600" height="197" />
           </Link>
 
           <nav className={`primary-nav ${mobileOpen ? 'is-open' : ''}`} aria-label={t('header.primaryNav')}>
