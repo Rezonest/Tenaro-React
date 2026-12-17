@@ -67,7 +67,9 @@ const es = {
   'header.language': 'Idioma',
 
   // ---- Footer ----
+  'footer.linksTitle': 'Enlaces rápidos',
   'footer.aboutTitle': 'Quiénes somos',
+  'footer.followTitle': 'Síguenos',
   'footer.contactTitle': 'Contacto',
   'footer.address': '{address}, India.',
   'footer.copyright': '© Copyright <strong>{name}</strong> 2026. Todos los derechos reservados.',

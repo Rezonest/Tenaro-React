@@ -13,29 +13,10 @@ export default function Footer() {
             <img src={COMPANY.logo} alt={COMPANY.name} width="900" height="270" loading="lazy" />
           </Link>
           <p>{t('company.blurb')}</p>
-          <ul className="footer__certs" aria-label={t('common.certifications')}>
-            {CERTIFICATIONS.map((c) => (
-              <li key={c.code} title={t(c.nameKey)}>
-                <ShieldCheck size={14} /> {c.code}
-              </li>
-            ))}
-          </ul>
-          <ul className="footer__social">
-            {SOCIAL.map((s) => {
-              const Icon = SOCIAL_ICONS[s.name];
-              return (
-                <li key={s.name}>
-                  <a href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label}>
-                    <Icon size={16} />
-                  </a>
-                </li>
-              );
-            })}
-          </ul>
         </div>
 
         <div className="footer__col">
-          <h2 className="footer__title">{COMPANY.name}</h2>
+          <h2 className="footer__title">{t('footer.linksTitle')}</h2>
           <ul className="footer__links">
             {NAV.filter((l) => l.to).map((l) => (
               <li key={l.to}>
@@ -62,7 +43,8 @@ export default function Footer() {
             <li>
               <MapPin size={18} />
               <a href={CONTACT.mapLink} target="_blank" rel="noopener noreferrer">
-                {t('footer.address', { address: CONTACT.address })}
+                {/* Non-breaking hyphen so "C-346" never splits across two lines */}
+                {t('footer.address', { address: CONTACT.address.replace(/-/g, '\u2011') })}
               </a>
             </li>
             <li>
@@ -72,9 +54,9 @@ export default function Footer() {
             <li>
               <MailIcon size={18} />
               <span>
-                <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+                <a href={`mailto:${CONTACT.email}`} className="footer__email">{CONTACT.email}</a>
                 <br />
-                <a href={`mailto:${CONTACT.internationalEmail}`}>{CONTACT.internationalEmail}</a>
+                <a href={`mailto:${CONTACT.internationalEmail}`} className="footer__email">{CONTACT.internationalEmail}</a>
               </span>
             </li>
             <li>
@@ -87,6 +69,29 @@ export default function Footer() {
             </li>
           </ul>
         </div>
+      </div>
+
+      {/* Bottom row above the divider line: ISO badges on the left, social icons on the right */}
+      <div className="container footer__social-row">
+        <ul className="footer__certs" aria-label={t('common.certifications')}>
+          {CERTIFICATIONS.map((c) => (
+            <li key={c.code} title={t(c.nameKey)}>
+              <ShieldCheck size={14} /> {c.code}
+            </li>
+          ))}
+        </ul>
+        <ul className="footer__social" aria-label={t('footer.followTitle')}>
+          {SOCIAL.map((s) => {
+            const Icon = SOCIAL_ICONS[s.name];
+            return (
+              <li key={s.name}>
+                <a href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label}>
+                  <Icon size={16} />
+                </a>
+              </li>
+            );
+          })}
+        </ul>
       </div>
 
       <div className="footer__bottom">
