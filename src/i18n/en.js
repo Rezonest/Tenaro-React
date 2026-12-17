@@ -52,6 +52,7 @@ const en = {
 
   // ---- Office hours ----
   'hours.weekdays': 'Monday – Saturday: 9:00 AM – 6:00 PM',
+  'hours.weekdaysShort': 'Mon – Sat: 9:00 AM – 6:00 PM',
   'hours.sunday': 'Sunday: Closed',
   'hours.timezone': 'Time Zone: IST (UTC+5:30)',
   'hours.short': 'Mon – Sat · 9:00 AM – 6:00 PM IST',

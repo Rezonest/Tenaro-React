@@ -80,7 +80,7 @@ export default function Footer() {
             <li>
               <Clock size={18} />
               <span>
-                {t(CONTACT.hoursKeys[0])}
+                <span className="footer__hours-line">{t('hours.weekdaysShort')}</span>
                 <br />
                 {t(CONTACT.hoursKeys[1])}
               </span>

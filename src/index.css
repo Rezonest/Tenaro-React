@@ -2025,6 +2025,10 @@ button {
 .footer__contact a:hover {
   color: var(--white);
 }
+/* Keep "Monday – Saturday: 9:00 AM – 6:00 PM" on one line */
+.footer__hours-line {
+  white-space: nowrap;
+}
 .footer__bottom {
   border-top: 1px solid rgba(255, 255, 255, 0.08);
   font-size: 14px;

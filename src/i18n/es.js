@@ -51,6 +51,7 @@ const es = {
 
   // ---- Office hours ----
   'hours.weekdays': 'Lunes – sábado: 9:00 – 18:00',
+  'hours.weekdaysShort': 'Lun – sáb: 9:00 – 18:00',
   'hours.sunday': 'Domingo — Cerrado',
   'hours.timezone': 'Zona horaria: IST (UTC+5:30)',
   'hours.short': 'Lun – sáb · 9:00 – 18:00 IST',
