@@ -64,7 +64,7 @@ export const SOCIAL = [
 // migrated components read the translation keys (`labelKey`, `noteKey`, `nameKey`) through t().
 export const ABOUT_MENU = [
   { label: 'Company Profile', labelKey: 'about.companyProfile', to: '/company-profile', note: 'Who we are and what we do', noteKey: 'about.companyProfile.note' },
-  { label: 'Our Mission & Vision', labelKey: 'about.missionVision', to: '/mission-vision', note: 'Where we are headed', noteKey: 'about.missionVision.note' },
+  { label: 'Our Mission ＆ Vision', labelKey: 'about.missionVision', to: '/mission-vision', note: 'Where we are headed', noteKey: 'about.missionVision.note' },
   { label: 'Our Legacy', labelKey: 'about.legacy', to: '/our-legacy', note: 'A strategic extension of the Dehu Group', noteKey: 'about.legacy.note' },
   { label: 'Certifications', labelKey: 'about.certifications', to: '/certifications', note: 'ISO 9001, 14001 and 45001', noteKey: 'about.certifications.note' },
   { label: 'Our Partners', labelKey: 'about.partners', to: '/our-partners', note: 'Our industrial ecosystem', noteKey: 'about.partners.note' },
@@ -78,7 +78,7 @@ export const NAV = [
   // "About Us" is a menu only (no page of its own): it opens the list of About pages
   { label: 'About Us', labelKey: 'nav.about', id: 'about', children: ABOUT_MENU },
   { label: 'Global Presence', labelKey: 'nav.globalPresence', to: '/our-global-presence' },
-  { label: 'Products & Solutions', labelKey: 'nav.products', to: '/products-solutions' },
+  { label: 'Products ＆ Solutions', labelKey: 'nav.products', to: '/products-solutions' },
   { label: 'Services', labelKey: 'nav.services', to: '/services' },
   ...(HAS_PROJECTS ? [{ label: 'Projects', labelKey: 'nav.projects', to: '/projects' }] : []),
   { label: 'Career', labelKey: 'nav.career', to: '/career' },
@@ -90,5 +90,5 @@ export const FOOTER_ABOUT = ABOUT_MENU;
 export const CERTIFICATIONS = [
   { code: 'ISO 9001:2015', name: 'Quality Management System', nameKey: 'cert.qms' },
   { code: 'ISO 14001:2015', name: 'Environmental Management System', nameKey: 'cert.ems' },
-  { code: 'ISO 45001:2018', name: 'Occupational Health & Safety Management System', nameKey: 'cert.ohs' },
+  { code: 'ISO 45001:2018', name: 'Occupational Health ＆ Safety Management System', nameKey: 'cert.ohs' },
 ];

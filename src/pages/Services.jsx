@@ -30,7 +30,7 @@ function StandardsList() {
 }
 
 const SOURCING_CARDS = [
-  { icon: Search, title: 'Global Connectors', text: 'Quality inspection & Factory Acceptance Tests (FAT).' },
+  { icon: Search, title: 'Global Connectors', text: 'Quality inspection ＆ Factory Acceptance Tests (FAT).' },
   { icon: Truck, title: 'Global Logistics', text: 'Logistics and customs coordination for every consignment.' },
   { icon: Globe, title: 'Global Connectivity', text: 'Built on our deep roots in the Dehu Group’s supply chain history.' },
   { icon: Coins, title: 'Currency Strategy', text: 'A procurement strategy built on ‘Price Arbitrage’.' },
@@ -52,7 +52,7 @@ const SERVICES = [
         seamless execution with a focus on ‘Concept to Commissioning’ speed.
       </>
     ),
-    items: ['Full Project Lifecycle Management', 'Single Point of Contact for Stakeholders', 'Rigorous Risk Mitigation & Compliance'],
+    items: ['Full Project Lifecycle Management', 'Single Point of Contact for Stakeholders', 'Rigorous Risk Mitigation ＆ Compliance'],
   },
   {
     id: 'engineering',
@@ -70,7 +70,7 @@ const SERVICES = [
         sacrificing structural integrity.
       </>
     ),
-    items: ['Basic & Detailed Engineering Packages', 'Technical Feasibility & System Integration', 'Process Optimization for Industrial Efficiency'],
+    items: ['Basic ＆ Detailed Engineering Packages', 'Technical Feasibility ＆ System Integration', 'Process Optimization for Industrial Efficiency'],
   },
   {
     id: 'sourcing',
@@ -87,14 +87,14 @@ const SERVICES = [
         ensure your project stays under budget.
       </>
     ),
-    items: ['Vetted International Vendor Network', 'Quality Inspection & Factory Acceptance Tests (FAT)', 'Global Logistics & Customs Coordination'],
+    items: ['Vetted International Vendor Network', 'Quality Inspection ＆ Factory Acceptance Tests (FAT)', 'Global Logistics ＆ Customs Coordination'],
     cards: SOURCING_CARDS,
   },
   {
     id: 'construction',
     icon: HardHat,
     nav: 'Construction',
-    title: 'Precision Construction & Management',
+    title: 'Precision Construction ＆ Management',
     sub: 'On Schedule. On Budget. Beyond Safety Standards.',
     image: img('2026/04/3-1.png'),
     body: (
@@ -105,13 +105,13 @@ const SERVICES = [
         objective.
       </>
     ),
-    items: ['On-Site Installation Supervision', 'Erection & Commissioning of Industrial Units', 'Strict HSE (Health, Safety, Environment) Protocols'],
+    items: ['On-Site Installation Supervision', 'Erection ＆ Commissioning of Industrial Units', 'Strict HSE (Health, Safety, Environment) Protocols'],
   },
   {
     id: 'trade',
     icon: Scale,
-    nav: 'Trade & Commerce',
-    title: 'Strategic Trade & Commercial Bridges',
+    nav: 'Trade ＆ Commerce',
+    title: 'Strategic Trade ＆ Commercial Bridges',
     sub: 'Efficient Flows for Global Markets.',
     image: img('2026/04/serv-5-1.png'),
     body: (
@@ -122,7 +122,7 @@ const SERVICES = [
         East and Africa.
       </>
     ),
-    items: ['Cross-Border Market Identification', 'Supply Chain Optimization & Arbitrage', 'Strategic Outsourcing Solutions'],
+    items: ['Cross-Border Market Identification', 'Supply Chain Optimization ＆ Arbitrage', 'Strategic Outsourcing Solutions'],
   },
 ];
 

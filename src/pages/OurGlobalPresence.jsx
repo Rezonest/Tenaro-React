@@ -1,7 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { CtaBand, PageHero, SectionHead } from '../components/ui';
-import { CloseIcon } from '../components/Icons';
-import { COMPANIES, LOCATIONS, LOGOS } from '../data/globalPresence';
+import { ArrowRight, CloseIcon, Globe } from '../components/Icons';
+import Reveal from '../components/Reveal';
+import { companyPath } from '../data/companies';
+import { COMPANIES, LOCATIONS, LOGOS, REGIONS } from '../data/globalPresence';
 import { DOT_COLS, DOT_LAT_TOP, DOT_ROWS, DOT_STEP } from '../data/worldDots';
 import { img } from '../data/site';
 import { Rich, useT } from '../i18n';
@@ -73,8 +76,8 @@ export default function OurGlobalPresence() {
     () =>
       COMPANIES.map((c) => {
         const [px, py] = project(LOCATIONS[c.loc].ll);
-        const ax = ((c.left + 8.5) / 100) * W;
-        const ay = ((c.top + 7) / 100) * H;
+        const ax = ((c.left + 7.5) / 100) * W; // card centre (cards are 15% wide)
+        const ay = ((c.top + 6) / 100) * H;
         const ex = px;
         const ey = py - 19;
         const qx = (ax + ex) / 2 - (ey - ay) * 0.15;
@@ -142,10 +145,11 @@ export default function OurGlobalPresence() {
         compact
       />
 
-      <section className="section">
+      <section className="section gp-section">
         <div className="container">
           <SectionHead
             align="center"
+            className="section-head--wide gp-head"
             kicker={t('globalPresence.kicker')}
             title={<Rich k="globalPresence.title" />}
             lead={t('globalPresence.lead')}
@@ -221,22 +225,59 @@ export default function OurGlobalPresence() {
             ))}
           </div>
 
-          {/* Same companies as a list on smaller screens */}
-          <ul className="gp-list">
-            {COMPANIES.map((c) => (
-              <li key={c.name}>
-                <button type="button" className="gp-list__item" onClick={(e) => open(c.loc, e)}>
-                  <span className="gp-card__logo">
-                    <CompanyLogo logo={c.logo} alt="" />
-                  </span>
-                  <span>
-                    <span className="gp-card__name">{c.name}</span>
-                    <span className="gp-card__loc">{c.city}</span>
-                  </span>
-                </button>
-              </li>
-            ))}
-          </ul>
+          {/* Every company, grouped by region, with a link to its page or website (all screen sizes) */}
+          <div className="gp-regions">
+            <h3 className="gp-regions__title">{t('globalPresence.byRegion')}</h3>
+            <div className="gp-regions__grid">
+              {REGIONS.map((r, ri) => {
+                const list = r.locs.flatMap((loc) => COMPANIES.filter((c) => c.loc === loc));
+                return (
+                  <Reveal key={r.id} effect="up" delay={ri * 80} className="gp-region">
+                    <div className="gp-region__head">
+                      <span className="gp-region__icon" aria-hidden="true">
+                        <Globe size={20} />
+                      </span>
+                      <h4 className="gp-region__name">{t(`globalPresence.region.${r.id}`)}</h4>
+                      <span className="gp-region__count">{t('globalPresence.companies', { count: list.length })}</span>
+                    </div>
+                    <ul className="gp-region__list">
+                      {list.map((c) => {
+                        const body = (
+                          <>
+                            <span className="gp-co__logo">
+                              <CompanyLogo logo={c.logo} alt="" />
+                            </span>
+                            <span className="gp-co__text">
+                              <span className="gp-co__name">{c.name}</span>
+                              <span className="gp-co__city">{c.city}</span>
+                            </span>
+                          </>
+                        );
+                        return (
+                          <li key={c.name}>
+                            {c.page ? (
+                              <Link to={companyPath(c.page)} className="gp-co gp-co--link">
+                                {body}
+                                <ArrowRight size={16} className="gp-co__arrow" />
+                              </Link>
+                            ) : c.site ? (
+                              <a href={c.site} target="_blank" rel="noopener noreferrer" className="gp-co gp-co--link">
+                                {body}
+                                <span className="visually-hidden">{t('globalPresence.opensWebsite')}</span>
+                                <ArrowRight size={16} className="gp-co__arrow" />
+                              </a>
+                            ) : (
+                              <div className="gp-co">{body}</div>
+                            )}
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </Reveal>
+                );
+              })}
+            </div>
+          </div>
         </div>
       </section>
 
@@ -255,6 +296,16 @@ export default function OurGlobalPresence() {
                 <div>
                   <div className="gp-pop__name">{c.name}</div>
                   <div className="gp-pop__city">{c.city}</div>
+                  {c.page && (
+                    <Link to={companyPath(c.page)} className="gp-pop__link">
+                      {t('globalPresence.viewPage')} <ArrowRight size={16} />
+                    </Link>
+                  )}
+                  {c.site && (
+                    <a href={c.site} target="_blank" rel="noopener noreferrer" className="gp-pop__link">
+                      {t('globalPresence.viewPage')} <ArrowRight size={16} />
+                    </a>
+                  )}
                 </div>
               </div>
             ))}

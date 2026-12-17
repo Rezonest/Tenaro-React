@@ -4,24 +4,24 @@ import { Atom, Award, CheckCircle, Droplet, Factory, Flame, Layers, Leaf, Lightb
 import { img, publicUrl } from '../data/site';
 
 const ECOSYSTEM = [
-  'Heavy Equipment Manufacturing & Precision Engineering',
-  'Turnkey EPC Infrastructure & On-Site Project Management',
-  'Plant Operations, Preventive Maintenance (O&M) & Technical Consultancy',
-  'Industrial Trading, International Logistics & Supply Chain Coordination',
+  'Heavy Equipment Manufacturing ＆ Precision Engineering',
+  'Turnkey EPC Infrastructure ＆ On-Site Project Management',
+  'Plant Operations, Preventive Maintenance (O＆M) ＆ Technical Consultancy',
+  'Industrial Trading, International Logistics ＆ Supply Chain Coordination',
 ];
 
 // Sectors served, each with an icon (shown as a two-column grid)
 const SECTORS = [
   { label: 'Utility Power Generation', icon: Zap },
-  { label: 'Sugar & Distillery', icon: Leaf },
+  { label: 'Sugar ＆ Distillery', icon: Leaf },
   { label: 'Industrial Water Management', icon: Droplet },
-  { label: 'Oil & Gas Infrastructure', icon: Flame },
+  { label: 'Oil ＆ Gas Infrastructure', icon: Flame },
   { label: 'Heavy Process Industries', icon: Factory },
-  { label: 'Waste-to-Energy & Biomass', icon: Refresh },
-  { label: 'Chemicals & Petrochemicals', icon: Layers },
-  { label: 'Heavy Engineering & Metals', icon: Wrench },
+  { label: 'Waste-to-Energy ＆ Biomass', icon: Refresh },
+  { label: 'Chemicals ＆ Petrochemicals', icon: Layers },
+  { label: 'Heavy Engineering ＆ Metals', icon: Wrench },
   { label: 'Environmental Air Pollution Control', icon: ShieldCheck },
-  { label: 'Nuclear & Defense Utilities', icon: Atom },
+  { label: 'Nuclear ＆ Defense Utilities', icon: Atom },
 ];
 
 const CAPABILITIES = [
@@ -42,8 +42,8 @@ const CAPABILITIES = [
   },
   {
     icon: Lightbulb,
-    title: 'Next-Gen Innovation & O&M',
-    text: 'We pair field-tested Operations and Maintenance (O&M) methodologies with modern, digital engineering tools to guarantee optimal plant availability, thermal efficiency and lifecycle reliability.',
+    title: 'Next-Gen Innovation ＆ O＆M',
+    text: 'We pair field-tested Operations and Maintenance (O＆M) methodologies with modern, digital engineering tools to guarantee optimal plant availability, thermal efficiency and lifecycle reliability.',
   },
   {
     icon: Leaf,

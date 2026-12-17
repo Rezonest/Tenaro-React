@@ -169,6 +169,6 @@ export const CONTACT_REQUIREMENTS = [
   { id: 'turnkey', key: 'contact.req.turnkey', name: 'Turnkey EPC' },
   { id: 'balance', key: 'contact.req.balance', name: 'Balance of Scope' },
   { id: 'equipment', key: 'contact.req.equipment', name: 'Equipment supply' },
-  { id: 'sourcing', key: 'contact.req.sourcing', name: 'Sourcing & trade' },
+  { id: 'sourcing', key: 'contact.req.sourcing', name: 'Sourcing ＆ trade' },
   { id: 'partnership', key: 'contact.req.partnership', name: 'Partnership' },
 ];

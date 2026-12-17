@@ -12,53 +12,53 @@ const VERTICALS = [
     image: publicUrl('/images/solutions-01-bim-model.jpg'),
     contain: true,
     icon: Compass,
-    title: 'Multidisciplinary Engineering, Simulation & BIM',
-    short: 'Engineering & BIM',
+    title: 'Multidisciplinary Engineering, Simulation ＆ BIM',
+    short: 'Engineering ＆ BIM',
     sub: 'Mechanical, piping, structural, electrical and advanced analysis engineering for boilers, process plants and industrial infrastructure.',
     items: [
-      'Mechanical & Thermal Engineering',
-      'Piping Engineering & Stress Analysis',
-      'Civil, Structural & Reinforcement Engineering',
-      'Advanced Engineering Analysis (FEA & CFD)',
-      'Electrical, Instrumentation & Control Engineering',
-      'Specialised Non-Plant Infrastructure & Renewable Structural Design',
+      'Mechanical ＆ Thermal Engineering',
+      'Piping Engineering ＆ Stress Analysis',
+      'Civil, Structural ＆ Reinforcement Engineering',
+      'Advanced Engineering Analysis (FEA ＆ CFD)',
+      'Electrical, Instrumentation ＆ Control Engineering',
+      'Specialised Non-Plant Infrastructure ＆ Renewable Structural Design',
     ],
   },
   {
     image: publicUrl('/images/solutions-02-fabricated-parts.jpg'),
     contain: true,
     icon: Factory,
-    title: 'Heavy Manufacturing & Certified Pressure Equipment and Vessels',
+    title: 'Heavy Manufacturing ＆ Certified Pressure Equipment and Vessels',
     short: 'Heavy Manufacturing',
     sub: 'Boiler pressure parts, certified pressure equipment, precision components and fabricated auxiliaries, fabricated to Indian Boiler Regulations (IBR).',
     items: [
-      'Heavy & Light Structural Steel Fabrication',
-      'Boiler Pressure Parts & Steam Generation Components',
-      'Pressure Classification & Compliance',
-      'Precision Machining & Industrial Hardware',
-      'Industrial Fans, Blowers & Air Movement Systems',
-      'Fabricated Industrial Equipment & Auxiliaries',
+      'Heavy ＆ Light Structural Steel Fabrication',
+      'Boiler Pressure Parts ＆ Steam Generation Components',
+      'Pressure Classification ＆ Compliance',
+      'Precision Machining ＆ Industrial Hardware',
+      'Industrial Fans, Blowers ＆ Air Movement Systems',
+      'Fabricated Industrial Equipment ＆ Auxiliaries',
     ],
   },
   {
     image: publicUrl('/images/vertical-03-epc-waste-to-energy.jpg'),
     icon: Layers,
-    title: 'Turnkey EPC, Energy, Biofuels & Waste-to-Energy',
-    short: 'Turnkey EPC & Energy',
+    title: 'Turnkey EPC, Energy, Biofuels ＆ Waste-to-Energy',
+    short: 'Turnkey EPC ＆ Energy',
     sub: 'Turnkey thermal and captive power plants up to 15 MW and industrial boilers from 10 to 150 TPH, through erection, testing, commissioning and operational support.',
     items: [
       'Thermal Power and Captive Power Plants',
       'Industrial Boilers and Cogeneration Systems',
       'Sugar Mill Engineering and Processing Plants',
       'Bio-Ethanol and Distillery Engineering',
-      'Municipal Solid Waste & Waste-to-Energy Systems',
+      'Municipal Solid Waste ＆ Waste-to-Energy Systems',
     ],
   },
   {
     image: publicUrl('/images/vertical-04-civil-erection-rigging.jpg'),
     icon: HardHat,
-    title: 'Civil & Ground Engineering, Heavy Erection & Rigging',
-    short: 'Civil & Erection',
+    title: 'Civil ＆ Ground Engineering, Heavy Erection ＆ Rigging',
+    short: 'Civil ＆ Erection',
     sub: 'Foundations and excavation systems developed for industrial loads, ground conditions and practical site access, with heavy erection and piping installation.',
     items: [
       'Ground Engineering and Civil Substructures',
@@ -70,8 +70,8 @@ const VERTICALS = [
   {
     image: publicUrl('/images/vertical-05-plant-revamping.jpg'),
     icon: Wrench,
-    title: 'Plant Revamping, Modernisation & Emissions Retrofits',
-    short: 'Revamping & Retrofits',
+    title: 'Plant Revamping, Modernisation ＆ Emissions Retrofits',
+    short: 'Revamping ＆ Retrofits',
     sub: 'Targeted upgrades that address changing fuel requirements, constrained steam output, aging equipment and tightening emissions obligations.',
     items: [
       'Fuel Conversion and Combustion System Retrofits',
@@ -82,22 +82,22 @@ const VERTICALS = [
   {
     image: publicUrl('/images/vertical-06-operations-maintenance.jpg'),
     icon: Zap,
-    title: 'Operations, Maintenance & Plant Field Services',
-    short: 'O&M & Field Services',
-    sub: 'Long-term O&M, planned shutdowns, emergency repairs, technical audits and field services for safe, dependable operation.',
+    title: 'Operations, Maintenance ＆ Plant Field Services',
+    short: 'O＆M ＆ Field Services',
+    sub: 'Long-term O＆M, planned shutdowns, emergency repairs, technical audits and field services for safe, dependable operation.',
     items: [
       'Comprehensive Plant Operations and Maintenance',
       'Plant Shutdowns and Turnaround Management',
       'Technical Audits and Reliability Engineering',
-      'Technical Workforce Supply & Mobilisation',
+      'Technical Workforce Supply ＆ Mobilisation',
     ],
   },
   {
     image: publicUrl('/images/solutions-07-air-cargo.jpg'),
     contain: true,
     icon: Package,
-    title: 'Strategic Sourcing, Specialty Materials & Project Logistics',
-    short: 'Sourcing & Logistics',
+    title: 'Strategic Sourcing, Specialty Materials ＆ Project Logistics',
+    short: 'Sourcing ＆ Logistics',
     sub: 'Technical buying, specialist distribution, supplier coordination and project logistics that bridge procurement and site delivery.',
     items: [
       'Industrial Procurement and Bought-Out Equipment',
@@ -109,8 +109,8 @@ const VERTICALS = [
   {
     image: publicUrl('/images/vertical-08-quality-ndt.jpg'),
     icon: ClipboardCheck,
-    title: 'Quality Assurance, Third-Party Inspection & NDT',
-    short: 'QA, Inspection & NDT',
+    title: 'Quality Assurance, Third-Party Inspection ＆ NDT',
+    short: 'QA, Inspection ＆ NDT',
     sub: 'Quality management aligned with ISO 9001, 14001 and 45001, with non-destructive testing, pressure testing and inspection at every stage.',
     items: [
       'Quality Management and Compliance',
@@ -121,8 +121,8 @@ const VERTICALS = [
   {
     image: publicUrl('/images/vertical-09-industrial-staffing.jpg'),
     icon: Users,
-    title: 'Industrial Staffing, Technical Recruitment & Global Deputation',
-    short: 'Staffing & Deputation',
+    title: 'Industrial Staffing, Technical Recruitment ＆ Global Deputation',
+    short: 'Staffing ＆ Deputation',
     sub: 'Permanent, contractual and temporary recruitment, trade-tested crews and workforce deputation for EPC, power and industrial projects.',
     items: [
       'Corporate and Technical Staffing Solutions',
@@ -145,7 +145,7 @@ const MODELS = [
   },
   {
     icon: Ship,
-    title: 'Trading & Supply',
+    title: 'Trading ＆ Supply',
     text: 'Cross-border supply of equipment and materials by leveraging supplier networks, pricing advantages and logistics coordination.',
   },
 ];
@@ -291,7 +291,7 @@ export default function ProductsSolutions() {
         title="Products and Solutions"
         lead="Nine capability verticals under one roof, combining engineering, manufacturing, EPC contracting, procurement and global supply."
         image={img('2026/04/ps1-1.png')}
-        crumbs={[{ label: 'Products & Solutions' }]}
+        crumbs={[{ label: 'Products ＆ Solutions' }]}
       />
 
       <VerticalTabs />

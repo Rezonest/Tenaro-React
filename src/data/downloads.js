@@ -42,7 +42,7 @@ export const DOWNLOADS = [
   },
   {
     id: 'sugar-distillery',
-    title: 'Sugar & Distillery Plant Solutions',
+    title: 'Sugar ＆ Distillery Plant Solutions',
     file: publicUrl('/downloads/Sugar-Distillery-Plant-Solutions.pdf'),
     cover: publicUrl('/downloads/covers/Sugar-Distillery-Plant-Solutions.jpg'),
   },

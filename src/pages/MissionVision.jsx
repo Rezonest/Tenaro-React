@@ -30,10 +30,10 @@ export default function MissionVision() {
   return (
     <>
       <PageHero
-        title="Our Mission & Vision"
+        title="Our Mission ＆ Vision"
         lead="About Tenaro Global EPC Private Limited — what we are building, and how we intend to deliver it."
         image={img('2026/04/Gemini_Generated_Image_xd09c7xd09c7xd09.jpg')}
-        crumbs={[{ label: 'About Us', plain: true }, { label: 'Our Mission & Vision' }]}
+        crumbs={[{ label: 'About Us', plain: true }, { label: 'Our Mission ＆ Vision' }]}
       />
 
       <section className="section">

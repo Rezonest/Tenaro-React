@@ -17,7 +17,7 @@ const en = {
   'nav.home': 'Home',
   'nav.about': 'About Us',
   'nav.globalPresence': 'Global Presence',
-  'nav.products': 'Products & Solutions',
+  'nav.products': 'Products ＆ Solutions',
   'nav.services': 'Services',
   'nav.career': 'Career',
   'nav.contact': 'Contact Us',
@@ -25,7 +25,7 @@ const en = {
   // ---- About Us sub-menu ----
   'about.companyProfile': 'Company Profile',
   'about.companyProfile.note': 'Who we are and what we do',
-  'about.missionVision': 'Our Mission & Vision',
+  'about.missionVision': 'Our Mission ＆ Vision',
   'about.missionVision.note': 'Where we are headed',
   'about.legacy': 'Our Legacy',
   'about.legacy.note': 'A strategic extension of the Dehu Group',
@@ -44,11 +44,34 @@ const en = {
   'globalPresence.close': 'Close',
   'meta.globalPresence.title': 'Our Global Presence',
   'meta.globalPresence.description': 'A worldwide network delivering engineering excellence across key markets.',
+  'globalPresence.viewPage': 'View company page',
+  'globalPresence.byRegion': 'Our companies by region',
+  'globalPresence.region.americas': 'Americas',
+  'globalPresence.region.europe': 'Europe',
+  'globalPresence.region.mea': 'Middle East ＆ Africa',
+  'globalPresence.region.apac': 'Asia-Pacific',
+  'globalPresence.companies': '{count} companies',
+  'globalPresence.opensWebsite': '(opens the company website in a new tab)',
+
+  // ---- Company pages (/our-global-presence/<slug>); the company text itself is in src/data/companies.js ----
+  'company.activities': 'Business Activities',
+  'company.focus': 'Key Industry Focus',
+  'company.info': 'Company Information',
+  'company.address': 'Registered Address',
+  'company.email': 'Email',
+  'meta.companyUsa.title': 'Tenaro Global USA LLC',
+  'meta.companyUsa.description': 'Tenaro Global USA LLC is a company established in Jacksonville, Florida, United States.',
+  'meta.companyCanada.title': 'Tenaro Global Canada Inc',
+  'meta.companyCanada.description': 'Tenaro Global Canada Inc is a company established in Brampton, Ontario, Canada.',
+  'meta.companyGermany.title': 'Tenaro Global UG',
+  'meta.companyGermany.description': 'Tenaro Global UG is a company established in Frankfurt, Germany.',
+  'meta.companyUae.title': 'Tenaro Global UAE LLC',
+  'meta.companyUae.description': 'Tenaro Global UAE LLC is a company established in the United Arab Emirates.',
 
   // ---- Certification names (codes stay untranslated) ----
   'cert.qms': 'Quality Management System',
   'cert.ems': 'Environmental Management System',
-  'cert.ohs': 'Occupational Health & Safety Management System',
+  'cert.ohs': 'Occupational Health ＆ Safety Management System',
 
   // ---- Office hours ----
   'hours.weekdays': 'Monday – Saturday: 9:00 AM – 6:00 PM',
@@ -106,31 +129,31 @@ const en = {
   'home.caps.title': 'Key Capabilities',
   'home.caps.lead':
     'Nine integrated capabilities under one roof, so every project moves from blueprint to handover with a single accountable partner.',
-  'home.caps.eng.title': 'Multidisciplinary Engineering, Simulation & BIM',
+  'home.caps.eng.title': 'Multidisciplinary Engineering, Simulation ＆ BIM',
   'home.caps.eng.text':
     'Multidisciplinary design, simulation and BIM modelling to plan projects before they reach site.',
-  'home.caps.mfg.title': 'Heavy Manufacturing & Certified Pressure Equipment and Vessels',
+  'home.caps.mfg.title': 'Heavy Manufacturing ＆ Certified Pressure Equipment and Vessels',
   'home.caps.mfg.text':
     'Heavy fabrication of certified pressure equipment and vessels for industrial clients.',
-  'home.caps.epc.title': 'Turnkey EPC, Energy, Biofuels & Waste-to-Energy',
+  'home.caps.epc.title': 'Turnkey EPC, Energy, Biofuels ＆ Waste-to-Energy',
   'home.caps.epc.text':
     'Turnkey EPC delivery across energy, biofuels and waste-to-energy projects, from design to commissioning.',
-  'home.caps.civil.title': 'Civil & Ground Engineering, Heavy Erection & Rigging',
+  'home.caps.civil.title': 'Civil ＆ Ground Engineering, Heavy Erection ＆ Rigging',
   'home.caps.civil.text':
     'Civil and ground works, heavy erection and rigging, carried out on site under one team.',
-  'home.caps.revamp.title': 'Plant Revamping, Modernisation & Emissions Retrofits',
+  'home.caps.revamp.title': 'Plant Revamping, Modernisation ＆ Emissions Retrofits',
   'home.caps.revamp.text':
     'Revamping and modernising existing plants, including emissions retrofits.',
-  'home.caps.ops.title': 'Operations, Maintenance & Plant Field Services',
+  'home.caps.ops.title': 'Operations, Maintenance ＆ Plant Field Services',
   'home.caps.ops.text':
     'Operations, maintenance and field services that keep plants running after handover.',
-  'home.caps.sourcing.title': 'Strategic Sourcing, Specialty Materials & Project Logistics',
+  'home.caps.sourcing.title': 'Strategic Sourcing, Specialty Materials ＆ Project Logistics',
   'home.caps.sourcing.text':
     'Strategic sourcing of specialty materials, moved to site through managed project logistics.',
-  'home.caps.qa.title': 'Quality Assurance, Third-Party Inspection & NDT',
+  'home.caps.qa.title': 'Quality Assurance, Third-Party Inspection ＆ NDT',
   'home.caps.qa.text':
     'Quality assurance, third-party inspection and non-destructive testing (NDT) at every stage.',
-  'home.caps.staffing.title': 'Industrial Staffing, Technical Recruitment & Global Deputation',
+  'home.caps.staffing.title': 'Industrial Staffing, Technical Recruitment ＆ Global Deputation',
   'home.caps.staffing.text':
     'Industrial staffing, technical recruitment and global deputation of skilled people to project sites.',
 
@@ -142,31 +165,31 @@ const en = {
 
   // ---- Home: sectors ----
   'home.sectors.kicker': 'Sectors we serve',
-  'home.sectors.title': 'Industries & sectors served',
+  'home.sectors.title': 'Industries ＆ sectors served',
   'home.sectors.lead':
     'Our capabilities are most valuable where equipment performance, operational reliability and successful execution must work together.',
-  'home.sectors.thermal.title': 'Thermal & Captive Power Generation',
+  'home.sectors.thermal.title': 'Thermal ＆ Captive Power Generation',
   'home.sectors.thermal.text':
     'Industrial boilers, captive power facilities, cogeneration packages, boiler pressure parts, turbine balance-of-plant systems and operational support for power and steam utilities.',
-  'home.sectors.wte.title': 'Waste-to-Energy & Biomass',
+  'home.sectors.wte.title': 'Waste-to-Energy ＆ Biomass',
   'home.sectors.wte.text':
     'Municipal solid waste processing, RDF preparation and combustion, biomass- and agro-residue-fired energy systems, and associated environmental controls.',
-  'home.sectors.sugar.title': 'Sugar Mills & Ethanol Distilleries',
+  'home.sectors.sugar.title': 'Sugar Mills ＆ Ethanol Distilleries',
   'home.sectors.sugar.text':
     'Sugarcane preparation and milling, juice evaporation and crystallisation, distillation utilities, ethanol infrastructure and integrated energy-efficiency improvements.',
-  'home.sectors.chem.title': 'Chemicals & Petrochemicals',
+  'home.sectors.chem.title': 'Chemicals ＆ Petrochemicals',
   'home.sectors.chem.text':
     'Engineered vessels, heat exchangers and tanks, process piping, instrumentation, utility networks and complete equipment integration.',
-  'home.sectors.heavy.title': 'Heavy Engineering & Metals',
+  'home.sectors.heavy.title': 'Heavy Engineering ＆ Metals',
   'home.sectors.heavy.text':
     'Structural fabrication, equipment erection, mechanical integration, steel-plant utilities and specialist industrial process equipment.',
   'home.sectors.apc.title': 'Environmental Air Pollution Control',
   'home.sectors.apc.text':
     'ESP systems, baghouses, flue-gas desulfurization, de-NOx technologies, emission-control retrofits and industrial exhaust management.',
-  'home.sectors.water.title': 'Industrial Water & Wastewater Infrastructure',
+  'home.sectors.water.title': 'Industrial Water ＆ Wastewater Infrastructure',
   'home.sectors.water.text':
     'Industrial water-handling, wastewater treatment infrastructure, ZLD integration, process utilities and connected piping systems.',
-  'home.sectors.nuclear.title': 'Nuclear & Defense Utilities',
+  'home.sectors.nuclear.title': 'Nuclear ＆ Defense Utilities',
   'home.sectors.nuclear.text':
     'Specialised engineering, precision manufacturing and industrial utility infrastructure, subject to applicable client qualifications, project approvals and statutory requirements.',
   // Earlier sector names, still used to label project case studies (CaseStudy.sector)
@@ -203,7 +226,7 @@ const en = {
 
   // ---- Services: standards & codes ----
   'standards.kicker': 'Quality',
-  'standards.title': 'Standards & codes we work to',
+  'standards.title': 'Standards ＆ codes we work to',
   'standards.lead': 'Engineering, product and industry standards applied in our projects.',
   'standards.certified': '(certified)',
 
@@ -241,7 +264,7 @@ const en = {
   'map.country.AU': 'Australia',
   'map.country.IN': 'India',
   'map.viewGroup': 'Map view',
-  'map.view.regional': 'Europe, Africa & India',
+  'map.view.regional': 'Europe, Africa ＆ India',
   'map.view.world': 'World',
   'map.panel.hint': 'Select a region, a marker or a country to see details.',
   'map.panel.kicker': 'Region',
@@ -258,7 +281,7 @@ const en = {
   // ---- Typical scope labels (region panels) ----
   'scope.turnkey': 'Turnkey EPC',
   'scope.balance': 'Balance of Scope',
-  'scope.trading': 'Trading & Supply',
+  'scope.trading': 'Trading ＆ Supply',
 
   // ---- Export & logistics strip (items show only once confirmed in src/data/international.js) ----
   'export.title': 'Export and logistics support',
@@ -268,7 +291,7 @@ const en = {
   'export.incoterms.text': 'Quotations on {incoterms} terms (Incoterms® 2020), agreed order by order.',
   'export.docs.title': 'Export documentation',
   'export.docs.text': 'Commercial invoice, packing list and certificate of origin prepared for customs clearance.',
-  'export.fat.title': 'Pre-dispatch inspection & FAT',
+  'export.fat.title': 'Pre-dispatch inspection ＆ FAT',
   'export.fat.text': 'Inspection and factory acceptance testing before goods leave the works.',
   'export.tpi.title': 'Third-party inspection support',
   'export.tpi.text': 'Coordination with the inspection agency you nominate.',
@@ -337,8 +360,8 @@ const en = {
   'contact.form.submit': 'Submit',
   'contact.form.sent': "Your email app should open with the message ready to send. If it doesn't, write to us at {email}.",
   'contact.topic.epc': 'EPC project enquiry',
-  'contact.topic.procurement': 'Procurement & sourcing',
-  'contact.topic.trade': 'Trade & supply',
+  'contact.topic.procurement': 'Procurement ＆ sourcing',
+  'contact.topic.trade': 'Trade ＆ supply',
   'contact.topic.partnership': 'Partnership',
   'contact.topic.careers': 'Careers',
   'contact.topic.other': 'Other',
@@ -358,7 +381,7 @@ const en = {
   'contact.req.turnkey': 'Turnkey EPC',
   'contact.req.balance': 'Balance of Scope',
   'contact.req.equipment': 'Equipment supply',
-  'contact.req.sourcing': 'Sourcing & trade',
+  'contact.req.sourcing': 'Sourcing ＆ trade',
   'contact.req.partnership': 'Partnership',
   'map.country.GH': 'Ghana',
   'map.country.CA': 'Canada',
@@ -375,18 +398,18 @@ const en = {
   'meta.companyProfile.title': 'Company Profile',
   'meta.companyProfile.description':
     'A multi-sector EPC company with strong engineering and commercial expertise.',
-  'meta.missionVision.title': 'Our Mission & Vision',
+  'meta.missionVision.title': 'Our Mission ＆ Vision',
   'meta.missionVision.description':
     'About Tenaro Global EPC Private Limited — what we are building, and how we intend to deliver it.',
   'meta.legacy.title': 'Our Legacy',
   'meta.legacy.description': 'A strategic extension of the international ambitions of the Dehu Group of Companies.',
   'meta.certifications.title': 'Certifications',
   'meta.certifications.description':
-    'Compliance & Quality — we adhere to the most stringent international standards for quality and safety. ISO 9001:2015, ISO 14001:2015 and ISO 45001:2018.',
+    'Compliance ＆ Quality — we adhere to the most stringent international standards for quality and safety. ISO 9001:2015, ISO 14001:2015 and ISO 45001:2018.',
   'meta.partners.title': 'Our Partners',
   'meta.partners.description':
     'A strong and reliable industrial ecosystem of manufacturing partners, engineering collaborators and supplier networks across India and international markets.',
-  'meta.products.title': 'Products & Solutions',
+  'meta.products.title': 'Products ＆ Solutions',
   'meta.products.description':
     'Sector-focused solutions across the energy, oil and gas, and process industries through a combination of EPC contracting, procurement and global supply solutions.',
   'meta.services.title': 'Services',

@@ -20,7 +20,7 @@ const LIFE = [
 
 const STEPS = [
   { n: '1', title: 'Apply', text: 'Submit your CV via our portal.' },
-  { n: '2', title: 'Connect', text: 'Technical & aptitude interview with the department head.' },
+  { n: '2', title: 'Connect', text: 'Technical ＆ aptitude interview with the department head.' },
   { n: '3', title: 'Join', text: 'Onboarding and project orientation.' },
 ];
 
@@ -156,12 +156,12 @@ export default function Career() {
 
       <section className="section section--navy">
         <div className="container">
-          <SectionHead light kicker="Training & Internships" title="Empowering Future Innovators." />
+          <SectionHead light kicker="Training ＆ Internships" title="Empowering Future Innovators." />
           <div className="training">
             <Reveal effect="left" className="training-card">
               <img src={img('2026/04/c3.jpg')} alt="" loading="lazy" />
               <h3>For Freshers</h3>
-              <p>A three-month structured internship covering P&amp;IDs, project planning and site coordination.</p>
+              <p>A three-month structured internship covering P＆IDs, project planning and site coordination.</p>
             </Reveal>
             <Reveal effect="right" className="training-card">
               <img src={img('2026/04/c5.jpg')} alt="" loading="lazy" />

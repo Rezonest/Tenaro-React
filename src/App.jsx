@@ -6,6 +6,7 @@ import ChatWidget from './components/ChatWidget';
 import Home from './pages/Home';
 import NotFound from './pages/NotFound';
 import { HAS_PROJECTS, SITE_URL } from './data/site';
+import { COMPANY_PAGES, companyPath } from './data/companies';
 
 // Home loads with the first visit; every other page is downloaded only when it is opened,
 // so the first load is smaller. Each lazy page is a separate file in the build.
@@ -20,6 +21,7 @@ const Services = lazy(() => import('./pages/Services'));
 const Projects = lazy(() => import('./pages/Projects'));
 const Career = lazy(() => import('./pages/Career'));
 const Contact = lazy(() => import('./pages/Contact'));
+const CompanyPage = lazy(() => import('./pages/CompanyPage'));
 const Disclaimer = lazy(() => import('./pages/Legal').then((m) => ({ default: m.Disclaimer })));
 const PrivacyPolicy = lazy(() => import('./pages/Legal').then((m) => ({ default: m.PrivacyPolicy })));
 import { useT } from './i18n';
@@ -33,6 +35,8 @@ const PAGE_META = {
   '/certifications': 'certifications',
   '/our-partners': 'partners',
   '/our-global-presence': 'globalPresence',
+  // One page per company abroad: /our-global-presence/<slug> -> meta.<metaId>
+  ...Object.fromEntries(Object.entries(COMPANY_PAGES).map(([slug, c]) => [companyPath(slug), c.metaId])),
   '/products-solutions': 'products',
   '/services': 'services',
   ...(HAS_PROJECTS ? { '/projects': 'projects' } : {}),
@@ -110,6 +114,7 @@ export default function App() {
           <Route path="/certifications" element={<Certifications />} />
           <Route path="/our-partners" element={<OurPartners />} />
           <Route path="/our-global-presence" element={<OurGlobalPresence />} />
+          <Route path="/our-global-presence/:slug" element={<CompanyPage />} />
           <Route path="/products-solutions" element={<ProductsSolutions />} />
           <Route path="/services" element={<Services />} />
           {/* Only while there are case studies; otherwise /projects shows the 404 page */}
