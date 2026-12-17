@@ -25,7 +25,7 @@ export default function Certifications() {
     <>
       <PageHero
         title="Our Industry Credentials"
-        lead="Compliance & Quality — we adhere to the most stringent international standards for quality and safety."
+        lead="Compliance ＆ Quality — we adhere to the most stringent international standards for quality and safety."
         image={img('2026/04/Untitled-design-15.png')}
         crumbs={[{ label: 'About Us', plain: true }, { label: 'Certifications' }]}
       />

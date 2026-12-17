@@ -19,7 +19,7 @@ export const LOGOS = {
  */
 export const LOCATIONS = {
   jax: { label: 'Jacksonville, United States', ll: [-81.66, 30.33] },
-  tor: { label: 'Canada', ll: [-79.38, 43.65] },
+  tor: { label: 'Brampton, Canada', ll: [-79.76, 43.68] },
   gua: { label: 'Guatemala City, Guatemala', ll: [-90.51, 14.63] },
   sao: { label: 'Brazil', ll: [-46.63, -23.55] },
   lon: { label: 'London, United Kingdom', ll: [-0.13, 51.51] },
@@ -34,18 +34,32 @@ export const LOCATIONS = {
 /**
  * Companies shown as cards around the map. `left` / `top` place the card on the map stage (percent),
  * `from` is the side the card slides in from.
- * @type {{ name: string, city: string, logo: keyof typeof LOGOS, loc: keyof typeof LOCATIONS, left: number, top: number, from: 'left' | 'right' | 'top' | 'bottom' }[]}
+ * `page` (optional) is the company's own page: a key of COMPANY_PAGES in companies.js, linked from the pin dialog.
+ * `site` (optional) is the company's own website, linked from the pin dialog (opens in a new tab).
+ * @type {{ name: string, city: string, logo: keyof typeof LOGOS, loc: keyof typeof LOCATIONS, left: number, top: number, from: 'left' | 'right' | 'top' | 'bottom', page?: string, site?: string }[]}
  */
 export const COMPANIES = [
-  { name: 'Tenaro Global USA LLC', city: 'Jacksonville, United States', logo: 'tenaro', loc: 'jax', left: 3.4, top: 10.8, from: 'left' },
-  { name: 'Tenaro Global UG', city: 'Frankfurt, Germany', logo: 'tenaro', loc: 'fra', left: 29.2, top: 5.6, from: 'top' },
-  { name: 'Grandspan Engineering & Projects Limited', city: 'London, United Kingdom', logo: 'grandspan', loc: 'lon', left: 54, top: 4.7, from: 'top' },
-  { name: 'Fusion Global EPC Pte Ltd', city: 'Singapore', logo: 'fusion', loc: 'sin', left: 78.8, top: 15.4, from: 'right' },
-  { name: 'Stratech', city: 'Guatemala City, Guatemala', logo: 'stratech', loc: 'gua', left: 2.2, top: 44.8, from: 'left' },
-  { name: 'Tekno Vyote Engineering Solutions Limited', city: 'Nairobi, Kenya', logo: 'tekno', loc: 'nbo', left: 80.3, top: 40.7, from: 'right' },
-  { name: 'Tenaro Global Brazil', city: 'Brazil', logo: 'tenaro', loc: 'sao', left: 2.6, top: 69.9, from: 'left' },
-  { name: 'Stochos Engineering & Projects Ltd', city: 'Accra, Ghana', logo: 'stochos', loc: 'acc', left: 35.2, top: 67.6, from: 'bottom' },
-  { name: 'Tenaro Global LLC', city: 'Dubai, UAE', logo: 'tenaro', loc: 'dxb', left: 53, top: 73.6, from: 'bottom' },
-  { name: 'Tenaro Global Canada', city: 'Canada', logo: 'tenaro', loc: 'tor', left: 19.6, top: 78.5, from: 'bottom' }, // live page: top 82 (moved up so the card isn't clipped)
-  { name: 'Apex Projects & Services', city: 'Perth, Australia', logo: 'apex', loc: 'per', left: 81, top: 63.6, from: 'right' },
+  { name: 'Tenaro Global USA LLC', city: 'Jacksonville, United States', logo: 'tenaro', loc: 'jax', left: 2.2, top: 33, from: 'left', page: 'usa' },
+  { name: 'Tenaro Global UG', city: 'Frankfurt, Germany', logo: 'tenaro', loc: 'fra', left: 51, top: 4.7, from: 'top', page: 'germany' },
+  { name: 'Grandspan Engineering ＆ Projects Limited', city: 'London, United Kingdom', logo: 'grandspan', loc: 'lon', left: 28, top: 4.7, from: 'top', site: 'https://grandspan.co.uk/' },
+  { name: 'Fusion Global EPC Pte Ltd', city: 'Singapore', logo: 'fusion', loc: 'sin', left: 81, top: 36, from: 'right' },
+  { name: 'Stratech', city: 'Guatemala City, Guatemala', logo: 'stratech', loc: 'gua', left: 2.2, top: 61, from: 'left', site: 'https://stratech.in/' },
+  { name: 'Tekno Vyote Engineering Solutions Limited', city: 'Nairobi, Kenya', logo: 'tekno', loc: 'nbo', left: 57, top: 79, from: 'bottom', site: 'https://teknovyoteeng.com/' },
+  { name: 'Tenaro Global Brazil', city: 'Brazil', logo: 'tenaro', loc: 'sao', left: 19, top: 79, from: 'bottom' },
+  { name: 'Stochos Engineering ＆ Projects Ltd', city: 'Accra, Ghana', logo: 'stochos', loc: 'acc', left: 38, top: 79, from: 'bottom', site: 'https://www.stochosengg.com/' },
+  { name: 'Tenaro Global UAE LLC', city: 'Dubai, UAE', logo: 'tenaro', loc: 'dxb', left: 81, top: 9, from: 'right', page: 'uae' },
+  { name: 'Tenaro Global Canada Inc', city: 'Brampton, Canada', logo: 'tenaro', loc: 'tor', left: 2.2, top: 5, from: 'left', page: 'canada' },
+  { name: 'Apex Projects ＆ Services', city: 'Perth, Australia', logo: 'apex', loc: 'per', left: 81, top: 66, from: 'right', site: 'https://apexprojectsandservices.com/' },
+];
+
+/**
+ * Regions for the company list under the map, in display order. `locs` are LOCATIONS keys, in the order shown;
+ * every company on the map must be in exactly one region. Region names: globalPresence.region.<id> in src/i18n.
+ * @type {{ id: string, locs: (keyof typeof LOCATIONS)[] }[]}
+ */
+export const REGIONS = [
+  { id: 'americas', locs: ['jax', 'tor', 'sao', 'gua'] },
+  { id: 'europe', locs: ['fra', 'lon'] },
+  { id: 'mea', locs: ['dxb', 'nbo', 'acc'] },
+  { id: 'apac', locs: ['sin', 'per'] },
 ];

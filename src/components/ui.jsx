@@ -5,12 +5,13 @@ import { useT } from '../i18n';
 
 // Inner-page banner: breadcrumb, title and a short lead over a darkened photo.
 // `above` (optional) is shown between the breadcrumb and the title, e.g. a logo lock-up.
-export function PageHero({ title, lead, image, crumbs = [], children, above, compact = false }) {
+// imagePosition (optional): which part of the photo to keep in view, as a CSS background-position.
+export function PageHero({ title, lead, image, imagePosition, crumbs = [], children, above, compact = false }) {
   const { t } = useT();
   return (
     <section
       className={`page-hero ${compact ? 'page-hero--compact' : ''}`}
-      style={image ? { '--hero-img': `url("${image}")` } : undefined}
+      style={image ? { '--hero-img': `url("${image}")`, ...(imagePosition && { '--hero-pos': imagePosition }) } : undefined}
     >
       <div className="container page-hero__inner">
         <nav className="crumbs" aria-label={t('common.breadcrumb')}>

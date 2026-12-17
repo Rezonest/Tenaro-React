@@ -36,7 +36,7 @@ export const REGIONS = [
     id: 'eu',
     label: 'Europe',
     places: [
-      { code: 'GB', name: 'London, United Kingdom', city: 'London', lon: -0.13, lat: 51.51, kind: 'partner', note: 'Grandspan Engineering & Projects Limited' },
+      { code: 'GB', name: 'London, United Kingdom', city: 'London', lon: -0.13, lat: 51.51, kind: 'partner', note: 'Grandspan Engineering ＆ Projects Limited' },
       { code: 'DE', name: 'Frankfurt, Germany', city: 'Frankfurt', lon: 8.68, lat: 50.11, kind: 'office', note: 'Tenaro Global UG' },
     ],
   },
@@ -51,7 +51,7 @@ export const REGIONS = [
     id: 'af',
     label: 'Africa',
     places: [
-      { code: 'GH', name: 'Accra, Ghana', city: 'Accra', lon: -0.19, lat: 5.6, kind: 'partner', note: 'Stochos Engineering & Projects Ltd' },
+      { code: 'GH', name: 'Accra, Ghana', city: 'Accra', lon: -0.19, lat: 5.6, kind: 'partner', note: 'Stochos Engineering ＆ Projects Ltd' },
       { code: 'KE', name: 'Nairobi, Kenya', city: 'Nairobi', lon: 36.82, lat: -1.29, kind: 'partner', note: 'Tekno Vyote Engineering Solutions Limited' },
     ],
   },
@@ -60,7 +60,7 @@ export const REGIONS = [
     label: 'Asia-Pacific',
     places: [
       { code: 'SG', name: 'Singapore', lon: 103.82, lat: 1.35, kind: 'partner', note: 'Fusion Global EPC Pte Ltd' },
-      { code: 'AU', name: 'Perth, Australia', city: 'Perth', lon: 115.86, lat: -31.95, kind: 'partner', note: 'Apex Projects & Services' },
+      { code: 'AU', name: 'Perth, Australia', city: 'Perth', lon: 115.86, lat: -31.95, kind: 'partner', note: 'Apex Projects ＆ Services' },
     ],
   },
 ];

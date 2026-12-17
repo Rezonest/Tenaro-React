@@ -5,7 +5,7 @@ import { img } from '../data/site';
 
 const SCOPE = [
   { icon: HardHat, title: 'EPC Contracting', text: 'Complete engineering, procurement and construction solutions.' },
-  { icon: Package, title: 'Procurement & Sourcing', text: 'A strategic global network for critical materials and equipment.' },
+  { icon: Package, title: 'Procurement ＆ Sourcing', text: 'A strategic global network for critical materials and equipment.' },
   { icon: ClipboardCheck, title: 'Project Execution Support', text: 'Ensuring on-time, within-budget project delivery.' },
   { icon: Globe, title: 'Cross-Border Trade', text: 'Investigating international markets and logistics.' },
 ];

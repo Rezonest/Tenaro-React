@@ -25,8 +25,8 @@ const EMPTY = {
 // `value` (English) goes into the enquiry email; `key` is the visible, translated label
 const TOPICS = [
   { value: 'EPC project enquiry', key: 'contact.topic.epc' },
-  { value: 'Procurement & sourcing', key: 'contact.topic.procurement' },
-  { value: 'Trade & supply', key: 'contact.topic.trade' },
+  { value: 'Procurement ＆ sourcing', key: 'contact.topic.procurement' },
+  { value: 'Trade ＆ supply', key: 'contact.topic.trade' },
   { value: 'Partnership', key: 'contact.topic.partnership' },
   { value: 'Careers', key: 'contact.topic.careers' },
   { value: 'Other', key: 'contact.topic.other' },
