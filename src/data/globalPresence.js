@@ -10,7 +10,7 @@ export const LOGOS = {
   stochos: { src: img('2026/11/stochos.png'), width: 204, height: 136 },
   tekno: { src: img('2026/11/tekno.png'), width: 355, height: 116 },
   stratech: { src: img('2026/11/stratech.png'), width: 348, height: 93 },
-  tenaro: { src: publicUrl('/images/tenaro-logo.png'), width: 900, height: 270 },
+  tenaro: { src: publicUrl('/images/tenaro-logo.webp'), width: 900, height: 270 },
 };
 
 /**

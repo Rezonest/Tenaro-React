@@ -20,7 +20,7 @@ export const SITE_URL = 'https://tenaroglobal.com';
 
 export const COMPANY = {
   name: 'Tenaro Global EPC Private Limited',
-  logo: publicUrl('/images/tenaro-logo.png'), // 900 × 270, transparent background
+  logo: publicUrl('/images/tenaro-logo.webp'), // 900 × 270, transparent background
 };
 
 export const CONTACT = {
