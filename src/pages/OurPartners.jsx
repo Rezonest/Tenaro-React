@@ -83,25 +83,6 @@ const GROUPS = [
         ],
       },
       {
-        title: 'FMCG Business',
-        companies: [
-          { name: 'Miruthika Enterprises', logo: L('miruthika') },
-          { name: 'Kalgidhar Enterprises ＆ Solutions', logo: L('kalgidhar') },
-          { name: 'Maysiri Enterprises', logo: L('maysiri') },
-        ],
-      },
-      {
-        title: 'Hotels ＆ Restaurants',
-        companies: [
-          { name: 'News Kitchen', logo: L('news-kitchen') },
-          { name: 'Shree Lakshmi Vilas', logo: L('shree-lakshmi-vilas') },
-        ],
-      },
-      {
-        title: 'Fitness ＆ Hospitals',
-        companies: [{ name: 'Her Space Fitness Studio', logo: L('her-space') }],
-      },
-      {
         title: 'Real Estate ＆ Land Development',
         companies: [{ name: 'Grove Spaces', logo: L('grove-spaces') }],
       },
