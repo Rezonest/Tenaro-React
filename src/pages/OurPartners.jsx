@@ -82,10 +82,6 @@ const GROUPS = [
           { name: 'SpectrOm Engineering ＆ Services', logo: L('spectrom') },
         ],
       },
-      {
-        title: 'Real Estate ＆ Land Development',
-        companies: [{ name: 'Grove Spaces', logo: L('grove-spaces') }],
-      },
     ],
   },
   {
