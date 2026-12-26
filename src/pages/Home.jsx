@@ -98,23 +98,24 @@ export default function Home() {
             </Link>
           </Reveal>
         </div>
-
-        <div className="home-hero__facts">
-          <div className="container">
-          <ul className="facts">
-            {FACTS.map((f) => (
-              <li key={f.id}>
-                <f.icon size={26} />
-                <span>
-                  <strong>{t(`home.facts.${f.id}.title`)}</strong>
-                  {!f.single && <span>{t(`home.facts.${f.id}.text`)}</span>}
-                </span>
-              </li>
-            ))}
-          </ul>
-          </div>
-        </div>
       </section>
+
+      {/* Key facts: just below the opening screen */}
+      <div className="home-hero__facts">
+        <div className="container">
+        <ul className="facts">
+          {FACTS.map((f) => (
+            <li key={f.id}>
+              <f.icon size={26} />
+              <span>
+                <strong>{t(`home.facts.${f.id}.title`)}</strong>
+                {!f.single && <span>{t(`home.facts.${f.id}.text`)}</span>}
+              </span>
+            </li>
+          ))}
+        </ul>
+        </div>
+      </div>
 
       <LogoMarquee />
 

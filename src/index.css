@@ -862,7 +862,7 @@ button {
   overflow: hidden;
   background: var(--navy-950);
   color: #cfdcef;
-  min-height: min(820px, calc(100vh - 118px));
+  min-height: min(900px, calc(100vh - 118px));
   display: flex;
   flex-direction: column;
 }
@@ -906,10 +906,10 @@ button {
 }
 .home-hero h1 {
   color: var(--white);
-  font-size: clamp(40px, 6vw, 76px);
+  font-size: clamp(32px, 9vw, 40px);
   font-weight: 700;
-  line-height: 1.03;
-  max-width: 900px;
+  line-height: 1.1;
+  max-width: 17.5em;
   margin-bottom: 24px;
 }
 .home-hero h1 em {
@@ -920,8 +920,9 @@ button {
   color: transparent;
 }
 .home-hero__lead {
-  max-width: 640px;
-  font-size: clamp(17px, 1.5vw, 20px);
+  text-wrap: balance;
+  max-width: 680px;
+  font-size: clamp(16px, 1.4vw, 20px);
   line-height: 1.6;
   color: #c3d2e8;
   margin-bottom: 36px;
@@ -931,10 +932,24 @@ button {
   flex-wrap: wrap;
   gap: 14px;
 }
+/* Scale the hero with screen height too, so the text and buttons fit on short laptop screens */
+@media (min-width: 681px) {
+  .home-hero__inner {
+    padding-top: clamp(24px, 5vh, 80px);
+    padding-bottom: clamp(24px, 5vh, 80px);
+  }
+  .home-hero h1 {
+    font-size: clamp(36px, min(4.6vw, 8vh), 62px);
+    margin-bottom: clamp(14px, 2.6vh, 24px);
+  }
+  .home-hero__lead {
+    margin-bottom: clamp(20px, 3.8vh, 36px);
+  }
+}
 .home-hero__facts {
   position: relative;
   border-top: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(6, 20, 48, 0.74);
+  background: var(--navy-950);
 }
 .facts {
   list-style: none;
@@ -3474,14 +3489,12 @@ ul.partner-grid {
 /* ==========================================================================
    Responsive
    ========================================================================== */
-/* Seven tabs plus the logo: below 1500px the Brochure button shrinks to its download icon */
-@media (max-width: 1500px) {
-  .mainbar__brochure {
-    padding-inline: 12px;
-  }
-  .mainbar__brochure-label {
-    display: none;
-  }
+/* Seven tabs plus the logo: the Brochure button shows only its download icon, so the bar stays inside the page width */
+.mainbar__brochure {
+  padding-inline: 12px;
+}
+.mainbar__brochure-label {
+  display: none;
 }
 @media (max-width: 1180px) {
   .nav-link {
@@ -3491,6 +3504,40 @@ ul.partner-grid {
 
   .partner-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Desktop menu bar: smaller text, logo and buttons, leaving more space between the tabs */
+@media (min-width: 1061px) {
+  .nav-link {
+    padding: 8px 10px;
+    font-size: 13.5px;
+  }
+  .primary-nav__list {
+    gap: clamp(2px, 0.6vw, 10px);
+  }
+  .brand__logo {
+    width: 184px;
+  }
+  .mainbar__actions .btn--sm {
+    min-height: 40px;
+    padding-block: 8px;
+    font-size: 13.5px;
+  }
+}
+@media (min-width: 1061px) and (max-width: 1240px) {
+  .mainbar__inner {
+    gap: 16px;
+  }
+  .primary-nav__list {
+    gap: 0;
+  }
+  .nav-link {
+    padding-inline: 6px;
+    font-size: 13px;
+  }
+  .nav-link::after {
+    inset-inline: 6px;
   }
 }
 
