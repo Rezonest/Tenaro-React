@@ -44,7 +44,7 @@ export const COMPANY_PAGES = {
     activities: [
       {
         title: 'Engineering Outsourcing',
-        text: 'Project-based engineering support covering mechanical and thermal design, structural detailing, piping engineering, plant modelling, electrical and instrumentation engineering, and advanced simulation.',
+        text: 'Project-based engineering support covering mechanical and thermal design, structural detailing, piping engineering, plant modelling, electrical and instrumentation engineering and advanced simulation.',
       },
       {
         title: 'OEM ＆ Contract Manufacturing Partnerships',
@@ -95,7 +95,7 @@ export const COMPANY_PAGES = {
     activities: [
       {
         title: 'Multidisciplinary Engineering ＆ BIM',
-        text: 'Civil and structural engineering, reinforcement detailing, mechanical and piping engineering, 3D modelling, Building Information Modelling (BIM), and advanced engineering analysis using FEA and CFD.',
+        text: 'Civil and structural engineering, reinforcement detailing, mechanical and piping engineering, 3D modelling, Building Information Modelling (BIM) and advanced engineering analysis using FEA and CFD.',
       },
       {
         title: 'Infrastructure Engineering',

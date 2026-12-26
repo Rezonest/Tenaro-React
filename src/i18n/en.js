@@ -172,7 +172,7 @@ const en = {
     'Industrial boilers, captive power facilities, cogeneration packages, boiler pressure parts, turbine balance-of-plant systems and operational support for power and steam utilities.',
   'home.sectors.wte.title': 'Waste-to-Energy ＆ Biomass',
   'home.sectors.wte.text':
-    'Municipal solid waste processing, RDF preparation and combustion, biomass- and agro-residue-fired energy systems, and associated environmental controls.',
+    'Municipal solid waste processing, RDF preparation and combustion, biomass- and agro-residue-fired energy systems and associated environmental controls.',
   'home.sectors.sugar.title': 'Sugar Mills ＆ Ethanol Distilleries',
   'home.sectors.sugar.text':
     'Sugarcane preparation and milling, juice evaporation and crystallisation, distillation utilities, ethanol infrastructure and integrated energy-efficiency improvements.',
@@ -219,7 +219,7 @@ const en = {
     '19+ years of experience, backed by the technical heritage of Dehu Engineering and the stability of an established engineering group.',
   'home.intlWhy.compliance.title': 'Certified Compliance',
   'home.intlWhy.compliance.text':
-    'Our quality, environmental, and occupational health and safety management systems are certified to international standards.',
+    'Our quality, environmental and occupational health and safety management systems are certified to international standards.',
 
   // ---- About Us: leadership ----
 
