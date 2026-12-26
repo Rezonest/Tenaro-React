@@ -78,7 +78,6 @@ const en = {
   'hours.weekdaysShort': 'Mon – Sat: 9:00 AM – 6:00 PM',
   'hours.sunday': 'Sunday: Closed',
   'hours.timezone': 'Time Zone: IST (UTC+5:30)',
-  'hours.short': 'Mon – Sat · 9:00 AM – 6:00 PM IST',
 
   // ---- Header ----
   'header.skipToContent': 'Skip to content',
@@ -165,7 +164,7 @@ const en = {
 
   // ---- Home: sectors ----
   'home.sectors.kicker': 'Sectors we serve',
-  'home.sectors.title': 'Industries ＆ sectors served',
+  'home.sectors.title': 'Industries ＆ Sectors served',
   'home.sectors.lead':
     'Our capabilities are most valuable where equipment performance, operational reliability and successful execution must work together.',
   'home.sectors.thermal.title': 'Thermal ＆ Captive Power Generation',
@@ -214,10 +213,10 @@ const en = {
 
   // ---- Home: why international clients choose Tenaro (wording taken from existing site copy) ----
   'home.intlWhy.kicker': 'For international clients',
-  'home.intlWhy.title': 'Why international clients choose Tenaro',
+  'home.intlWhy.title': 'Why International Clients choose Tenaro',
   'home.intlWhy.heritage.title': 'Legacy of the Dehu Group',
   'home.intlWhy.heritage.text':
-    '19 years of experience, backed by the technical heritage of Dehu Engineering and the stability of an established engineering group.',
+    '19+ years of experience, backed by the technical heritage of Dehu Engineering and the stability of an established engineering group.',
   'home.intlWhy.compliance.title': 'Certified Compliance',
   'home.intlWhy.compliance.text':
     'Our quality, environmental, and occupational health and safety management systems are certified to international standards.',

@@ -176,9 +176,9 @@ function VerticalTabs() {
   const panelRef = useRef(null);
 
   // Arriving with a #vertical-NN link: select that vertical and open the page on it, with the tab bar
-  // just under the header and the vertical's panel below (hero scrolled out of view).
-  // The app scrolls to the top on every page change after this runs, so wait a moment, then jump
-  // (no smooth scroll); a second jump after fonts settle keeps it exact.
+  // at the top of the screen and the vertical's panel below (hero scrolled out of view; the header hides
+  // on the way down). The app scrolls to the top on every page change after this runs, so wait a moment,
+  // then jump; a second jump after fonts settle keeps it exact.
   const navRef = useRef(null);
   useEffect(() => {
     const n = indexFromHash(hash);
@@ -187,11 +187,11 @@ function VerticalTabs() {
     const tab = tabRefs.current[n];
     if (row && tab) row.scrollLeft = tab.offsetLeft - (row.clientWidth - tab.offsetWidth) / 2;
     const jump = () => {
-      const nav = navRef.current;
-      if (!nav) return;
-      const headerH = document.querySelector('.mainbar')?.offsetHeight ?? 0;
-      const y = nav.getBoundingClientRect().top + window.scrollY - headerH;
-      window.scrollTo({ top: Math.max(0, y), behavior: 'auto' });
+      // Measured from the end of the hero: the tab bar itself is sticky, so its own position moves.
+      // 'instant', because 'auto' follows the site's smooth scrolling and would still be moving.
+      const hero = navRef.current?.previousElementSibling;
+      if (!hero) return;
+      window.scrollTo({ top: hero.getBoundingClientRect().bottom + window.scrollY, behavior: 'instant' });
     };
     const t1 = setTimeout(jump, 60);
     const t2 = setTimeout(jump, 400);
@@ -240,7 +240,7 @@ function VerticalTabs() {
               aria-controls="vpanel"
               tabIndex={i === index ? 0 : -1}
               className={i === index ? 'is-active' : ''}
-              onClick={() => show(i)}
+              onClick={() => show(i, { toPanel: true })}
             >
               <span className="vtabs__num">{pad(i + 1)}</span>
               {t.short}

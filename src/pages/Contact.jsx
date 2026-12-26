@@ -127,7 +127,7 @@ export default function Contact() {
       <section className="section section--soft">
         <div className="container contact-layout">
           <Reveal effect="left" className="contact-cards">
-            <h2 style={{ fontSize: 'clamp(26px, 2.6vw, 34px)' }}>{t('contact.cards.title')}</h2>
+            <h2 style={{ fontSize: 'var(--fs-block)' }}>{t('contact.cards.title')}</h2>
             <div className="contact-card">
               <IconBadge icon={PhoneIcon} />
               <div>
@@ -144,7 +144,11 @@ export default function Contact() {
                 <ul>
                   {[CONTACT.internationalEmail, CONTACT.businessEmail, CONTACT.email].map((mail) => (
                     <li key={mail}>
-                      <a href={`mailto:${mail}`}>{mail}</a>
+                      <a href={`mailto:${mail}`}>
+                        {/* On narrow phones a long address breaks before the @, not mid-word */}
+                        {mail.split('@')[0]}
+                        <wbr />@{mail.split('@')[1]}
+                      </a>
                     </li>
                   ))}
                 </ul>

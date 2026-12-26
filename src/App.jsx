@@ -74,7 +74,8 @@ function usePageSetup() {
   const clean = pathname.replace(/\/+$/, '') || '/';
 
   useEffect(() => {
-    window.scrollTo(0, 0);
+    // A new page opens at the top straight away, not by scrolling up through it
+    window.scrollTo({ top: 0, behavior: 'instant' });
   }, [pathname]);
 
   // Title, description and social tags; re-run when the language changes too

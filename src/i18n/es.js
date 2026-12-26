@@ -77,7 +77,6 @@ const es = {
   'hours.weekdaysShort': 'Lun – sáb: 9:00 – 18:00',
   'hours.sunday': 'Domingo — Cerrado',
   'hours.timezone': 'Zona horaria: IST (UTC+5:30)',
-  'hours.short': 'Lun – sáb · 9:00 – 18:00 IST',
 
   // ---- Header ----
   'header.skipToContent': 'Saltar al contenido',
@@ -216,7 +215,7 @@ const es = {
   'home.intlWhy.title': 'Por qué los clientes internacionales eligen Tenaro',
   'home.intlWhy.heritage.title': 'El legado del Grupo Dehu',
   'home.intlWhy.heritage.text':
-    '19 años de experiencia, respaldados por la tradición técnica de Dehu Engineering y la estabilidad de un grupo de ingeniería consolidado.',
+    '19+ años de experiencia, respaldados por la tradición técnica de Dehu Engineering y la estabilidad de un grupo de ingeniería consolidado.',
   'home.intlWhy.compliance.title': 'Cumplimiento certificado',
   'home.intlWhy.compliance.text':
     'Nuestros sistemas de gestión de la calidad, ambiental y de seguridad y salud en el trabajo están certificados según normas internacionales.',

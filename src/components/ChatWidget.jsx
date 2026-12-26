@@ -41,7 +41,7 @@ export default function ChatWidget() {
         aria-label={t('chat.toTop')}
         onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
       >
-        <ArrowUp size={18} />
+        <ArrowUp size={16} />
       </button>
 
       {open && (
@@ -92,7 +92,7 @@ export default function ChatWidget() {
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
       >
-        {open ? <CloseIcon size={22} /> : <MessageIcon size={22} />}
+        {open ? <CloseIcon size={19} /> : <MessageIcon size={19} />}
       </button>
     </div>
   );

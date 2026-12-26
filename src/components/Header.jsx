@@ -31,6 +31,7 @@ export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [subOpen, setSubOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
   const [topbarH, setTopbarH] = useState(40);
   const { pathname } = useLocation();
   const subRef = useRef(null);
@@ -44,12 +45,25 @@ export default function Header() {
     setSubOpen(false);
   }
 
-  // Read scroll position at most once per frame
+  // Read scroll position at most once per frame. Scrolling down hides the header, scrolling up shows it again.
   useEffect(() => {
     let frame = 0;
+    let lastY = window.scrollY;
     const update = () => {
       frame = 0;
-      setScrolled(window.scrollY > 24);
+      // Clamped, so the bounce at the top or bottom of the page (iOS) does not count as a change of direction
+      const maxY = document.documentElement.scrollHeight - window.innerHeight;
+      const y = Math.max(0, Math.min(window.scrollY, maxY));
+      setScrolled(y > 24);
+      if (y < 120) {
+        setHidden(false);
+        lastY = y;
+      } else if (Math.abs(y - lastY) > 6) {
+        const down = y > lastY;
+        setHidden(down);
+        if (down) setSubOpen(false);
+        lastY = y;
+      }
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);
@@ -74,6 +88,13 @@ export default function Header() {
   // Collapse by sliding the whole header up (transform, no page re-layout). Not while the mobile
   // drawer is open: a transformed header would trap the fixed drawer inside it.
   const collapsed = scrolled && !mobileOpen;
+  const isHidden = hidden && !mobileOpen;
+
+  // The tab bars on Products and Services sit below the header; they move to the top while it is hidden
+  useEffect(() => {
+    document.documentElement.classList.toggle('header-hidden', isHidden);
+    return () => document.documentElement.classList.remove('header-hidden');
+  }, [isHidden]);
 
   // Lock page scroll behind the mobile drawer; close it with Escape
   useEffect(() => {
@@ -98,11 +119,19 @@ export default function Header() {
     return () => document.removeEventListener('pointerdown', onDown);
   }, [subOpen]);
 
+  // Already on Home: the link would change nothing, so scroll back to the top instead
+  const onLogoClick = () => {
+    if (pathname !== '/') return;
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: calm ? 'instant' : 'smooth' });
+  };
+
   const isParentActive = (item) => item.children?.some((c) => c.to === pathname);
 
   return (
     <header
-      className={`site-header ${scrolled ? 'is-scrolled' : ''} ${collapsed ? 'is-collapsed' : ''}`}
+      className={`site-header ${scrolled ? 'is-scrolled' : ''} ${collapsed ? 'is-collapsed' : ''} ${isHidden ? 'is-hidden' : ''}`}
+      onFocus={(e) => e.target.matches(':focus-visible') && setHidden(false)}
       style={{ '--topbar-h': `${topbarH}px` }}
     >
       <a href="#content" className="skip-link">
@@ -120,7 +149,6 @@ export default function Header() {
             </a>
           </div>
           <div className="topbar__right">
-            <span className="topbar__note">{t('hours.short')}</span>
             <LanguageSwitcher className="lang-switch--topbar" />
             <ul className="topbar__social">
               {SOCIAL.map((s) => {
@@ -140,7 +168,7 @@ export default function Header() {
 
       <div className="mainbar">
         <div className="container mainbar__inner">
-          <Link to="/" className="brand" aria-label={t('header.homeLink', { name: COMPANY.name })}>
+          <Link to="/" className="brand" aria-label={t('header.homeLink', { name: COMPANY.name })} onClick={onLogoClick}>
             <img src={COMPANY.logo} alt={COMPANY.name} className="brand__logo" width="900" height="270" />
           </Link>
 
@@ -214,9 +242,8 @@ export default function Header() {
               to="/contact#downloads"
               className="btn btn--outline btn--sm mainbar__brochure"
               aria-label={t('common.brochure')}
-              title={t('common.brochure')}
             >
-              <Download size={16} /> <span className="mainbar__brochure-label">{t('common.brochure')}</span>
+              <Download size={16} /> <span className="mainbar__brochure-label" aria-hidden="true">{t('common.brochure')}</span>
             </Link>
             <Link to="/contact" className="btn btn--primary btn--sm">
               {t('header.enquireNow')}

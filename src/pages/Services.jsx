@@ -168,7 +168,7 @@ export default function Services() {
 
       <section className="section" style={{ paddingBottom: 0 }}>
         <div className="container">
-          <Reveal as="p" effect="up" className="statement" style={{ fontSize: 'clamp(19px, 1.9vw, 24px)', color: 'var(--ink)', lineHeight: 1.55 }}>
+          <Reveal as="p" effect="up" className="statement" style={{ fontSize: 'var(--fs-lead)', color: 'var(--ink)', lineHeight: 1.55 }}>
             <strong>Tenaro Global</strong> provides a comprehensive suite of engineering and commercial services designed
             to navigate the complexities of modern industrial projects. From the initial blueprint to final
             commissioning, we provide a unified framework that ensures cost efficiency, safety and global standards of
