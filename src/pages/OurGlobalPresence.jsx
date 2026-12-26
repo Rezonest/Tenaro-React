@@ -12,7 +12,7 @@ import { Rich, useT } from '../i18n';
 // "Our Global Presence" (its own tab in the main navigation): content and data from https://tenaroglobal.com/our-global-presence/.
 // The live page draws its map with d3 + a CDN world atlas; here the site's own dotted world is used instead
 // (no extra libraries, no network requests). Card positions match the live layout on the same 1752 × 897 stage.
-// From 900px: company cards sit around the map, linked to their pins. Below: pins on the map, cards in a list.
+// From 960px: company cards sit around the map, linked to their pins. Below: pins on the map, cards in a list.
 
 const W = 1752;
 const H = 897;
@@ -55,7 +55,7 @@ export default function OurGlobalPresence() {
   const [live, setLive] = useState(false);
   const [paused, setPaused] = useState(false);
   // Below 900px the cards move into a list, so the view crops to the map itself (bigger map, bigger pins)
-  const compact = useMediaQuery('(max-width: 899px)');
+  const compact = useMediaQuery('(max-width: 959px)');
   const viewBox = compact ? `${BOX.x0} ${MAP_Y.toFixed(1)} ${MAP_W} ${MAP_H.toFixed(1)}` : `0 0 ${W} ${H}`;
 
   const dotPath = useMemo(() => {
@@ -199,7 +199,7 @@ export default function OurGlobalPresence() {
               ))}
             </svg>
 
-            {/* Company cards around the map (900px and wider) */}
+            {/* Company cards around the map (960px and wider) */}
             {COMPANIES.map((c, i) => (
               <button
                 key={c.name}
@@ -207,7 +207,8 @@ export default function OurGlobalPresence() {
                 className="gp-card"
                 style={{
                   left: `${c.left}%`,
-                  top: `${c.top}%`,
+                  // The bottom row hangs from the map's lower edge, so a taller card grows upwards instead of being cut off
+                  ...(c.from === 'bottom' ? { bottom: '2.5%' } : { top: `${c.top}%` }),
                   '--fx': SLIDE_FROM[c.from][0],
                   '--fy': SLIDE_FROM[c.from][1],
                   '--d': `${0.2 + i * 0.15}s`,

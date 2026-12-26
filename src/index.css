@@ -162,9 +162,10 @@ button {
   top: 12px;
 }
 
+/* First paragraph of a text block: same size as the paragraphs after it */
 .lead {
-  font-size: var(--fs-lead);
-  line-height: 1.7;
+  font-size: var(--fs-body);
+  line-height: inherit;
 }
 
 /* ---------- Reveal animations ---------- */
@@ -4641,7 +4642,7 @@ ul.partner-grid {
   animation-play-state: paused !important;
 }
 
-/* List of companies (below 900px, where cards around the map would be too small) */
+/* List of companies (below 960px, where cards around the map would be too small) */
 
 /* Location dialog */
 .gp-pop {
@@ -4746,7 +4747,7 @@ ul.partner-grid {
   }
 }
 
-@media (max-width: 899px) {
+@media (max-width: 959px) {
   .gp-card,
   .gp-lines {
     display: none;

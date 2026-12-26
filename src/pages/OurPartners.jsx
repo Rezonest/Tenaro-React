@@ -20,7 +20,6 @@ const GROUPS = [
         title: 'EPC Companies',
         companies: [
           { name: 'Dehu Engineering India Private Limited', logo: DEHU },
-          { name: 'Tenaro Global EPC Private Limited', logo: TENARO },
           { name: 'Dehu Engineering ＆ Services', logo: DEHU },
           { name: 'Glory Energy Engineering and Consultant', logo: L('glory-energy') },
           { name: 'Powergent Engineering ＆ Technologies', logo: POWERGENT },
@@ -70,7 +69,6 @@ const GROUPS = [
       {
         title: 'External Services',
         companies: [
-          { name: 'Rezonest Digital ＆ Services', logo: L('rezonest') },
           { name: 'Third Eye Quality Inspection ＆ Services', logo: L('third-eye') },
           { name: 'Special Talent Services', logo: L('special-talent') },
         ],
