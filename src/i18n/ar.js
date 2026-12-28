@@ -355,6 +355,9 @@ const ar = {
   'map.country.GT': 'غواتيمالا',
   'map.country.GB': 'المملكة المتحدة',
   'map.country.DE': 'ألمانيا',
+  'map.country.MY': 'ماليزيا',
+  'map.country.TH': 'تايلاند',
+  'map.country.PH': 'الفلبين',
 
   // ---- Page titles and meta descriptions (taken from each page's existing hero copy) ----
   'meta.titleTemplate': '{title} - Tenaro Global EPC Private Limited',

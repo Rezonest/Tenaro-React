@@ -384,6 +384,9 @@ const pt = {
   'map.country.GT': 'Guatemala',
   'map.country.GB': 'Reino Unido',
   'map.country.DE': 'Alemanha',
+  'map.country.MY': 'Malásia',
+  'map.country.TH': 'Tailândia',
+  'map.country.PH': 'Filipinas',
 
   // ---- Page titles and meta descriptions ----
   'meta.titleTemplate': '{title} - Tenaro Global EPC Private Limited',

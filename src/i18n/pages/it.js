@@ -143,6 +143,17 @@ const it = {
   },
 
   partners: {
+    cities: {
+      Pune: 'Pune',
+      Chennai: 'Chennai',
+      Tiruchirappalli: 'Tiruchirappalli',
+      'New Delhi': 'Nuova Delhi',
+      Bangalore: 'Bangalore',
+      Hyderabad: 'Hyderabad',
+      Ahmedabad: 'Ahmedabad',
+      Mysore: 'Mysore',
+      Mumbai: 'Mumbai',
+    },
     lead: 'Un ecosistema industriale solido e affidabile di partner produttivi, collaboratori di ingegneria e reti di fornitori in India e nei mercati internazionali.',
     kicker: 'Il nostro ecosistema',
     title: 'Il sostegno di realtà industriali consolidate',

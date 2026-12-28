@@ -132,6 +132,17 @@ const zh = {
   },
 
   partners: {
+    cities: {
+      Pune: '浦那',
+      Chennai: '金奈',
+      Tiruchirappalli: '蒂鲁吉拉帕利',
+      'New Delhi': '新德里',
+      Bangalore: '班加罗尔',
+      Hyderabad: '海得拉巴',
+      Ahmedabad: '艾哈迈达巴德',
+      Mysore: '迈索尔',
+      Mumbai: '孟买',
+    },
     lead: '由制造伙伴、工程协作方和供应商网络组成的强大可靠的工业生态系统，覆盖印度及国际市场。',
     kicker: '我们的生态系统',
     title: '以成熟的工业环境为后盾',
