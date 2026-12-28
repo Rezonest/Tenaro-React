@@ -3582,6 +3582,27 @@ ul.partner-grid {
     padding-block: 8px;
     font-size: var(--fs-small);
   }
+  /* About Us sub-menu: compact, as wide as its longest line */
+  .sub-menu {
+    padding-top: 8px;
+  }
+  .sub-menu ul {
+    width: max-content;
+    min-width: 220px;
+    max-width: 300px;
+    padding: 6px;
+  }
+  .sub-link {
+    padding: 7px 12px;
+    border-radius: 8px;
+    line-height: 1.4;
+  }
+  .sub-link strong {
+    font-size: var(--fs-small);
+  }
+  .sub-link span {
+    font-size: 13px;
+  }
 }
 @media (min-width: 1061px) and (max-width: 1240px) {
   .mainbar__inner {
