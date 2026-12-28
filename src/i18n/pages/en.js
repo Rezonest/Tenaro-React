@@ -167,7 +167,7 @@ const en = {
     kicker: 'Our ecosystem',
     title: 'Backed by established industry environments',
     p1: 'Tenaro Global EPC operates with access to a strong and reliable industrial ecosystem, supported by experienced manufacturing partners, engineering collaborators and supplier networks across India and international markets.',
-    p2: 'The company benefits from its association with established industry environments, including exposure to organizations such as Dehu Engineering India Private Limited, which brings extensive experience in industrial manufacturing and engineering systems.',
+    p2: 'The company benefits from its association with established industry environments, including exposure to organizations such as Dehu Engineering (India) Private Limited, which brings extensive experience in industrial manufacturing and engineering systems.',
     groupTitle: 'Group Companies',
     groupCount: '{count} companies in India and abroad',
     tabsLabel: 'Company groups',

@@ -42,7 +42,7 @@ export const COMPANIES = [
   { name: 'Tenaro Global USA LLC', logo: 'tenaro', loc: 'jax', left: 2.2, top: 33, from: 'left', page: 'usa' },
   { name: 'Tenaro Global UG', logo: 'tenaro', loc: 'fra', left: 51, top: 4.7, from: 'top', page: 'germany' },
   { name: 'Grandspan Engineering ＆ Projects Limited', logo: 'grandspan', loc: 'lon', left: 28, top: 4.7, from: 'top', site: 'https://grandspan.co.uk/' },
-  { name: 'Fusion Global EPC Pte Ltd', logo: 'fusion', loc: 'sin', left: 81, top: 36, from: 'right' },
+  { name: 'Fusion EPC Global Pte Ltd', logo: 'fusion', loc: 'sin', left: 81, top: 36, from: 'right' },
   { name: 'Stratech', logo: 'stratech', loc: 'gua', left: 2.2, top: 61, from: 'left', site: 'https://stratech.in/' },
   { name: 'Tekno Vyote Engineering Solutions Limited', logo: 'tekno', loc: 'nbo', left: 57, top: 79, from: 'bottom', site: 'https://teknovyoteeng.com/' },
   { name: 'Tenaro Global Brazil', logo: 'tenaro', loc: 'sao', left: 19, top: 79, from: 'bottom' },

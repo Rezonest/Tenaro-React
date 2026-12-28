@@ -6,8 +6,8 @@ import { interpolate, useT } from '../i18n';
 
 // Group companies, as listed in the "Kasiraj Ganapathy · Group Companies" profile.
 // Each card shows the logo, the company name and its location: `city` for India (partners.cities in
-// src/i18n/pages), `country` for abroad (map.country.<code> in src/i18n). A company listed at more than one location
-// appears once. Logos live in public/images/partners/; a missing logo shows the company's initials.
+// src/i18n/pages), `country` for abroad (map.country.<code> in src/i18n). A company at more than one
+// location has a card for each. Logos live in public/images/partners/; a missing logo shows the company's initials.
 // TODO_REAL_DATA: locations of Vaarahi Engineering, SR Engineers, Powergent Projects ＆ Construction and
 // Special Talent Services (shown by name only until then).
 const L = (file) => publicUrl(`/images/partners/${file}.png`);
@@ -24,7 +24,7 @@ const GROUPS = [
       {
         key: 'epc',
         companies: [
-          { name: 'Dehu Engineering India Private Limited', city: 'Pune', logo: DEHU },
+          { name: 'Dehu Engineering (India) Private Limited', city: 'Pune', logo: DEHU },
           { name: 'Dehu Engineering ＆ Services', city: 'Chennai', logo: DEHU },
           { name: 'Glory Energy Engineering and Consultant', city: 'Chennai', logo: L('glory-energy') },
           { name: 'Powergent Engineering ＆ Technologies', city: 'Tiruchirappalli', logo: POWERGENT },
@@ -51,7 +51,7 @@ const GROUPS = [
           { name: 'Source Bridge Solutions', city: 'Hyderabad', logo: L('source-bridge') },
           { name: 'Total Energy Engineering ＆ Services', city: 'Mysore', logo: L('total-energy') },
           { name: 'Axcel Force Manufacturing ＆ Services', city: 'Pune', logo: L('axcel-force') },
-          { name: 'Vertex Fabricators ＆ Services', city: 'Pune', logo: L('vertex') },
+          { name: 'Vertex Fabricator ＆ Services', city: 'Pune', logo: L('vertex') },
           { name: 'Unique Engineering', city: 'Pune', logo: L('unique-engineering') },
         ],
       },
@@ -95,16 +95,16 @@ const GROUPS = [
         title: 'Tenaro Global EPC',
         companies: [
           { name: 'Apex Projects ＆ Services', country: 'AU', logo: L('apex') },
-          { name: 'Fusion Global EPC Pte Ltd', country: 'SG', logo: L('fusion-global') },
+          { name: 'Fusion EPC Global Pte Ltd', country: 'SG', logo: L('fusion-global') },
           { name: 'Tekno Vyote Engineering Solutions Limited', country: 'KE', logo: L('tekno-vyote') },
           { name: 'Grandspan Engineering ＆ Projects Limited', country: 'GB', logo: L('grandspan') },
-          { name: 'Stochos Engineering ＆ Projects Limited', country: 'GH', logo: L('stochos') },
+          { name: 'Stochos Engineering ＆ Projects Ltd', country: 'GH', logo: L('stochos') },
           { name: 'Tenaro Global UG', country: 'DE', logo: TENARO },
           { name: 'Stratech', country: 'GT', logo: img('2026/11/stratech.png') },
-          { name: 'Tenaro Global Canada', country: 'CA', logo: TENARO },
-          { name: 'Tenaro Global USA', country: 'US', logo: TENARO },
-          { name: 'Tenaro Global LLC', country: 'AE', logo: TENARO },
-          { name: 'Tenaro Global Brazil', country: 'BR', logo: TENARO },
+          { name: 'Tenaro Global Canada Inc', country: 'CA', logo: TENARO },
+          { name: 'Tenaro Global USA LLC', country: 'US', logo: TENARO },
+          { name: 'Tenaro Global UAE LLC', country: 'AE', logo: TENARO },
+          { name: 'Tenaro Global', country: 'BR', logo: TENARO },
         ],
       },
       {
@@ -112,7 +112,9 @@ const GROUPS = [
         companies: [
           { name: 'Powergent Energy Solutions SDN BHD', country: 'MY', logo: POWERGENT },
           { name: 'Powergent Engineering (Thailand) Co Ltd', country: 'TH', logo: POWERGENT },
-          { name: 'Powergent Energy Solutions Ventures INC', country: 'PH', logo: POWERGENT },
+          { name: 'Powergent Trading Corporation', country: 'PH', logo: POWERGENT },
+          { name: 'Powergent Energy Solutions', country: 'LK', logo: POWERGENT },
+          { name: 'Powergent Energy Solutions', country: 'ID', logo: POWERGENT },
         ],
       },
     ],
@@ -199,7 +201,7 @@ export default function OurPartners() {
                   </h4>
                   <ul className="partner-grid">
                     {s.companies.map((p, i) => (
-                      <Reveal as="li" key={p.name} effect="up" delay={(i % 4) * 60} className="partner">
+                      <Reveal as="li" key={`${p.name}-${p.city ?? p.country ?? ''}`} effect="up" delay={(i % 4) * 60} className="partner">
                         <figure className="partner__logo">
                           <Logo src={p.logo} name={p.name} />
                         </figure>

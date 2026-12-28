@@ -360,6 +360,8 @@ const zh = {
   'map.country.MY': '马来西亚',
   'map.country.TH': '泰国',
   'map.country.PH': '菲律宾',
+  'map.country.LK': '斯里兰卡',
+  'map.country.ID': '印度尼西亚',
 
   // ---- Page titles and meta descriptions ----
   'meta.titleTemplate': '{title} - Tenaro Global EPC Private Limited',

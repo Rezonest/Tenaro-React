@@ -59,7 +59,7 @@ export const REGIONS = [
     id: 'ap',
     label: 'Asia-Pacific',
     places: [
-      { code: 'SG', name: 'Singapore', lon: 103.82, lat: 1.35, kind: 'partner', note: 'Fusion Global EPC Pte Ltd' },
+      { code: 'SG', name: 'Singapore', lon: 103.82, lat: 1.35, kind: 'partner', note: 'Fusion EPC Global Pte Ltd' },
       { code: 'AU', name: 'Perth, Australia', city: 'Perth', lon: 115.86, lat: -31.95, kind: 'partner', note: 'Apex Projects ＆ Services' },
     ],
   },

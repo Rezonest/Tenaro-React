@@ -392,6 +392,8 @@ const en = {
   'map.country.MY': 'Malaysia',
   'map.country.TH': 'Thailand',
   'map.country.PH': 'Philippines',
+  'map.country.LK': 'Sri Lanka',
+  'map.country.ID': 'Indonesia',
 
   // ---- Page titles and meta descriptions (taken from each page's existing hero copy) ----
   'meta.titleTemplate': '{title} - Tenaro Global EPC Private Limited',

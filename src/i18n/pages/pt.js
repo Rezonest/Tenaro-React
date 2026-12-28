@@ -158,7 +158,7 @@ const pt = {
     kicker: 'Nosso ecossistema',
     title: 'Com o respaldo de ambientes industriais consolidados',
     p1: 'A Tenaro Global EPC opera com acesso a um ecossistema industrial forte e confiável, com o apoio de parceiros de fabricação experientes, colaboradores de engenharia e redes de fornecedores na Índia e nos mercados internacionais.',
-    p2: 'A empresa se beneficia de sua associação com ambientes industriais consolidados, incluindo o contato com organizações como a Dehu Engineering India Private Limited, que traz ampla experiência em fabricação industrial e sistemas de engenharia.',
+    p2: 'A empresa se beneficia de sua associação com ambientes industriais consolidados, incluindo o contato com organizações como a Dehu Engineering (India) Private Limited, que traz ampla experiência em fabricação industrial e sistemas de engenharia.',
     groupTitle: 'Empresas do grupo',
     groupCount: '{count} empresas na Índia e no exterior',
     tabsLabel: 'Grupos de empresas',

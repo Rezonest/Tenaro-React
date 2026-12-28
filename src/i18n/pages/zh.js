@@ -147,7 +147,7 @@ const zh = {
     kicker: '我们的生态系统',
     title: '以成熟的工业环境为后盾',
     p1: 'Tenaro Global EPC 依托强大可靠的工业生态系统开展业务，并得到印度及国际市场上经验丰富的制造伙伴、工程协作方和供应商网络的支持。',
-    p2: '公司受益于与成熟工业环境的紧密联系，包括与 Dehu Engineering India Private Limited 等机构的往来，后者在工业制造和工程系统方面拥有丰富经验。',
+    p2: '公司受益于与成熟工业环境的紧密联系，包括与 Dehu Engineering (India) Private Limited 等机构的往来，后者在工业制造和工程系统方面拥有丰富经验。',
     groupTitle: '集团公司',
     groupCount: '印度及海外共 {count} 家公司',
     tabsLabel: '公司分组',
