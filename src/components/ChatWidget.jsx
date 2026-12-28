@@ -20,7 +20,7 @@ export default function ChatWidget() {
     let frame = 0;
     const update = () => {
       frame = 0;
-      setShowTop(window.scrollY > 600);
+      setShowTop(window.scrollY > 80); // from just below the top of the page
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);
@@ -41,7 +41,7 @@ export default function ChatWidget() {
         aria-label={t('chat.toTop')}
         onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
       >
-        <ArrowUp size={16} />
+        <ArrowUp size={14} />
       </button>
 
       {open && (

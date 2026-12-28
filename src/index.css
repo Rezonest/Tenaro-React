@@ -2182,12 +2182,12 @@ button {
 }
 .to-top {
   position: relative;
-  width: 36px;
-  height: 36px;
-  margin-inline-end: 5px; /* centred above the chat button */
+  width: 30px;
+  height: 30px;
+  margin-inline-end: 8px; /* centred above the chat button */
   background: var(--white);
-  color: var(--ink);
-  box-shadow: var(--shadow);
+  color: var(--brand);
+  box-shadow: 0 2px 10px rgba(6, 20, 48, 0.28); /* keeps the white button clear on white sections */
   opacity: 0;
   pointer-events: none;
   transform: translateY(10px);
@@ -2196,7 +2196,7 @@ button {
 .to-top::after {
   content: '';
   position: absolute;
-  inset: -4px;
+  inset: -7px;
   border-radius: 50%;
 }
 .to-top.is-visible {
