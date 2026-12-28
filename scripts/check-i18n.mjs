@@ -1,8 +1,8 @@
-// Checks every language file against English: same keys, same list lengths, same {placeholders},
-// same <tags> and, for the legal pages, the same block markers and link addresses.
+// Checks every language file against English: same keys, same list lengths, same {placeholders} and
+// same <tags>. The legal pages are in English only, so they are not checked.
 // Run with: npm run check:i18n
 const LANGS = ['es', 'pt', 'it', 'zh', 'ar'];
-const FOLDERS = ['', 'pages/', 'legal/'];
+const FOLDERS = ['', 'pages/'];
 const load = async (path) => (await import(`../src/i18n/${path}.js`)).default;
 
 const flatten = (node, prefix = '', out = {}) => {
@@ -14,8 +14,6 @@ const marks = (s) =>
   [
     ...(s.match(/\{\w+\}/g) ?? []),
     ...(s.match(/<\/?\w+>/g) ?? []),
-    ...(s.match(/\]\([^)]+\)/g) ?? []),
-    ...(s.match(/^(# \w+\||> |\* |- |@toc )/) ?? []).slice(0, 1),
   ]
     .sort()
     .join(' ');

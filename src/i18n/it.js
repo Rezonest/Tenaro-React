@@ -362,6 +362,8 @@ const it = {
   'contact.topic.other': 'Altro',
   'contact.map.iframeTitle': '{name} su Google Maps',
   'contact.map.directions': 'Indicazioni stradali',
+  'contact.map.show': 'Mostra la mappa',
+  'contact.map.note': 'La mappa è di Google. Quando la apri, Google riceve il tuo indirizzo IP e può impostare cookie.',
 
   // ---- Contact form ----
   'contact.region.label': 'Area del progetto',

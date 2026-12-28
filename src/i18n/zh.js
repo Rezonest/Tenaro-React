@@ -335,6 +335,8 @@ const zh = {
   'contact.topic.other': '其他',
   'contact.map.iframeTitle': 'Google 地图上的 {name}',
   'contact.map.directions': '获取路线',
+  'contact.map.show': '显示地图',
+  'contact.map.note': '地图由 Google 提供。打开后，Google 会收到您的 IP 地址，并可能设置 Cookie。',
 
   // ---- Contact form ----
   'contact.region.label': '项目所在地区',

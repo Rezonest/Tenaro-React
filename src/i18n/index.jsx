@@ -6,7 +6,7 @@ import pagesEn from './pages/en';
 // - Menus, Home, maps and Contact: flat dictionaries in this folder (en.js is the source of truth).
 //   t(key, vars) looks up the active language, falls back to English, then to the key itself.
 // - Inner pages: pages/<lang>.js, grouped by page. page('career') returns that page's text.
-// - Disclaimer and Privacy Policy: legal/<lang>.js, returned by page('legal') (English: see Legal.jsx).
+// - Disclaimer and Privacy Policy: English only, in legal/en.js (see Legal.jsx).
 // - `npm run check:i18n` checks that every language has the same keys, lists and placeholders as English.
 // - <Rich k="..." /> renders strings containing whitelisted inline tags (<em>, <strong>, <span>)
 //   as React elements, without dangerouslySetInnerHTML.
@@ -28,11 +28,11 @@ export const LANGUAGES = {
 // English ships with the site; every other language is downloaded only when chosen.
 // The page changes language once the text has arrived, so it never shows a half-translated page.
 const LOADERS = {
-  es: () => Promise.all([import('./es'), import('./pages/es'), import('./legal/es')]),
-  pt: () => Promise.all([import('./pt'), import('./pages/pt'), import('./legal/pt')]),
-  it: () => Promise.all([import('./it'), import('./pages/it'), import('./legal/it')]),
-  zh: () => Promise.all([import('./zh'), import('./pages/zh'), import('./legal/zh')]),
-  ar: () => Promise.all([import('./ar'), import('./pages/ar'), import('./legal/ar')]),
+  es: () => Promise.all([import('./es'), import('./pages/es')]),
+  pt: () => Promise.all([import('./pt'), import('./pages/pt')]),
+  it: () => Promise.all([import('./it'), import('./pages/it')]),
+  zh: () => Promise.all([import('./zh'), import('./pages/zh')]),
+  ar: () => Promise.all([import('./ar'), import('./pages/ar')]),
 };
 const DICTIONARIES = { en };
 const PAGES = { en: pagesEn };
@@ -40,15 +40,10 @@ const PAGES = { en: pagesEn };
 /** Download a language's text (once). */
 export async function loadLanguage(lang) {
   if (DICTIONARIES[lang]) return;
-  const [main, pages, legal] = await LOADERS[lang]();
-  PAGES[lang] = { ...pages.default, legal: legal.default };
+  const [main, pages] = await LOADERS[lang]();
+  PAGES[lang] = pages.default;
   DICTIONARIES[lang] = main.default;
 }
-
-// Arabic web font, added to the page only when Arabic is chosen. Chinese uses the device's own fonts.
-const FONTS = {
-  ar: 'https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap',
-};
 
 const isSupported = (code) => typeof code === 'string' && Object.hasOwn(LANGUAGES, code);
 
@@ -122,15 +117,6 @@ export function LanguageProvider({ children }) {
     root.lang = tag;
     root.dir = dir;
   }, [tag, dir]);
-
-  useEffect(() => {
-    const href = FONTS[lang];
-    if (!href || document.head.querySelector(`link[href="${href}"]`)) return;
-    const link = document.createElement('link');
-    link.rel = 'stylesheet';
-    link.href = href;
-    document.head.appendChild(link);
-  }, [lang]);
 
   // Keep several open tabs in sync
   useEffect(() => {

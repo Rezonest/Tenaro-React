@@ -91,6 +91,7 @@ export default function Contact() {
   });
   const hours = useMemo(() => officeHoursForVisitor(LOCALES[lang] ?? LOCALES.en), [lang]);
   const [sent, setSent] = useState(false);
+  const [mapOpen, setMapOpen] = useState(false);
 
   const update = (e) => setForm((f) => ({ ...f, [e.target.name]: e.target.value }));
 
@@ -342,7 +343,22 @@ export default function Contact() {
       <section className="section" style={{ paddingTop: 0, background: 'var(--bg-soft)' }}>
         <div className="container">
           <div className="map-embed">
-            <iframe title={t('contact.map.iframeTitle', { name: COMPANY.name })} src={CONTACT.mapEmbed} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+            {/* Google Maps loads only when the visitor asks for it (see the Privacy Policy, sections 3 and 4) */}
+            {mapOpen ? (
+              <iframe
+                ref={(el) => el?.focus()}
+                title={t('contact.map.iframeTitle', { name: COMPANY.name })}
+                src={CONTACT.mapEmbed}
+                referrerPolicy="no-referrer-when-downgrade"
+              />
+            ) : (
+              <div className="map-embed__ask">
+                <button type="button" className="btn btn--primary" aria-describedby="map-note" onClick={() => setMapOpen(true)}>
+                  <MapPin size={18} /> {t('contact.map.show')}
+                </button>
+                <p id="map-note">{t('contact.map.note')}</p>
+              </div>
+            )}
             <div className="map-embed__card">
               <strong>{COMPANY.name}</strong>
               <p>{CONTACT.address}</p>

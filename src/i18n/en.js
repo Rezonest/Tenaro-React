@@ -367,6 +367,8 @@ const en = {
   'contact.topic.other': 'Other',
   'contact.map.iframeTitle': '{name} on Google Maps',
   'contact.map.directions': 'Get directions',
+  'contact.map.show': 'Show map',
+  'contact.map.note': 'The map comes from Google. When you open it, Google receives your IP address and may set cookies.',
 
   // ---- Contact form ----
   'contact.region.label': 'Project region',

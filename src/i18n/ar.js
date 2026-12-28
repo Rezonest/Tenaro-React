@@ -333,6 +333,8 @@ const ar = {
   'contact.topic.other': 'أخرى',
   'contact.map.iframeTitle': '{name} على خرائط Google',
   'contact.map.directions': 'احصل على الاتجاهات',
+  'contact.map.show': 'عرض الخريطة',
+  'contact.map.note': 'الخريطة مقدَّمة من Google. عند فتحها، تتلقى Google عنوان IP الخاص بك وقد تستخدم ملفات تعريف الارتباط.',
 
   // ---- Contact form ----
   'contact.region.label': 'منطقة المشروع',

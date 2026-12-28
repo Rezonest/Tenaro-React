@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
 import App from './App.jsx';
 import { LanguageProvider, loadLanguage, readStoredLanguage } from './i18n';
+import './fonts.css';
 import './index.css';
 
 // Load the visitor's language first so the page never flashes in English.

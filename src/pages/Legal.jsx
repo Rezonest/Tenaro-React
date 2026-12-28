@@ -1,12 +1,13 @@
-import { Fragment } from 'react';
 import { PageHero } from '../components/ui';
 import { PHOTO_CREDITS } from '../data/photoCredits';
-import { interpolate, useT } from '../i18n';
-import legalEn from '../i18n/legal/en';
+import { interpolate } from '../i18n';
+import en from '../i18n/en';
+import c from '../i18n/legal/en';
 
-// Disclaimer and Privacy Policy. The text is in src/i18n/legal/<lang>.js, one string per block
-// (the markers are explained at the top of en.js). English is loaded with this page only.
-const useLegal = () => useT().page('legal') ?? legalEn;
+// Disclaimer and Privacy Policy: in English only, whichever language the site is in. The text is in
+// src/i18n/legal/en.js, one string per block (the markers are explained at the top of that file).
+// lang and dir keep it read and laid out as English when the site is in another language.
+const ENGLISH = { lang: 'en', dir: 'ltr' };
 
 const ExternalLink = ({ href, children }) => (
   <a href={href} target="_blank" rel="noopener noreferrer">
@@ -37,46 +38,27 @@ const parseHeading = (block) => {
   return { id, title };
 };
 
-function Blocks({ blocks, inShort }) {
+function Blocks({ blocks }) {
   const out = [];
   for (let i = 0; i < blocks.length; i += 1) {
     const b = blocks[i];
     if (b.startsWith('# ')) {
       const { id, title } = parseHeading(b);
       out.push(<h4 key={i} id={id}>{title}</h4>);
-    } else if (b.startsWith('> ')) {
-      out.push(
-        <p key={i}>
-          <strong><em>{inShort} </em></strong>
-          <em>{b.slice(2)}</em>
-        </p>
-      );
-    } else if (b.startsWith('* ') || b.startsWith('- ')) {
-      const mark = b.slice(0, 2);
+    } else if (b.startsWith('* ')) {
       const items = [];
       const start = i;
-      while (blocks[i]?.startsWith(mark)) {
+      while (blocks[i]?.startsWith('* ')) {
         items.push(blocks[i].slice(2));
         i += 1;
       }
       i -= 1;
       out.push(
-        <ul key={start} className={mark === '* ' ? 'square' : undefined}>
+        <ul key={start} className="square">
           {items.map((text) => (
             <li key={text}><Inline text={text} /></li>
           ))}
         </ul>
-      );
-    } else if (b.startsWith('@toc ')) {
-      out.push(
-        <Fragment key={i}>
-          <p id="toc"><strong>{b.slice(5)}</strong></p>
-          {blocks.filter((x) => x.startsWith('# ')).map(parseHeading).map(({ id, title }) => (
-            <p key={id} className="toc-item">
-              <a href={`#${id}`}>{title}</a>
-            </p>
-          ))}
-        </Fragment>
       );
     } else {
       out.push(<p key={i}><Inline text={b} /></p>);
@@ -86,14 +68,12 @@ function Blocks({ blocks, inShort }) {
 }
 
 export function Disclaimer() {
-  const { t } = useT();
-  const c = useLegal();
   const usedFor = ({ sector, company, part }) =>
-    sector ? `${t('nav.home')} — ${t(`home.sectors.${sector}.title`)}` : `${company} — ${c.credits[part]}`;
+    sector ? `${en['nav.home']} — ${en[`home.sectors.${sector}.title`]}` : `${company} — ${c.credits[part]}`;
   return (
     <>
-      <PageHero title={c.disclaimerTitle} crumbs={[{ label: c.disclaimerTitle }]} compact />
-      <section className="legal">
+      <PageHero title={<span {...ENGLISH}>{c.disclaimerTitle}</span>} crumbs={[{ label: c.disclaimerTitle }]} compact />
+      <section className="legal" {...ENGLISH}>
         <div className="container legal__inner">
           <Blocks blocks={c.disclaimer} />
           <h2 id="photo-credits">{c.credits.title}</h2>
@@ -119,13 +99,12 @@ export function Disclaimer() {
 }
 
 export function PrivacyPolicy() {
-  const c = useLegal();
   return (
     <>
-      <PageHero title={c.privacyTitle} crumbs={[{ label: c.privacyTitle }]} compact />
-      <section className="legal">
+      <PageHero title={<span {...ENGLISH}>{c.privacyTitle}</span>} crumbs={[{ label: c.privacyTitle }]} compact />
+      <section className="legal" {...ENGLISH}>
         <div className="container legal__inner">
-          <Blocks blocks={c.privacy} inShort={c.inShort} />
+          <Blocks blocks={c.privacy} />
         </div>
       </section>
     </>
