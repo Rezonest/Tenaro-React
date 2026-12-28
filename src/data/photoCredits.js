@@ -16,7 +16,8 @@ const LICENCES = {
 /**
  * @typedef {Object} PhotoCredit
  * @property {string} file     Path on the site.
- * @property {string} usedFor  Where the photo appears.
+ * @property {{ sector: string } | { company: string, part: 'banner' | 'bannerMirrored' | 'photo' }} usedFor
+ *   Where the photo appears: a Home sector card (home.sectors.<sector>) or a company page.
  * @property {string} title    Title of the original work.
  * @property {string} [author] Photographer, when known.
  * @property {string} source   Page of the original work.
@@ -27,7 +28,7 @@ const LICENCES = {
 export const PHOTO_CREDITS = [
   {
     file: publicUrl('/images/sectors/thermal-power.jpg'),
-    usedFor: 'Home — Thermal ＆ Captive Power Generation',
+    usedFor: { sector: 'thermal' },
     title: 'ChubuElectricPower Hekinan thermal power plant',
     author: 'Jihara19',
     source: 'https://commons.wikimedia.org/w/index.php?curid=30145095',
@@ -35,7 +36,7 @@ export const PHOTO_CREDITS = [
   },
   {
     file: publicUrl('/images/sectors/waste-to-energy.jpg'),
-    usedFor: 'Home — Waste-to-Energy ＆ Biomass',
+    usedFor: { sector: 'wte' },
     title: 'Javelin Park Energy From Waste Facility',
     author: 'Anthony Parkes',
     source: 'https://commons.wikimedia.org/w/index.php?curid=148178091',
@@ -43,7 +44,7 @@ export const PHOTO_CREDITS = [
   },
   {
     file: publicUrl('/images/sectors/sugar-ethanol.jpg'),
-    usedFor: 'Home — Sugar Mills ＆ Ethanol Distilleries',
+    usedFor: { sector: 'sugar' },
     title: 'Slutsk sugar refinery silo',
     author: 'Wizardist',
     source: 'https://commons.wikimedia.org/w/index.php?curid=11014286',
@@ -51,21 +52,21 @@ export const PHOTO_CREDITS = [
   },
   {
     file: publicUrl('/images/sectors/chemicals.jpg'),
-    usedFor: 'Home — Chemicals ＆ Petrochemicals',
+    usedFor: { sector: 'chem' },
     title: 'Factory structure',
     source: 'https://www.rawpixel.com/image/6037545/factory-structure-free-public-domain-cc0-photo',
     licence: 'CC0',
   },
   {
     file: publicUrl('/images/sectors/heavy-engineering.jpg'),
-    usedFor: 'Home — Heavy Engineering ＆ Metals',
+    usedFor: { sector: 'heavy' },
     title: 'Gerdau St. Paul Steel Mill',
     source: 'https://www.rawpixel.com/image/5964902/gerdau-st-paul-steel-mill-minnesota',
     licence: 'CC0',
   },
   {
     file: publicUrl('/images/sectors/air-pollution-control.jpg'),
-    usedFor: 'Home — Environmental Air Pollution Control',
+    usedFor: { sector: 'apc' },
     title: 'Electrostatic precipitator in Gdansk',
     author: 'LukaszKatlewa',
     source: 'https://commons.wikimedia.org/w/index.php?curid=30413879',
@@ -73,7 +74,7 @@ export const PHOTO_CREDITS = [
   },
   {
     file: publicUrl('/images/sectors/water-wastewater.jpg'),
-    usedFor: 'Home — Industrial Water ＆ Wastewater Infrastructure',
+    usedFor: { sector: 'water' },
     title: 'Secondary settling tank, Prague Central Wastewater Treatment',
     author: 'Pavel Hrdlička',
     source: 'https://commons.wikimedia.org/w/index.php?curid=122194812',
@@ -81,14 +82,14 @@ export const PHOTO_CREDITS = [
   },
   {
     file: publicUrl('/images/sectors/nuclear-defense.jpg'),
-    usedFor: 'Home — Nuclear ＆ Defense Utilities',
+    usedFor: { sector: 'nuclear' },
     title: 'Power plant',
     source: 'https://www.rawpixel.com/image/5925350/photo-image-public-domain-free-building',
     licence: 'CC0',
   },
   {
     file: publicUrl('/images/companies/usa-jacksonville-skyline.jpg'),
-    usedFor: 'Tenaro Global USA LLC — banner',
+    usedFor: { company: 'Tenaro Global USA LLC', part: 'banner' },
     title: 'Skyline of Jacksonville FL, South view 20160706 1',
     author: 'Daniel Vorndran (DXR)',
     source: 'https://commons.wikimedia.org/wiki/File:Skyline_of_Jacksonville_FL,_South_view_20160706_1.jpg',
@@ -96,7 +97,7 @@ export const PHOTO_CREDITS = [
   },
   {
     file: publicUrl('/images/companies/usa-jea-northside.jpg'),
-    usedFor: 'Tenaro Global USA LLC — photo',
+    usedFor: { company: 'Tenaro Global USA LLC', part: 'photo' },
     title: 'JEA Northside Generating Station',
     author: 'Quintin Soloviev',
     source: 'https://commons.wikimedia.org/wiki/File:JEA_Northside_Generating_Station.jpg',
@@ -104,7 +105,7 @@ export const PHOTO_CREDITS = [
   },
   {
     file: publicUrl('/images/companies/canada-toronto.jpg'),
-    usedFor: 'Tenaro Global Canada Inc — banner',
+    usedFor: { company: 'Tenaro Global Canada Inc', part: 'banner' },
     title: 'Toronto skyline at dusk (panorama)',
     author: 'Martin St-Amant (S23678)',
     source: 'https://commons.wikimedia.org/wiki/File:122_-_Toronto_-_Septembre_2009.jpg',
@@ -112,7 +113,7 @@ export const PHOTO_CREDITS = [
   },
   {
     file: publicUrl('/images/companies/canada-hamilton-steel.jpg'),
-    usedFor: 'Tenaro Global Canada Inc — photo',
+    usedFor: { company: 'Tenaro Global Canada Inc', part: 'photo' },
     title: 'Steel Mill in Hamilton, Ontario 03',
     author: 'K2HWY',
     source: 'https://commons.wikimedia.org/wiki/File:Steel_Mill_in_Hamilton,_Ontario_03.jpg',
@@ -120,7 +121,7 @@ export const PHOTO_CREDITS = [
   },
   {
     file: publicUrl('/images/companies/germany-frankfurt.jpg'),
-    usedFor: 'Tenaro Global UG — banner',
+    usedFor: { company: 'Tenaro Global UG', part: 'banner' },
     title: 'Frankfurt Skyline 2026',
     author: 'Jörg Braukmann',
     source: 'https://commons.wikimedia.org/wiki/File:Frankfurt_Skyline_2026.jpg',
@@ -128,7 +129,7 @@ export const PHOTO_CREDITS = [
   },
   {
     file: publicUrl('/images/companies/germany-basf-ludwigshafen.jpg'),
-    usedFor: 'Tenaro Global UG — photo',
+    usedFor: { company: 'Tenaro Global UG', part: 'photo' },
     title: 'BASF steam cracker, Ludwigshafen',
     author: 'Rolf Kickuth',
     source: 'https://commons.wikimedia.org/wiki/File:LudwigshafenBASFsteamcracker2-2020-09-22-17-07-33.jpg',
@@ -136,7 +137,7 @@ export const PHOTO_CREDITS = [
   },
   {
     file: publicUrl('/images/companies/uae-dubai.jpg'),
-    usedFor: 'Tenaro Global UAE LLC — banner (mirrored)',
+    usedFor: { company: 'Tenaro Global UAE LLC', part: 'bannerMirrored' },
     title: 'Dubai Skyline',
     author: 'martin.mutch',
     source: 'https://commons.wikimedia.org/wiki/File:Dubai_Skyline_(25500263365).jpg',
@@ -144,7 +145,7 @@ export const PHOTO_CREDITS = [
   },
   {
     file: publicUrl('/images/companies/uae-ruwais-refinery.jpg'),
-    usedFor: 'Tenaro Global UAE LLC — photo',
+    usedFor: { company: 'Tenaro Global UAE LLC', part: 'photo' },
     title: 'ADNOC Refining Ruwais Site-96',
     author: 'Rickmaj',
     source: 'https://commons.wikimedia.org/wiki/File:ADNOC_Refining_Ruwais_Site-96.jpg',

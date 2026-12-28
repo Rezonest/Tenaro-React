@@ -2,55 +2,42 @@ import Reveal from '../components/Reveal';
 import { CtaBand, IconBadge, PageHero, SectionHead } from '../components/ui';
 import { CheckCircle, ClipboardCheck, Compass, Globe, HardHat, Package, TrendingUp } from '../components/Icons';
 import { img } from '../data/site';
+import { RichText, useT } from '../i18n';
 
-const SCOPE = [
-  { icon: HardHat, title: 'EPC Contracting', text: 'Complete engineering, procurement and construction solutions.' },
-  { icon: Package, title: 'Procurement ＆ Sourcing', text: 'A strategic global network for critical materials and equipment.' },
-  { icon: ClipboardCheck, title: 'Project Execution Support', text: 'Ensuring on-time, within-budget project delivery.' },
-  { icon: Globe, title: 'Cross-Border Trade', text: 'Investigating international markets and logistics.' },
-];
-
-const STRENGTHS = [
-  'Exposure to industrial manufacturing environments',
-  'Access to a robust network of suppliers and execution partners',
-  'Flexibility in approach and scalability in delivery',
-];
+// Icons for the "Scope of Operations" cards, in the same order as profile.scope in src/i18n/pages
+const SCOPE_ICONS = [HardHat, Package, ClipboardCheck, Globe];
 
 export default function CompanyProfile() {
+  const { t, page } = useT();
+  const c = page('profile');
   return (
     <>
       <PageHero
-        title="Company Profile"
-        lead="A multi-sector EPC company with strong engineering and commercial expertise."
+        title={t('about.companyProfile')}
+        lead={c.lead}
         image={img('2026/04/Untitled-design-15.png')}
-        crumbs={[{ label: 'About Us', plain: true }, { label: 'Company Profile' }]}
+        crumbs={[{ label: t('nav.about'), plain: true }, { label: t('about.companyProfile') }]}
       />
 
       <section className="section">
         <div className="container split split--top">
           <Reveal effect="left">
-            <SectionHead kicker="Overview" title="Tenaro Global EPC Private Limited" className="section-head--tight" />
+            <SectionHead kicker={c.overview} title="Tenaro Global EPC Private Limited" className="section-head--tight" />
           </Reveal>
           <Reveal effect="right">
-            <p className="lead">
-              Tenaro Global EPC Private Limited is a multi-sector Engineering, Procurement and Construction company
-              focused on project execution, global procurement and trade-driven solutions across international markets.
-            </p>
-            <p>
-              The company was established with a clear intent to build a structured and execution-focused EPC
-              platform that combines engineering understanding with commercial awareness.
-            </p>
+            <p className="lead">{c.p1}</p>
+            <p>{c.p2}</p>
           </Reveal>
         </div>
       </section>
 
       <section className="section section--soft">
         <div className="container">
-          <SectionHead kicker="What we cover" title="Scope of Operations" />
+          <SectionHead kicker={c.scopeKicker} title={c.scopeTitle} />
           <div className="card-grid card-grid--4">
-            {SCOPE.map((s, i) => (
+            {c.scope.map((s, i) => (
               <Reveal key={s.title} effect="up" delay={i * 90} className="feature-card">
-                <IconBadge icon={s.icon} />
+                <IconBadge icon={SCOPE_ICONS[i]} />
                 <h3>{s.title}</h3>
                 <p>{s.text}</p>
               </Reveal>
@@ -61,9 +48,9 @@ export default function CompanyProfile() {
 
       <section className="section section--navy">
         <div className="container">
-          <SectionHead light kicker="Our strengths" title="What we bring to the table" />
+          <SectionHead light kicker={c.strengthsKicker} title={c.strengthsTitle} />
           <div className="strengths">
-            {STRENGTHS.map((s, i) => (
+            {c.strengths.map((s, i) => (
               <Reveal key={s} effect="up" delay={i * 110} className="strength">
                 <IconBadge icon={CheckCircle} tone="glass" />
                 <p>{s}</p>
@@ -77,7 +64,7 @@ export default function CompanyProfile() {
         <div className="container">
           <Reveal effect="up" className="statement">
             <h2>
-              Tenaro is designed to be <span>lean, responsive and globally oriented</span>.
+              <RichText text={c.statement} />
             </h2>
           </Reveal>
         </div>
@@ -86,22 +73,19 @@ export default function CompanyProfile() {
       <section className="section section--soft">
         <div className="container split">
           <Reveal effect="left" className="split__media">
-            <img src={img('2026/04/1.jpeg')} alt="Industrial boiler plant structure" loading="lazy" style={{ aspectRatio: '16 / 10' }} />
+            <img src={img('2026/04/1.jpeg')} alt={c.imageAlt} loading="lazy" style={{ aspectRatio: '16 / 10' }} />
           </Reveal>
           <Reveal effect="right">
-            <SectionHead kicker="Looking ahead" title="Priority for the future" className="section-head--tight" />
-            <p className="lead">
-              As we move forward, our priority is to build a credible track record through disciplined execution and
-              long-term client relationships.
-            </p>
+            <SectionHead kicker={c.aheadKicker} title={c.aheadTitle} className="section-head--tight" />
+            <p className="lead">{c.aheadText}</p>
             <ul className="chips" style={{ marginTop: 24 }}>
               <li>
                 <TrendingUp size={14} style={{ verticalAlign: '-2px', marginRight: 6 }} />
-                Disciplined execution
+                {c.aheadChips[0]}
               </li>
               <li>
                 <Compass size={14} style={{ verticalAlign: '-2px', marginRight: 6 }} />
-                Long-term relationships
+                {c.aheadChips[1]}
               </li>
             </ul>
           </Reveal>

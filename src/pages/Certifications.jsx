@@ -3,6 +3,7 @@ import Reveal from '../components/Reveal';
 import { CtaBand, PageHero, SectionHead } from '../components/ui';
 import { CloseIcon, ZoomIn } from '../components/Icons';
 import { img } from '../data/site';
+import { interpolate, useT } from '../i18n';
 
 // Scanned certificates (the standard code is used for the image's alt text and the zoom button label).
 const CERTS = [
@@ -12,6 +13,8 @@ const CERTS = [
 ];
 
 export default function Certifications() {
+  const { t, page } = useT();
+  const c = page('certs');
   const [zoom, setZoom] = useState(null);
 
   useEffect(() => {
@@ -24,25 +27,25 @@ export default function Certifications() {
   return (
     <>
       <PageHero
-        title="Our Industry Credentials"
-        lead="Compliance ＆ Quality — we adhere to the most stringent international standards for quality and safety."
+        title={c.title}
+        lead={c.lead}
         image={img('2026/04/Untitled-design-15.png')}
-        crumbs={[{ label: 'About Us', plain: true }, { label: 'Certifications' }]}
+        crumbs={[{ label: t('nav.about'), plain: true }, { label: t('about.certifications') }]}
       />
 
       <section className="section section--soft">
         <div className="container">
           <SectionHead
             className="section-head--wide"
-            kicker="Certified management systems"
-            title="Quality, environment, health and safety"
-            lead="Click a certificate to view it full size."
+            kicker={c.kicker}
+            title={c.heading}
+            lead={c.hint}
           />
           <div className="certs">
-            {CERTS.map((c, i) => (
-              <Reveal key={c.code} effect="up" delay={i * 110} as="article" className="cert-card">
-                <button type="button" className="cert-card__img" onClick={() => setZoom(c)} aria-label={`View ${c.code} certificate full size`}>
-                  <img src={c.src} alt={`${c.code} certificate – Tenaro Global EPC Private Limited`} loading="lazy" />
+            {CERTS.map((cert, i) => (
+              <Reveal key={cert.code} effect="up" delay={i * 110} as="article" className="cert-card">
+                <button type="button" className="cert-card__img" onClick={() => setZoom(cert)} aria-label={interpolate(c.view, cert)}>
+                  <img src={cert.src} alt={interpolate(c.alt, cert)} loading="lazy" />
                   <span className="cert-card__zoom" aria-hidden="true">
                     <ZoomIn size={18} />
                   </span>
@@ -53,14 +56,14 @@ export default function Certifications() {
         </div>
       </section>
 
-      <CtaBand title="Looking for Custom Solutions?" text="Share your requirements and our team will get back to you with technical specifications." primary={{ label: 'Request Technical Specs', to: '/contact' }} />
+      <CtaBand title={c.ctaTitle} text={c.ctaText} primary={{ label: c.ctaButton, to: '/contact' }} />
 
       {zoom && (
-        <div className="lightbox" role="dialog" aria-modal="true" aria-label={`${zoom.code} certificate`} onClick={() => setZoom(null)}>
-          <button type="button" className="icon-btn lightbox__close" aria-label="Close" onClick={() => setZoom(null)}>
+        <div className="lightbox" role="dialog" aria-modal="true" aria-label={interpolate(c.dialog, zoom)} onClick={() => setZoom(null)}>
+          <button type="button" className="icon-btn lightbox__close" aria-label={t('globalPresence.close')} onClick={() => setZoom(null)}>
             <CloseIcon size={22} />
           </button>
-          <img src={zoom.src} alt={`${zoom.code} certificate`} onClick={(e) => e.stopPropagation()} />
+          <img src={zoom.src} alt={interpolate(c.dialog, zoom)} onClick={(e) => e.stopPropagation()} />
         </div>
       )}
     </>

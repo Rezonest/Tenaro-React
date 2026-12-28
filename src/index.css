@@ -3598,16 +3598,16 @@ ul.partner-grid {
     inset-inline: 6px;
   }
   /* Spanish labels are longer */
-  html[lang="es"] .mainbar__inner {
+  html:is(:lang(es), :lang(pt), :lang(it)) .mainbar__inner {
     gap: 10px;
   }
-  html[lang="es"] .brand__logo {
+  html:is(:lang(es), :lang(pt), :lang(it)) .brand__logo {
     width: 156px;
   }
-  html[lang="es"] .nav-link {
+  html:is(:lang(es), :lang(pt), :lang(it)) .nav-link {
     padding-inline: 4px;
   }
-  html[lang="es"] .mainbar__actions .btn--primary {
+  html:is(:lang(es), :lang(pt), :lang(it)) .mainbar__actions .btn--primary {
     padding-inline: 14px;
   }
 }
@@ -3619,15 +3619,15 @@ ul.partner-grid {
   .brand__logo {
     width: 150px;
   }
-  html[lang="es"] .brand__logo {
+  html:is(:lang(es), :lang(pt), :lang(it)) .brand__logo {
     width: 136px;
   }
 }
 @media (min-width: 1241px) {
-  html[lang="es"] .primary-nav__list {
+  html:is(:lang(es), :lang(pt), :lang(it)) .primary-nav__list {
     gap: 0;
   }
-  html[lang="es"] .nav-link {
+  html:is(:lang(es), :lang(pt), :lang(it)) .nav-link {
     padding-inline: 7px;
   }
 }
@@ -4429,10 +4429,66 @@ ul.partner-grid {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
-.lang-switch--topbar button[aria-current='true'] {
+/* Top bar: button with the current language, opening a list */
+.lang-menu {
+  position: relative;
+}
+.lang-menu__button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 2px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #d5e0f0;
+  font-size: var(--fs-small);
+  cursor: pointer;
+}
+.lang-menu__button:hover,
+.lang-menu__button[aria-expanded='true'] {
   background: rgba(255, 255, 255, 0.12);
+  color: var(--white);
+}
+.lang-menu__button svg:last-child {
+  transition: transform 0.2s;
+}
+.lang-menu__button[aria-expanded='true'] svg:last-child {
+  transform: rotate(180deg);
+}
+.lang-switch--drop {
+  position: absolute;
+  inset-block-start: calc(100% + 6px);
+  inset-inline-end: 0;
+  z-index: 120;
+  flex-direction: column;
+  align-items: stretch;
+  min-width: 170px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--white);
+  color: var(--ink);
+  box-shadow: 0 14px 34px rgba(8, 24, 52, 0.2);
+}
+.lang-switch--drop button {
+  width: 100%;
+  min-height: 40px;
+  padding: 6px 12px;
+  text-align: start;
+  opacity: 1;
+}
+.lang-switch--drop button:hover {
+  background: var(--bg-soft);
+}
+.lang-switch--drop button[aria-current='true'] {
+  color: var(--brand);
+  background: var(--bg-soft);
+  text-decoration: none;
 }
 .lang-switch--menu {
+  flex-wrap: wrap;
   justify-content: center;
   gap: 6px;
   padding-top: 8px;
@@ -4455,6 +4511,52 @@ ul.partner-grid {
   .primary-nav__foot .lang-switch--menu {
     display: flex;
   }
+}
+
+/* ---------- Right-to-left (Arabic) ---------- */
+/* Mirror directional icons (ArrowRight, ArrowUpRight, ChevronLeft/Right). `scale` composes with the
+   existing hover `transform: translateX(...)`, so hover nudges also point the right way. */
+[dir='rtl'] svg:has(> path[d='M13 6l6 6-6 6']),
+[dir='rtl'] svg:has(> path[d='M8 7h9v9']),
+[dir='rtl'] svg:has(> path[d='m9 18 6-6-6-6']),
+[dir='rtl'] svg:has(> path[d='m15 18-6-6 6-6']) {
+  scale: -1 1;
+}
+/* Mobile drawer slides in from the left in RTL */
+@media (max-width: 1060px) {
+  [dir='rtl'] .primary-nav:not(.is-open) {
+    transform: translateX(-105%);
+  }
+}
+[dir='rtl'] .logo-strip__track {
+  animation-direction: reverse;
+}
+
+/* Arabic typography: IBM Plex Sans Arabic, Latin fonts kept as fallback for numbers and brand names.
+   Letter-spacing breaks Arabic letter joining, so it is reset. */
+html:lang(ar) {
+  --font-head: 'IBM Plex Sans Arabic', 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --font-body: 'IBM Plex Sans Arabic', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+:lang(ar) {
+  letter-spacing: normal !important;
+}
+html:lang(ar) :is(h1, h2, h3, h4) {
+  font-stretch: normal;
+  line-height: 1.35;
+}
+
+/* Chinese: the device's own Chinese fonts (Latin letters and numbers stay in Archivo / Inter).
+   Chinese has no italics, and headings need a little more line height. */
+html:lang(zh) {
+  --font-head: 'Archivo', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', 'Noto Sans CJK SC', sans-serif;
+  --font-body: 'Inter', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', 'Noto Sans CJK SC', sans-serif;
+}
+:lang(zh) em {
+  font-style: normal;
+}
+html:lang(zh) :is(h1, h2, h3, h4) {
+  line-height: 1.3;
 }
 
 /* ---------- Performance: keep the Global Presence map cheap ---------- */

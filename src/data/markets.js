@@ -9,7 +9,7 @@ export const HQ = { code: 'IN', name: 'Pune, India', lon: 73.82, lat: 18.61 };
  * @typedef {Object} Place
  * @property {string} code   ISO 3166-1 alpha-2 code (translation key map.country.<code>).
  * @property {string} name   English "City, Country" name; also the stable id for hover/selection state.
- * @property {string} [city] City shown before the country name (a proper name, not translated). Omit for city-states.
+ * @property {string} [city] City shown before the country name (translated by cities.<city> in src/i18n/pages). Omit for city-states.
  * @property {number} lon
  * @property {number} lat
  * @property {'office' | 'partner'} kind  A Tenaro Global office, or a partner company's office.

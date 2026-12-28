@@ -47,7 +47,8 @@ function CompanyLogo({ logo, alt, className }) {
 }
 
 export default function OurGlobalPresence() {
-  const { t } = useT();
+  const { t, page } = useT();
+  const places = page('places');
   const stageRef = useRef(null);
   const closeRef = useRef(null);
   const triggerRef = useRef(null);
@@ -184,7 +185,7 @@ export default function OurGlobalPresence() {
                   transform={`translate(${p.xy[0].toFixed(1)} ${p.xy[1].toFixed(1)})`}
                   role="button"
                   tabIndex={0}
-                  aria-label={t('globalPresence.pinLabel', { location: p.label })}
+                  aria-label={t('globalPresence.pinLabel', { location: places[p.id] })}
                   style={{ '--d': `${1.6 + i * 0.15}s` }}
                   onClick={(e) => open(p.id, e)}
                   onKeyDown={pinKey(p.id)}
@@ -220,7 +221,7 @@ export default function OurGlobalPresence() {
                     <CompanyLogo logo={c.logo} alt="" />
                   </span>
                   <span className="gp-card__name">{c.name}</span>
-                  <span className="gp-card__loc">{c.city}</span>
+                  <span className="gp-card__loc">{places[c.loc]}</span>
                 </span>
               </button>
             ))}
@@ -250,7 +251,7 @@ export default function OurGlobalPresence() {
                             </span>
                             <span className="gp-co__text">
                               <span className="gp-co__name">{c.name}</span>
-                              <span className="gp-co__city">{c.city}</span>
+                              <span className="gp-co__city">{places[c.loc]}</span>
                             </span>
                           </>
                         );
@@ -289,14 +290,14 @@ export default function OurGlobalPresence() {
               <CloseIcon size={22} />
             </button>
             <h2 id="gp-pop-title" className="gp-pop__title">
-              {LOCATIONS[openLoc].label}
+              {places[openLoc]}
             </h2>
             {openCompanies.map((c) => (
               <div key={c.name} className="gp-pop__item">
                 <CompanyLogo logo={c.logo} alt={c.name} />
                 <div>
                   <div className="gp-pop__name">{c.name}</div>
-                  <div className="gp-pop__city">{c.city}</div>
+                  <div className="gp-pop__city">{places[c.loc]}</div>
                   {c.page && (
                     <Link to={companyPath(c.page)} className="gp-pop__link">
                       {t('globalPresence.viewPage')} <ArrowRight size={16} />

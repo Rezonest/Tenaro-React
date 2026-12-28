@@ -1,4 +1,4 @@
-// English source strings. Every key here should also exist in es.js.
+// English source strings. Every key here must also exist in es, pt, it, zh and ar.js (npm run check:i18n).
 // Keys are flat and grouped by area: common, nav, about, cert, hours, header, footer, cta, home, map.
 // Strings may contain {placeholders} (filled by t(key, vars)) and simple <em>/<strong>/<span> tags
 // (rendered only through <Rich k="..." />).
@@ -53,7 +53,7 @@ const en = {
   'globalPresence.companies': '{count} companies',
   'globalPresence.opensWebsite': '(opens the company website in a new tab)',
 
-  // ---- Company pages (/our-global-presence/<slug>); the company text itself is in src/data/companies.js ----
+  // ---- Company pages (/our-global-presence/<slug>); the company text itself is in src/i18n/pages ----
   'company.activities': 'Business Activities',
   'company.focus': 'Key Industry Focus',
   'company.info': 'Company Information',
@@ -321,6 +321,7 @@ const en = {
   'chat.whatsappMessage': "Hello Tenaro, I'd like to discuss a project.",
   'common.newTab': '(opens in a new tab)',
   'common.breadcrumb': 'Breadcrumb',
+  'common.comma': ', ', // between a city and its country
   'chat.toTop': 'Scroll to top',
   'chat.dialog': 'Contact Tenaro Global',
   'chat.title': 'Hi there! How can we help?',

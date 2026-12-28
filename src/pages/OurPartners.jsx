@@ -2,6 +2,7 @@ import { useState } from 'react';
 import Reveal from '../components/Reveal';
 import { CtaBand, PageHero, SectionHead } from '../components/ui';
 import { img, publicUrl } from '../data/site';
+import { interpolate, useT } from '../i18n';
 
 // Group companies, as listed in the "Kasiraj Ganapathy · Group Companies" profile.
 // Each card shows only the logo and the company name. A company listed at more than one location
@@ -11,13 +12,14 @@ const TENARO = L('tenaro');
 const DEHU = L('dehu');
 const POWERGENT = L('powergent');
 
+// `key`: heading from partners.<key> in src/i18n/pages; `title`: a proper name, the same in every language.
 const GROUPS = [
   {
     id: 'domestic',
-    title: 'Domestic',
+    key: 'domestic',
     sectors: [
       {
-        title: 'EPC Companies',
+        key: 'epc',
         companies: [
           { name: 'Dehu Engineering India Private Limited', logo: DEHU },
           { name: 'Dehu Engineering ＆ Services', logo: DEHU },
@@ -27,7 +29,7 @@ const GROUPS = [
         ],
       },
       {
-        title: 'Engineering',
+        key: 'engineering',
         companies: [
           { name: 'Lero Engineering ＆ Services', logo: L('lero') },
           { name: 'Vaarahi Engineering', logo: null },
@@ -38,7 +40,7 @@ const GROUPS = [
         ],
       },
       {
-        title: 'Manufacturing',
+        key: 'manufacturing',
         companies: [
           { name: 'Flowsun Equipment ＆ Services', logo: L('flowsun') },
           { name: 'Trois Plus Industries LLP', logo: L('trois-plus') },
@@ -51,7 +53,7 @@ const GROUPS = [
         ],
       },
       {
-        title: 'Services – Construction',
+        key: 'construction',
         companies: [
           { name: 'Dehu Projects ＆ Construction', logo: DEHU },
           { name: 'SR Engineers', logo: L('sr-engineers') },
@@ -60,21 +62,21 @@ const GROUPS = [
         ],
       },
       {
-        title: 'Services – O＆M',
+        key: 'om',
         companies: [
           { name: 'Radiant Engineering ＆ Services', logo: L('radiant') },
           { name: 'Latent Energy Solutions', logo: L('latent-energy') },
         ],
       },
       {
-        title: 'External Services',
+        key: 'external',
         companies: [
           { name: 'Third Eye Quality Inspection ＆ Services', logo: L('third-eye') },
           { name: 'Special Talent Services', logo: L('special-talent') },
         ],
       },
       {
-        title: 'Marketing',
+        key: 'marketing',
         companies: [
           { name: 'GRV Engineering', logo: L('grv') },
           { name: 'SpectrOm Engineering ＆ Services', logo: L('spectrom') },
@@ -84,7 +86,7 @@ const GROUPS = [
   },
   {
     id: 'international',
-    title: 'International',
+    key: 'international',
     sectors: [
       {
         title: 'Tenaro Global EPC',
@@ -134,6 +136,8 @@ function Logo({ src, name }) {
 }
 
 export default function OurPartners() {
+  const { t, page } = useT();
+  const c = page('partners');
   const [tab, setTab] = useState('all');
   const groups = tab === 'all' ? GROUPS : GROUPS.filter((g) => g.id === tab);
   const total = GROUPS.reduce((n, g) => n + countOf(g), 0);
@@ -141,26 +145,18 @@ export default function OurPartners() {
   return (
     <>
       <PageHero
-        title="Our Partners"
-        lead="A strong and reliable industrial ecosystem of manufacturing partners, engineering collaborators and supplier networks across India and international markets."
+        title={t('about.partners')}
+        lead={c.lead}
         image={img('2026/04/3.jpeg')}
-        crumbs={[{ label: 'About Us', plain: true }, { label: 'Our Partners' }]}
+        crumbs={[{ label: t('nav.about'), plain: true }, { label: t('about.partners') }]}
       />
 
       <section className="section">
         <div className="container split split--top">
-          <SectionHead kicker="Our ecosystem" title="Backed by established industry environments" className="section-head--tight" />
+          <SectionHead kicker={c.kicker} title={c.title} className="section-head--tight" />
           <Reveal effect="up">
-            <p className="lead">
-              Tenaro Global EPC operates with access to a strong and reliable industrial ecosystem, supported by
-              experienced manufacturing partners, engineering collaborators and supplier networks across India and
-              international markets.
-            </p>
-            <p>
-              The company benefits from its association with established industry environments, including exposure to
-              organizations such as Dehu Engineering India Private Limited, which brings extensive experience in
-              industrial manufacturing and engineering systems.
-            </p>
+            <p className="lead">{c.p1}</p>
+            <p>{c.p2}</p>
           </Reveal>
         </div>
       </section>
@@ -168,13 +164,13 @@ export default function OurPartners() {
       <section className="section section--soft">
         <div className="container">
           <div className="partners-label">
-            <h2>Group Companies</h2>
-            <p>{total} companies in India and abroad</p>
+            <h2>{c.groupTitle}</h2>
+            <p>{interpolate(c.groupCount, { count: total })}</p>
           </div>
 
-          <div className="tabs" role="tablist" aria-label="Company groups">
+          <div className="tabs" role="tablist" aria-label={c.tabsLabel}>
             <button type="button" role="tab" aria-selected={tab === 'all'} className={tab === 'all' ? 'is-active' : ''} onClick={() => setTab('all')}>
-              All <span>{total}</span>
+              {c.all} <span>{total}</span>
             </button>
             {GROUPS.map((g) => (
               <button
@@ -185,18 +181,18 @@ export default function OurPartners() {
                 className={tab === g.id ? 'is-active' : ''}
                 onClick={() => setTab(g.id)}
               >
-                {g.title} <span>{countOf(g)}</span>
+                {c[g.key]} <span>{countOf(g)}</span>
               </button>
             ))}
           </div>
 
           {groups.map((g) => (
             <div key={g.id} className="partner-group">
-              {tab === 'all' && <h3 className="partner-group__title">{g.title}</h3>}
+              {tab === 'all' && <h3 className="partner-group__title">{c[g.key]}</h3>}
               {g.sectors.map((s) => (
-                <div key={s.title} className="partner-sector">
+                <div key={s.key ?? s.title} className="partner-sector">
                   <h4 className="partner-sector__title">
-                    {s.title} <span>{s.companies.length}</span>
+                    {s.key ? c[s.key] : s.title} <span>{s.companies.length}</span>
                   </h4>
                   <ul className="partner-grid">
                     {s.companies.map((p, i) => (
@@ -215,7 +211,7 @@ export default function OurPartners() {
         </div>
       </section>
 
-      <CtaBand title="Interested in partnering with Tenaro?" text="We are always open to reliable manufacturing, engineering and supply partners across India and international markets." primary={{ label: 'Get in Touch', to: '/contact' }} />
+      <CtaBand title={c.ctaTitle} text={c.ctaText} primary={{ label: c.ctaButton, to: '/contact' }} />
     </>
   );
 }

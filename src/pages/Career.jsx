@@ -3,41 +3,30 @@ import Reveal from '../components/Reveal';
 import { CtaBand, IconBadge, PageHero, SectionHead } from '../components/ui';
 import { ArrowRight, ChevronLeft, ChevronRight, Globe, Landmark, ShieldCheck, TrendingUp } from '../components/Icons';
 import { CONTACT, img } from '../data/site';
+import { interpolate, RichText, useT } from '../i18n';
 
-const WHY = [
-  { icon: Globe, title: 'Global Impact', text: 'Work on multi-sector EPC projects across India, the Middle East and Africa.' },
-  { icon: Landmark, title: 'Deep-Rooted DNA', text: 'Benefit from the technical heritage of Dehu Engineering while working at modern speed.' },
-  { icon: TrendingUp, title: 'Continuous Growth', text: 'Mentorship programs and hands-on exposure to cutting-edge MERN-stack project management tools.' },
-  { icon: ShieldCheck, title: 'Integrity First', text: 'A culture built on transparency, precision and absolute project safety.' },
-];
-
-const LIFE = [
-  { src: img('2026/04/Untitled-design-13.png'), alt: 'Industrial plant site' },
-  { src: img('2026/04/3.jpeg'), alt: 'Boiler and process plant structure' },
-  { src: img('2026/04/4.jpeg'), alt: 'Tenaro site work' },
-  { src: img('2026/04/1.jpeg'), alt: 'Power plant structure' },
-];
-
-const STEPS = [
-  { n: '1', title: 'Apply', text: 'Submit your CV via our portal.' },
-  { n: '2', title: 'Connect', text: 'Technical ＆ aptitude interview with the department head.' },
-  { n: '3', title: 'Join', text: 'Onboarding and project orientation.' },
-];
+// Text: career.* in src/i18n/pages; icons and photos are in the same order as the text there.
+const WHY_ICONS = [Globe, Landmark, TrendingUp, ShieldCheck];
+const LIFE = [img('2026/04/Untitled-design-13.png'), img('2026/04/3.jpeg'), img('2026/04/4.jpeg'), img('2026/04/1.jpeg')];
+const TRAINING = [img('2026/04/c3.jpg'), img('2026/04/c5.jpg')];
 
 function Carousel() {
+  const { dir, page } = useT();
+  const c = page('career');
+  const sign = dir === 'rtl' ? -1 : 1; // right to left, scroll positions count down from 0
   const trackRef = useRef(null);
   const [index, setIndex] = useState(0);
 
   const goTo = (i) => {
     const n = (i + LIFE.length) % LIFE.length;
     const track = trackRef.current;
-    if (track) track.scrollTo({ left: track.clientWidth * n, behavior: 'smooth' });
+    if (track) track.scrollTo({ left: track.clientWidth * n * sign, behavior: 'smooth' });
   };
 
   useEffect(() => {
     const track = trackRef.current;
     if (!track) return undefined;
-    const onScroll = () => setIndex(Math.round(track.scrollLeft / track.clientWidth));
+    const onScroll = () => setIndex(Math.round(Math.abs(track.scrollLeft) / track.clientWidth));
     track.addEventListener('scroll', onScroll, { passive: true });
     return () => track.removeEventListener('scroll', onScroll);
   }, []);
@@ -46,36 +35,37 @@ function Carousel() {
     if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return undefined;
     const t = setInterval(() => goTo(index + 1), 4500);
     return () => clearInterval(t);
-  }, [index]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [index, dir]);
 
   return (
-    <div className="carousel" aria-roledescription="carousel" aria-label="Life at Tenaro">
+    <div className="carousel" aria-roledescription={c.carousel} aria-label={c.lifeKicker}>
       <div
         className="carousel__track"
         ref={trackRef}
         tabIndex={0}
         onKeyDown={(e) => {
-          if (e.key === 'ArrowRight') goTo(index + 1);
-          if (e.key === 'ArrowLeft') goTo(index - 1);
+          if (e.key === 'ArrowRight') goTo(index + sign);
+          if (e.key === 'ArrowLeft') goTo(index - sign);
         }}
       >
-        {LIFE.map((l, i) => (
-          <figure key={l.src} aria-label={`Slide ${i + 1} of ${LIFE.length}`}>
-            <img src={l.src} alt={l.alt} loading="lazy" />
+        {LIFE.map((src, i) => (
+          <figure key={src} aria-label={interpolate(c.slide, { n: i + 1, total: LIFE.length })}>
+            <img src={src} alt={c.photos[i]} loading="lazy" />
           </figure>
         ))}
       </div>
       <div className="carousel__controls">
         <div className="carousel__dots">
-          {LIFE.map((l, i) => (
-            <button key={l.src} type="button" aria-label={`Go to slide ${i + 1}`} className={i === index ? 'is-active' : ''} onClick={() => goTo(i)} />
+          {LIFE.map((src, i) => (
+            <button key={src} type="button" aria-label={interpolate(c.goToSlide, { n: i + 1 })} className={i === index ? 'is-active' : ''} onClick={() => goTo(i)} />
           ))}
         </div>
         <div className="carousel__arrows">
-          <button type="button" className="icon-btn" aria-label="Previous slide" onClick={() => goTo(index - 1)}>
+          <button type="button" className="icon-btn" aria-label={c.prevSlide} onClick={() => goTo(index - 1)}>
             <ChevronLeft size={20} />
           </button>
-          <button type="button" className="icon-btn" aria-label="Next slide" onClick={() => goTo(index + 1)}>
+          <button type="button" className="icon-btn" aria-label={c.nextSlide} onClick={() => goTo(index + 1)}>
             <ChevronRight size={20} />
           </button>
         </div>
@@ -85,37 +75,39 @@ function Carousel() {
 }
 
 export default function Career() {
+  const { t, page } = useT();
+  const c = page('career');
   return (
     <>
       <PageHero
         title={
           <>
-            Innovate. Build.
+            {c.title1}
             <br />
-            Lead the Future.
+            {c.title2}
           </>
         }
-        lead="Join a legacy of engineering excellence. At Tenaro Global, we don’t just offer jobs; we offer the platform to engineer global change."
+        lead={c.lead}
         image={img('2026/04/carrer-1.png')}
-        crumbs={[{ label: 'Career' }]}
+        crumbs={[{ label: t('nav.career') }]}
       >
         <Reveal effect="up" delay={160} style={{ marginTop: 32, display: 'flex', flexWrap: 'wrap', gap: 12 }}>
           <a href="#why-tenaro" className="btn btn--light">
-            Explore Openings <ArrowRight size={18} />
+            {c.explore} <ArrowRight size={18} />
           </a>
           <a href={`mailto:${CONTACT.hrEmail}`} className="btn btn--ghost-light">
-            Submit Your Resume
+            {c.resume}
           </a>
         </Reveal>
       </PageHero>
 
       <section className="section" id="why-tenaro">
         <div className="container">
-          <SectionHead kicker="Why Tenaro?" title="Why Build Your Career with Tenaro Global?" />
+          <SectionHead kicker={c.whyKicker} title={c.whyTitle} />
           <div className="card-grid card-grid--4">
-            {WHY.map((w, i) => (
+            {c.why.map((w, i) => (
               <Reveal key={w.title} effect="up" delay={i * 90} className="feature-card">
-                <IconBadge icon={w.icon} />
+                <IconBadge icon={WHY_ICONS[i]} />
                 <h3>{w.title}</h3>
                 <p>{w.text}</p>
               </Reveal>
@@ -127,12 +119,8 @@ export default function Career() {
       <section className="section section--soft">
         <div className="container split">
           <Reveal effect="left">
-            <SectionHead kicker="Life at Tenaro" title="More Than Just Engineering." className="section-head--tight" />
-            <p className="lead">
-              Life at Tenaro is about collaboration. We celebrate milestones, encourage first-principles thinking and
-              ensure a healthy work-life balance. Whether it’s a site celebration or a technical brainstorming session,
-              you are part of a family.
-            </p>
+            <SectionHead kicker={c.lifeKicker} title={c.lifeTitle} className="section-head--tight" />
+            <p className="lead">{c.lifeText}</p>
           </Reveal>
           <Reveal effect="right">
             <Carousel />
@@ -146,7 +134,7 @@ export default function Career() {
             <img src={img('2026/04/a.jpg')} alt="" loading="lazy" />
           </Reveal>
           <h2>
-            Work <span>·</span> Live <span>·</span> Learn
+            <RichText text={c.wll} />
           </h2>
           <Reveal effect="right">
             <img src={img('2026/04/b.jpg')} alt="" loading="lazy" />
@@ -156,29 +144,26 @@ export default function Career() {
 
       <section className="section section--navy">
         <div className="container">
-          <SectionHead light kicker="Training ＆ Internships" title="Empowering Future Innovators." />
+          <SectionHead light kicker={c.trainingKicker} title={c.trainingTitle} />
           <div className="training">
-            <Reveal effect="left" className="training-card">
-              <img src={img('2026/04/c3.jpg')} alt="" loading="lazy" />
-              <h3>For Freshers</h3>
-              <p>A three-month structured internship covering P＆IDs, project planning and site coordination.</p>
-            </Reveal>
-            <Reveal effect="right" className="training-card">
-              <img src={img('2026/04/c5.jpg')} alt="" loading="lazy" />
-              <h3>For Professionals</h3>
-              <p>Advanced training in EPC execution and global strategic sourcing.</p>
-            </Reveal>
+            {c.training.map((card, i) => (
+              <Reveal key={card.title} effect={i % 2 ? 'right' : 'left'} className="training-card">
+                <img src={TRAINING[i]} alt="" loading="lazy" />
+                <h3>{card.title}</h3>
+                <p>{card.text}</p>
+              </Reveal>
+            ))}
           </div>
         </div>
       </section>
 
       <section className="section section--soft">
         <div className="container">
-          <SectionHead kicker="Hiring Process" title="Our Simple 3-Step Process" align="center" />
+          <SectionHead kicker={c.stepsKicker} title={c.stepsTitle} align="center" />
           <ol className="steps">
-            {STEPS.map((s, i) => (
-              <Reveal as="li" key={s.n} effect="up" delay={i * 110} className="step">
-                <span className="step__n">{s.n}</span>
+            {c.steps.map((s, i) => (
+              <Reveal as="li" key={s.title} effect="up" delay={i * 110} className="step">
+                <span className="step__n">{i + 1}</span>
                 <h3>{s.title}</h3>
                 <p>{s.text}</p>
               </Reveal>
@@ -188,9 +173,9 @@ export default function Career() {
       </section>
 
       <CtaBand
-        title="Don't see a role that fits?"
-        text={`We are always looking for passionate talent. Send your resume to our HR team at ${CONTACT.hrEmail} and we’ll reach out when the right opportunity arises.`}
-        primary={{ label: 'Submit Your Resume', href: `mailto:${CONTACT.hrEmail}` }}
+        title={c.ctaTitle}
+        text={interpolate(c.ctaText, { email: CONTACT.hrEmail })}
+        primary={{ label: c.resume, href: `mailto:${CONTACT.hrEmail}` }}
       />
     </>
   );

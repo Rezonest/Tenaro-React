@@ -52,7 +52,7 @@ const es = {
   'globalPresence.companies': '{count} empresas',
   'globalPresence.opensWebsite': '(abre el sitio web de la empresa en una pestaña nueva)',
 
-  // ---- Company pages (/our-global-presence/<slug>); the company text itself is in src/data/companies.js ----
+  // ---- Company pages (/our-global-presence/<slug>); the company text itself is in src/i18n/pages ----
   'company.activities': 'Actividades comerciales',
   'company.focus': 'Sectores industriales clave',
   'company.info': 'Información de la empresa',
@@ -91,7 +91,7 @@ const es = {
   // ---- Footer ----
   'footer.linksTitle': 'Enlaces rápidos',
   'footer.aboutTitle': 'Quiénes somos',
-  'footer.followTitle': 'Síguenos',
+  'footer.followTitle': 'Síganos',
   'footer.contactTitle': 'Contacto',
   'footer.address': '{address}, India.',
   'footer.copyright': '© Copyright <strong>{name}</strong> 2026. Todos los derechos reservados.',
@@ -278,7 +278,7 @@ const es = {
 
   // ---- Typical scope labels (region panels) ----
   'scope.turnkey': 'EPC llave en mano',
-  'scope.balance': 'Balance of Scope',
+  'scope.balance': 'Alcance parcial (Balance of Scope)',
   'scope.trading': 'Comercio y suministro',
 
   // ---- Export & logistics strip ----
@@ -319,6 +319,7 @@ const es = {
   'chat.whatsapp': 'WhatsApp',
   'chat.whatsappMessage': 'Hola Tenaro, me gustaría hablar sobre un proyecto.',
   'common.newTab': '(se abre en una pestaña nueva)',
+  'common.comma': ', ',
   'common.breadcrumb': 'Ruta de navegación',
   'chat.toTop': 'Volver arriba',
   'chat.dialog': 'Contactar con Tenaro Global',
@@ -378,7 +379,7 @@ const es = {
   'contact.req.label': 'Necesidad',
   'contact.req.placeholder': 'Seleccione una necesidad',
   'contact.req.turnkey': 'EPC llave en mano',
-  'contact.req.balance': 'Balance of Scope',
+  'contact.req.balance': 'Alcance parcial (Balance of Scope)',
   'contact.req.equipment': 'Suministro de equipos',
   'contact.req.sourcing': 'Abastecimiento y comercio',
   'contact.req.partnership': 'Colaboración',

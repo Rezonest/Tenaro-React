@@ -39,7 +39,7 @@ const matchCountry = (value) => {
   return CONTACT_COUNTRIES.find((c) => c.code.toLowerCase() === v || c.name.toLowerCase() === v)?.code ?? '';
 };
 
-const LOCALES = { en: 'en-GB', es: 'es-ES' };
+const LOCALES = { en: 'en-GB', es: 'es-ES', pt: 'pt-BR', it: 'it-IT', zh: 'zh-CN', ar: 'ar-u-nu-latn' };
 const IST_OFFSET_MIN = 330; // India Standard Time is UTC+5:30 all year (no daylight saving)
 
 /**
@@ -70,7 +70,8 @@ function officeHoursForVisitor(locale) {
 }
 
 export default function Contact() {
-  const { t, lang } = useT();
+  const { t, lang, page } = useT();
+  const dl = page('downloads');
   const { state, hash } = useLocation();
   const downloadsRef = useRef(null);
   useEffect(() => {
@@ -315,8 +316,8 @@ export default function Contact() {
 
         <section className="container downloads" id="downloads" ref={downloadsRef} aria-labelledby="downloads-title">
           <div className="downloads__head">
-            <h2 id="downloads-title">Downloads</h2>
-            <p>Company profile, brochure and documents to share with your team.</p>
+            <h2 id="downloads-title">{dl.title}</h2>
+            <p>{dl.lead}</p>
           </div>
           <ul className="downloads__grid">
             {DOWNLOADS.map((d, i) => (
@@ -326,9 +327,9 @@ export default function Contact() {
                     <img src={d.cover} alt="" loading="lazy" width="480" height="680" />
                   </div>
                   <div className="dl-card__body">
-                    <h3>{d.title}</h3>
+                    <h3>{dl.docs[d.id]}</h3>
                     <span className="btn btn--primary btn--sm dl-card__btn">
-                      <Download size={16} /> Download PDF
+                      <Download size={16} /> {dl.button}
                     </span>
                   </div>
                 </a>

@@ -94,8 +94,9 @@ function useAnimatedViewBox(target, instant) {
 }
 
 export default function WorldMap() {
-  const { t } = useT();
-  const placeName = (p) => (p.city ? `${p.city}, ${t(`map.country.${p.code}`)}` : t(`map.country.${p.code}`));
+  const { t, page } = useT();
+  const cities = page('cities');
+  const placeName = (p) => (p.city ? `${cities[p.city] ?? p.city}${t('common.comma')}${t(`map.country.${p.code}`)}` : t(`map.country.${p.code}`));
   const regionName = (id) => t(`map.region.${id}`);
 
   const wrapRef = useRef(null);

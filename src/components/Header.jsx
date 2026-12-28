@@ -2,27 +2,87 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { COMPANY, CONTACT, NAV, SOCIAL } from '../data/site';
 import { LANGUAGES, useT } from '../i18n';
-import { ArrowRight, ChevronDown, CloseIcon, Download, MailIcon, MenuIcon, PhoneIcon, SOCIAL_ICONS } from './Icons';
+import { ArrowRight, ChevronDown, CloseIcon, Download, Globe, MailIcon, MenuIcon, PhoneIcon, SOCIAL_ICONS } from './Icons';
 
-// English / Español. Each label is tagged with its own language so screen readers pronounce it correctly.
-function LanguageSwitcher({ className = '' }) {
+// The six languages as buttons. Each label is tagged with its own language so screen readers pronounce it correctly.
+function LanguageList({ className = '', id, onSelect }) {
   const { t, lang, setLanguage } = useT();
   return (
-    <ul className={`lang-switch ${className}`.trim()} aria-label={t('header.language')}>
+    <ul className={`lang-switch ${className}`.trim()} id={id} aria-label={t('header.language')}>
       {Object.entries(LANGUAGES).map(([code, l]) => (
         <li key={code}>
           <button
             type="button"
-            lang={code}
+            lang={l.tag}
             dir={l.dir}
             aria-current={lang === code ? 'true' : undefined}
-            onClick={() => setLanguage(code)}
+            onClick={() => {
+              setLanguage(code);
+              onSelect?.();
+            }}
           >
             {l.label}
           </button>
         </li>
       ))}
     </ul>
+  );
+}
+
+// Top bar: a button showing the current language, which opens the list
+function LanguageMenu() {
+  const { t, lang } = useT();
+  const [open, setOpen] = useState(false);
+  const rootRef = useRef(null);
+  const buttonRef = useRef(null);
+  const close = () => {
+    setOpen(false);
+    buttonRef.current?.focus();
+  };
+
+  useEffect(() => {
+    if (!open) return undefined;
+    const onDown = (e) => {
+      if (!rootRef.current?.contains(e.target)) setOpen(false);
+    };
+    const onScroll = () => setOpen(false);
+    document.addEventListener('pointerdown', onDown);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      document.removeEventListener('pointerdown', onDown);
+      window.removeEventListener('scroll', onScroll);
+    };
+  }, [open]);
+
+  return (
+    <div
+      className="lang-menu"
+      ref={rootRef}
+      onKeyDown={(e) => {
+        if (e.key === 'Escape' && open) {
+          e.stopPropagation();
+          close();
+        }
+      }}
+      onBlur={(e) => {
+        if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setOpen(false);
+      }}
+    >
+      <button
+        type="button"
+        ref={buttonRef}
+        className="lang-menu__button"
+        aria-expanded={open}
+        aria-controls="lang-menu-list"
+        onClick={() => setOpen((v) => !v)}
+      >
+        <Globe size={15} />
+        <span className="visually-hidden">{t('header.language')}: </span>
+        <span lang={LANGUAGES[lang].tag}>{LANGUAGES[lang].label}</span>
+        <ChevronDown size={14} />
+      </button>
+      {open && <LanguageList className="lang-switch--drop" id="lang-menu-list" onSelect={close} />}
+    </div>
   );
 }
 
@@ -149,7 +209,7 @@ export default function Header() {
             </a>
           </div>
           <div className="topbar__right">
-            <LanguageSwitcher className="lang-switch--topbar" />
+            <LanguageMenu />
             <ul className="topbar__social">
               {SOCIAL.map((s) => {
                 const Icon = SOCIAL_ICONS[s.name];
@@ -232,7 +292,7 @@ export default function Header() {
               <a href={CONTACT.phoneHref} className="primary-nav__phone">
                 <PhoneIcon size={16} /> {CONTACT.phoneDisplay}
               </a>
-              <LanguageSwitcher className="lang-switch--menu" />
+              <LanguageList className="lang-switch--menu" />
             </div>
           </nav>
 

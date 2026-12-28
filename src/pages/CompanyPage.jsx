@@ -6,7 +6,8 @@ import { COMPANY_PAGES } from '../data/companies';
 import { useT } from '../i18n';
 import NotFound from './NotFound';
 
-// Page for one Tenaro company abroad (/our-global-presence/:slug); content in src/data/companies.js.
+// Page for one Tenaro company abroad (/our-global-presence/:slug); photos and contact details in src/data/companies.js,
+// text in companies.<slug> of src/i18n/pages/<lang>.js.
 // Layout: photo banner; two columns that start and end level:
 //   left  = establishment and purpose (no heading), a photo that fills the spare height, Company Information
 //   right = Business Activities, Key Industry Focus
@@ -31,9 +32,10 @@ const SECTOR_ICONS = {
 
 export default function CompanyPage() {
   const { slug } = useParams();
-  const { t } = useT();
+  const { t, page } = useT();
   const c = Object.hasOwn(COMPANY_PAGES, slug) ? COMPANY_PAGES[slug] : null;
   if (!c) return <NotFound />;
+  const text = page('companies')[slug];
 
   return (
     <>
@@ -42,20 +44,20 @@ export default function CompanyPage() {
         image={c.hero}
         imagePosition={c.heroPosition}
         crumbs={[{ label: t('nav.globalPresence'), to: '/our-global-presence' }, { label: c.name }]}
-        above={<p className="co-hero__country">{c.country}</p>}
+        above={<p className="co-hero__country">{text.country}</p>}
       />
 
       <section className="section section--soft">
         <div className="container co-grid">
           <div className="co-col co-col--left">
             <Reveal effect="up" className="co-card co-intro">
-              {c.intro.map((p) => (
+              {text.intro.map((p) => (
                 <p key={p}>{p}</p>
               ))}
             </Reveal>
 
             <figure className="co-photo">
-              <img src={c.photo.src} alt={c.photo.alt} loading="lazy" decoding="async" />
+              <img src={c.photo} alt={text.photoAlt} loading="lazy" decoding="async" />
             </figure>
 
             <Reveal as="aside" effect="up" className="co-info" aria-labelledby="co-info-title">
@@ -100,7 +102,7 @@ export default function CompanyPage() {
             <Reveal effect="up" delay={80} className="co-card">
               <h2 className="co-card__title">{t('company.activities')}</h2>
               <ol className="co-activities">
-                {c.activities.map((a, i) => (
+                {text.activities.map((a, i) => (
                   <li key={a.title} className="co-activity">
                     <span className="co-activity__num" aria-hidden="true">
                       {String(i + 1).padStart(2, '0')}
@@ -117,14 +119,14 @@ export default function CompanyPage() {
             <Reveal effect="up" delay={80} className="co-card">
               <h2 className="co-card__title">{t('company.focus')}</h2>
               <ul className="co-sectors">
-                {c.sectors.map((s) => {
-                  const Icon = SECTOR_ICONS[s.icon] ?? Factory;
+                {text.sectors.map((name, i) => {
+                  const Icon = SECTOR_ICONS[c.sectorIcons[i]] ?? Factory;
                   return (
-                    <li key={s.name} className="co-sector">
+                    <li key={name} className="co-sector">
                       <span className="co-sector__icon" aria-hidden="true">
                         <Icon size={20} />
                       </span>
-                      {s.name}
+                      {name}
                     </li>
                   );
                 })}
