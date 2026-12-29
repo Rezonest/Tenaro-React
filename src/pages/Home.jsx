@@ -35,7 +35,7 @@ const CAPABILITIES = [
   { id: 'epc', image: cap('03-turnkey-epc-energy'), icon: Layers },
   { id: 'civil', image: cap('04-civil-erection'), pos: '50% 85%', icon: HardHat },
   { id: 'revamp', image: cap('05-revamping-retrofits'), icon: Wrench },
-  { id: 'ops', image: cap('06-om-field-services'), icon: Zap },
+  { id: 'ops', image: cap('06-om-control-room'), icon: Zap },
   { id: 'sourcing', image: cap('07-sourcing-logistics'), pos: '50% 10%', icon: Package },
   { id: 'qa', image: cap('08-quality-ndt'), icon: ClipboardCheck },
   { id: 'staffing', image: cap('09-industrial-staffing'), pos: '50% 78%', icon: Users },
