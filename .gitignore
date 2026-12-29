@@ -5,3 +5,6 @@ dist
 
 # deploy bundles (exceed GitHub 100 MB limit)
 *.zip
+
+# mailbox password for the contact form: only ever on the server
+enquiry-config.php

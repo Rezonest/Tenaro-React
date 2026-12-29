@@ -3443,6 +3443,9 @@ ul.partner-grid {
   gap: 16px;
   margin-top: 8px;
 }
+.form-note--error {
+  border-inline-start: 4px solid #c62828;
+}
 .form-note {
   margin: 0;
   padding: 14px 16px;

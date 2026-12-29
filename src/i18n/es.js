@@ -357,8 +357,9 @@ const es = {
   'contact.form.message': 'Mensaje',
   'contact.form.messagePlaceholder': 'Describa brevemente el alcance, la ubicación y los plazos',
   'contact.form.submit': 'Enviar',
-  'contact.form.sent':
-    'Su aplicación de correo debería abrirse con el mensaje listo para enviar. Si no es así, escríbanos a {email}.',
+  'contact.form.sending': 'Enviando…',
+  'contact.form.sent': 'Gracias. Hemos recibido su consulta y nos pondremos en contacto con usted.',
+  'contact.form.error': 'Lo sentimos, no se pudo enviar su mensaje. Inténtelo de nuevo más tarde o escríbanos a {email}.',
   'contact.topic.epc': 'Consulta sobre proyecto EPC',
   'contact.topic.procurement': 'Compras y abastecimiento',
   'contact.topic.trade': 'Comercio y suministro',

@@ -3,7 +3,7 @@ import { useLocation } from 'react-router-dom';
 import Reveal from '../components/Reveal';
 import { IconBadge, PageHero } from '../components/ui';
 import { ArrowUpRight, Clock, Download, MailIcon, MapPin, PhoneIcon, Send } from '../components/Icons';
-import { COMPANY, CONTACT, OFFICE_HOURS, img } from '../data/site';
+import { COMPANY, CONTACT, OFFICE_HOURS, img, publicUrl } from '../data/site';
 import { CONTACT_REGIONS } from '../data/markets';
 import { CONTACT_COUNTRIES, CONTACT_REQUIREMENTS, OFFICE } from '../data/international';
 import { DOWNLOADS } from '../data/downloads';
@@ -21,6 +21,7 @@ const EMPTY = {
   topic: 'EPC project enquiry',
   region: '',
   message: '',
+  trap: '', // hidden from people; only spam robots fill it in
 };
 // `value` (English) goes into the enquiry email; `key` is the visible, translated label
 const TOPICS = [
@@ -90,30 +91,44 @@ export default function Contact() {
     return { ...EMPTY, region, country: matchCountry(state?.country) };
   });
   const hours = useMemo(() => officeHoursForVisitor(LOCALES[lang] ?? LOCALES.en), [lang]);
-  const [sent, setSent] = useState(false);
+  const [status, setStatus] = useState('idle'); // idle | sending | sent | error
+  const sending = useRef(false); // stops a double click from sending twice
   const [mapOpen, setMapOpen] = useState(false);
 
   const update = (e) => setForm((f) => ({ ...f, [e.target.name]: e.target.value }));
 
-  // This static React build has no server, so Submit opens the visitor's email app
-  // with the enquiry addressed to info@tenaroglobal.com. Swap this for your own API/form service if needed.
-  const submit = (e) => {
+  // Sends the enquiry to public/api/enquiry.php on the hosting, which emails it to Tenaro.
+  // Names go in English so the email reads the same whichever language the visitor used.
+  const submit = async (e) => {
     e.preventDefault();
-    const subject = `${form.topic}: website enquiry from ${form.first} ${form.last}`.trim();
-    const body = [
-      `Name: ${form.first} ${form.last}`,
-      `Company: ${form.company}`,
-      `Phone Number: ${form.phone}`,
-      `Email: ${form.email}`,
-      `Country: ${CONTACT_COUNTRIES.find((c) => c.code === form.country)?.name ?? 'Not specified'}`,
-      `Requirement: ${CONTACT_REQUIREMENTS.find((r) => r.id === form.requirement)?.name ?? 'Not specified'}`,
-      `Topic: ${form.topic}`,
-      `Region: ${CONTACT_REGIONS.find((r) => r.id === form.region)?.label ?? 'Not specified'}`,
-      '',
-      form.message,
-    ].join('\n');
-    window.location.href = `mailto:${CONTACT.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    setSent(true);
+    if (sending.current) return;
+    sending.current = true;
+    setStatus('sending');
+    const abort = new AbortController();
+    const timer = setTimeout(() => abort.abort(), 45_000);
+    try {
+      const res = await fetch(publicUrl('/api/enquiry.php'), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          ...form,
+          country: CONTACT_COUNTRIES.find((c) => c.code === form.country)?.name ?? '',
+          requirement: CONTACT_REQUIREMENTS.find((r) => r.id === form.requirement)?.name ?? '',
+          region: CONTACT_REGIONS.find((r) => r.id === form.region)?.label ?? '',
+        }),
+        signal: abort.signal,
+      });
+      // Hosts without PHP may answer with a web page, so only a clear "ok" counts as sent
+      const result = await res.json();
+      if (!res.ok || result.ok !== true) throw new Error(result.error);
+      setForm(EMPTY);
+      setStatus('sent');
+    } catch {
+      setStatus('error'); // what the visitor typed stays in the form
+    } finally {
+      clearTimeout(timer);
+      sending.current = false;
+    }
   };
 
   return (
@@ -223,29 +238,29 @@ export default function Contact() {
                 <label htmlFor="f-first">
                   {t('contact.form.first')} <span className="req">*</span>
                 </label>
-                <input id="f-first" name="first" required autoComplete="given-name" value={form.first} onChange={update} />
+                <input id="f-first" name="first" required maxLength={100} autoComplete="given-name" value={form.first} onChange={update} />
               </div>
               <div className="field">
                 <label htmlFor="f-last">
                   {t('contact.form.last')} <span className="req">*</span>
                 </label>
-                <input id="f-last" name="last" required autoComplete="family-name" value={form.last} onChange={update} />
+                <input id="f-last" name="last" required maxLength={100} autoComplete="family-name" value={form.last} onChange={update} />
               </div>
               <div className="field">
                 <label htmlFor="f-phone">
                   {t('contact.form.phone')} <span className="req">*</span>
                 </label>
-                <input id="f-phone" name="phone" type="tel" inputMode="tel" pattern="[0-9+ ()-]{6,}" required autoComplete="tel" value={form.phone} onChange={update} />
+                <input id="f-phone" name="phone" type="tel" inputMode="tel" pattern="[0-9+ ()-]{6,}" required maxLength={40} autoComplete="tel" value={form.phone} onChange={update} />
               </div>
               <div className="field">
                 <label htmlFor="f-email">
                   {t('contact.form.email')} <span className="req">*</span>
                 </label>
-                <input id="f-email" name="email" type="email" required autoComplete="email" value={form.email} onChange={update} />
+                <input id="f-email" name="email" type="email" required maxLength={200} autoComplete="email" value={form.email} onChange={update} />
               </div>
               <div className="field">
                 <label htmlFor="f-company">{t('contact.form.company')}</label>
-                <input id="f-company" name="company" autoComplete="organization" value={form.company} onChange={update} />
+                <input id="f-company" name="company" maxLength={200} autoComplete="organization" value={form.company} onChange={update} />
               </div>
               <div className="field">
                 <label htmlFor="f-country">
@@ -296,20 +311,26 @@ export default function Contact() {
               </div>
               <div className="field field--full">
                 <label htmlFor="f-message">{t('contact.form.message')}</label>
-                <textarea id="f-message" name="message" rows={5} placeholder={t('contact.form.messagePlaceholder')} value={form.message} onChange={update} />
+                <textarea id="f-message" name="message" rows={5} maxLength={5000} placeholder={t('contact.form.messagePlaceholder')} value={form.message} onChange={update} />
               </div>
               <div className="field--full form-actions">
-                <button type="submit" className="btn btn--primary">
-                  {t('contact.form.submit')} <Send size={18} />
+                <div className="visually-hidden" aria-hidden="true">
+                  <input name="trap" tabIndex={-1} autoComplete="off" value={form.trap} onChange={update} />
+                </div>
+                <button type="submit" className="btn btn--primary" aria-disabled={status === 'sending'}>
+                  {t(status === 'sending' ? 'contact.form.sending' : 'contact.form.submit')} <Send size={18} />
                 </button>
-                {sent && (
-                  <p className="form-note" role="status">
-                    {/* {email} in the translated sentence is replaced by the mailto link */}
-                    {t('contact.form.sent').split('{email}')[0]}
-                    <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
-                    {t('contact.form.sent').split('{email}')[1]}
-                  </p>
-                )}
+                <div role="status">
+                  {status === 'sent' && <p className="form-note">{t('contact.form.sent')}</p>}
+                  {status === 'error' && (
+                    <p className="form-note form-note--error">
+                      {/* {email} in the translated sentence is replaced by the mailto link */}
+                      {t('contact.form.error').split('{email}')[0]}
+                      <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+                      {t('contact.form.error').split('{email}')[1]}
+                    </p>
+                  )}
+                </div>
               </div>
             </form>
           </Reveal>

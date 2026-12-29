@@ -62,6 +62,6 @@ Older images load straight from the existing WordPress media library (`https://t
 
 ## Notes
 
-- **Contact form:** this is a static site with no server, so **Submit** opens the visitor's email app with the enquiry addressed to info@tenaroglobal.com. To receive submissions directly instead, point `submit()` in `src/pages/Contact.jsx` at a form service (Formspree, EmailJS, Netlify Forms) or your own API.
+- **Contact form:** **Submit** posts the enquiry to `public/api/enquiry.php`, which emails it to info@tenaroglobal.com and md@tenaroglobal.com through a Hostinger mailbox. The mailbox password lives only on the server, in `enquiry-config.php` one level above `public_html`: copy `server/enquiry-config.sample.php` and fill it in. It needs PHP, so with `npm run dev` or on GitHub Pages the form shows its error message instead.
 - **Global Presence map:** the countries and partner locations are in the `REGIONS` list in `src/components/WorldMap.jsx` (longitude / latitude per place).
 - **Hosting:** routes use the browser history, so the host must send every path to `index.html`. `public/_redirects` (Netlify) and `vercel.json` (Vercel) already handle this. On Apache/cPanel, add an `.htaccess` rewrite to `index.html`.
