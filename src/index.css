@@ -2925,20 +2925,19 @@ ul.partner-grid {
   color: transparent;
   -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.85);
 }
-/* Brochure renders and cut-outs on white: shown whole on a light panel */
-.vpanel__media--contain {
-  background: linear-gradient(160deg, #f4f8fd, #e6eef8);
+/* Renders and cut-outs on a white background */
+.vpanel__media--light {
+  background: var(--white);
 }
-.vpanel__media--contain img {
-  object-fit: contain;
-  padding: clamp(20px, 3vw, 40px) clamp(20px, 3vw, 40px) clamp(70px, 9vw, 120px);
-  mix-blend-mode: multiply;
-}
-.vpanel__media--contain::after {
+/* No dark fade, and no large number over the drawings (the line above the title gives it) */
+.vpanel__media--light::after,
+.vpanel__media--light .vpanel__bignum {
   display: none;
 }
-.vpanel__media--contain .vpanel__bignum {
-  -webkit-text-stroke-color: rgba(19, 74, 150, 0.45);
+@media (min-width: 981px) {
+  .vpanel__media--whole img {
+    object-fit: contain;
+  }
 }
 .vpanel__body {
   display: flex;

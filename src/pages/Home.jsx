@@ -26,17 +26,19 @@ import { Rich, useT } from '../i18n';
 
 // Text lives in src/i18n/<lang>.js; each entry's `id` builds its translation keys.
 
+// Client photos, one per vertical (800 px copies of the pictures on the Products and Solutions page).
+// `pos` moves the crop focus where the subject is off-centre.
+const cap = (name) => publicUrl(`/images/capabilities/${name}-card.jpg`);
 const CAPABILITIES = [
-// Images are taken from the DEC 2026 company profile brochure, one per vertical.
-  { id: 'eng', image: img('vertical-01-engineering-bim.jpg'), icon: Compass },
-  { id: 'mfg', image: img('vertical-02-heavy-manufacturing.jpg'), icon: Factory },
-  { id: 'epc', image: img('vertical-03-epc-waste-to-energy.jpg'), icon: Layers },
-  { id: 'civil', image: img('vertical-04-civil-erection-rigging.jpg'), icon: HardHat },
-  { id: 'revamp', image: img('vertical-05-plant-revamping.jpg'), icon: Wrench },
-  { id: 'ops', image: img('vertical-06-operations-maintenance.jpg'), icon: Zap },
-  { id: 'sourcing', image: img('vertical-07-sourcing-logistics.jpg'), icon: Package },
-  { id: 'qa', image: img('vertical-08-quality-ndt.jpg'), icon: ClipboardCheck },
-  { id: 'staffing', image: img('vertical-09-industrial-staffing.jpg'), icon: Users },
+  { id: 'eng', image: cap('01-engineering-bim'), icon: Compass },
+  { id: 'mfg', image: cap('02-heavy-manufacturing'), icon: Factory },
+  { id: 'epc', image: cap('03-turnkey-epc-energy'), icon: Layers },
+  { id: 'civil', image: cap('04-civil-erection'), pos: '50% 85%', icon: HardHat },
+  { id: 'revamp', image: cap('05-revamping-retrofits'), icon: Wrench },
+  { id: 'ops', image: cap('06-operations-maintenance'), icon: Zap },
+  { id: 'sourcing', image: cap('07-sourcing-logistics'), pos: '50% 10%', icon: Package },
+  { id: 'qa', image: cap('08-quality-ndt'), icon: ClipboardCheck },
+  { id: 'staffing', image: cap('09-industrial-staffing'), pos: '50% 78%', icon: Users },
 ];
 
 // Real photos (no AI images). Sources and licences: src/data/photoCredits.js (shown on the Disclaimer page).
@@ -148,7 +150,7 @@ export default function Home() {
             {CAPABILITIES.map((c, i) => (
               <Reveal key={c.id} effect="up" delay={(i % 3) * 90} as={Link} to={`/products-solutions#vertical-${String(i + 1).padStart(2, '0')}`} className="cap-card">
                 <figure className="cap-card__img">
-                  <img src={c.image} alt="" loading="lazy" />
+                  <img src={c.image} alt="" loading="lazy" style={c.pos ? { objectPosition: c.pos } : undefined} />
                 </figure>
                 <span className="cap-card__icon">
                   <IconBadge icon={c.icon} tone="solid" />

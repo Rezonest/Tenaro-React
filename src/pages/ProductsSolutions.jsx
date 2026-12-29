@@ -7,48 +7,21 @@ import { img, publicUrl } from '../data/site';
 import { interpolate, RichText, useT } from '../i18n';
 
 // The nine capability verticals of the DEC 2026 company profile. Checklist items are the section headings
-// of each vertical's page in the brochure; pictures are taken from the brochure.
+// of each vertical's page in the brochure; pictures are 1500 x 1500 px photos from the client.
 // Text: products.verticals and products.models in src/i18n/pages, in the same order as here.
+// `light`: pictures on a white background, without the dark fade; `whole`: not cropped on wide screens.
+// `pos` moves the crop focus where the subject is off-centre (phones and tablets show a wide strip).
+const cap = (name) => publicUrl(`/images/capabilities/${name}.jpg`);
 const VERTICALS = [
-  {
-    image: publicUrl('/images/solutions-01-bim-model.jpg'),
-    contain: true,
-    icon: Compass,
-  },
-  {
-    image: publicUrl('/images/solutions-02-fabricated-parts.jpg'),
-    contain: true,
-    icon: Factory,
-  },
-  {
-    image: publicUrl('/images/vertical-03-epc-waste-to-energy.jpg'),
-    icon: Layers,
-  },
-  {
-    image: publicUrl('/images/vertical-04-civil-erection-rigging.jpg'),
-    icon: HardHat,
-  },
-  {
-    image: publicUrl('/images/vertical-05-plant-revamping.jpg'),
-    icon: Wrench,
-  },
-  {
-    image: publicUrl('/images/vertical-06-operations-maintenance.jpg'),
-    icon: Zap,
-  },
-  {
-    image: publicUrl('/images/solutions-07-air-cargo.jpg'),
-    contain: true,
-    icon: Package,
-  },
-  {
-    image: publicUrl('/images/vertical-08-quality-ndt.jpg'),
-    icon: ClipboardCheck,
-  },
-  {
-    image: publicUrl('/images/vertical-09-industrial-staffing.jpg'),
-    icon: Users,
-  },
+  { image: cap('01-engineering-bim'), light: true, whole: true, icon: Compass },
+  { image: cap('02-heavy-manufacturing'), light: true, icon: Factory },
+  { image: cap('03-turnkey-epc-energy'), icon: Layers },
+  { image: cap('04-civil-erection'), pos: '50% 85%', icon: HardHat },
+  { image: cap('05-revamping-retrofits'), pos: '50% 60%', icon: Wrench },
+  { image: cap('06-operations-maintenance'), pos: '50% 55%', icon: Zap },
+  { image: cap('07-sourcing-logistics'), pos: '50% 16%', icon: Package },
+  { image: cap('08-quality-ndt'), icon: ClipboardCheck },
+  { image: cap('09-industrial-staffing'), pos: '50% 78%', icon: Users },
 ];
 
 const MODEL_ICONS = [Layers, Scale, Ship];
@@ -159,8 +132,8 @@ function VerticalTabs() {
       <section className="section vpanel-section">
         <div className="container">
           <article key={index} ref={panelRef} id="vpanel" role="tabpanel" aria-labelledby={`vtab-${index}`} className="vpanel">
-            <div className={`vpanel__media ${v.contain ? 'vpanel__media--contain' : ''}`}>
-              <img src={v.image} alt="" />
+            <div className={`vpanel__media ${v.light ? 'vpanel__media--light' : ''} ${v.whole ? 'vpanel__media--whole' : ''}`}>
+              <img src={v.image} alt="" style={v.pos ? { objectPosition: v.pos } : undefined} />
               <span className="vpanel__bignum" aria-hidden="true">
                 {pad(index + 1)}
               </span>

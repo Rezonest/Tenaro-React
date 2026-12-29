@@ -8,8 +8,6 @@ import { interpolate, useT } from '../i18n';
 // Each card shows the logo, the company name and its location: `city` for India (partners.cities in
 // src/i18n/pages), `country` for abroad (map.country.<code> in src/i18n). A company at more than one
 // location has a card for each. Logos live in public/images/partners/; a missing logo shows the company's initials.
-// TODO_REAL_DATA: locations of Vaarahi Engineering, SR Engineers, Powergent Projects ＆ Construction and
-// Special Talent Services (shown by name only until then).
 const L = (file) => publicUrl(`/images/partners/${file}.png`);
 const TENARO = L('tenaro');
 const DEHU = L('dehu');
@@ -35,7 +33,7 @@ const GROUPS = [
         key: 'engineering',
         companies: [
           { name: 'Lero Engineering ＆ Services', city: 'Chennai', logo: L('lero') },
-          { name: 'Vaarahi Engineering', logo: null },
+          { name: 'Vaarahi Engineering', city: 'Chennai', logo: L('vaarahi') },
           { name: 'Bhumatech Engineering ＆ Services', city: 'Tiruchirappalli', logo: L('bhumatech') },
           { name: 'DK Engineering', city: 'Bangalore', logo: L('dk-engineering') },
           { name: 'Vrihad Engineering ＆ Services', city: 'Pune', logo: L('vrihad') },
@@ -59,9 +57,9 @@ const GROUPS = [
         key: 'construction',
         companies: [
           { name: 'Dehu Projects ＆ Construction', city: 'Tiruchirappalli', logo: DEHU },
-          { name: 'SR Engineers', logo: L('sr-engineers') },
+          { name: 'SR Engineers', city: 'Ahmedabad', logo: L('sr-engineers') },
           { name: 'GEM Projects ＆ Services', city: 'Pune', logo: L('gem') },
-          { name: 'Powergent Projects ＆ Construction', logo: POWERGENT },
+          { name: 'Powergent Projects ＆ Construction', city: 'Tiruchirappalli', logo: POWERGENT },
         ],
       },
       {
@@ -75,7 +73,7 @@ const GROUPS = [
         key: 'external',
         companies: [
           { name: 'Third Eye Quality Inspection ＆ Services', city: 'Pune', logo: L('third-eye') },
-          { name: 'Special Talent Services', logo: L('special-talent') },
+          { name: 'Special Talent Services', city: 'Chennai', logo: L('special-talent') },
         ],
       },
       {
@@ -111,9 +109,9 @@ const GROUPS = [
         title: 'Powergent',
         companies: [
           { name: 'Powergent Energy Solutions SDN BHD', country: 'MY', logo: POWERGENT },
-          { name: 'Powergent Engineering (Thailand) Co Ltd', country: 'TH', logo: POWERGENT },
+          { name: 'Powergent Engineering Co Ltd', country: 'TH', logo: POWERGENT },
           { name: 'Powergent Trading Corporation', country: 'PH', logo: POWERGENT },
-          { name: 'Powergent Energy Solutions', country: 'LK', logo: POWERGENT },
+          { name: 'Powergent Energy Solutions Pvt Limited', country: 'LK', logo: POWERGENT },
           { name: 'Powergent Energy Solutions', country: 'ID', logo: POWERGENT },
         ],
       },
