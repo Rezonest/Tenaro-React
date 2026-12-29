@@ -7,8 +7,8 @@ import { RichText, useT } from '../i18n';
 // Names are the same in every language; role and text come from management.leaders in
 // src/i18n/pages, in the same order. Portraits are 4:5.
 const LEADERS = [
-  { id: 'chairman', name: 'Kasiraj Ganapathy', photo: publicUrl('/images/management/kasiraj-ganapathy.jpg'), width: 742, height: 928 },
-  { id: 'managing-director', name: 'Rishi Kasiraj', photo: publicUrl('/images/management/rishi-kasiraj.jpg'), width: 336, height: 420 },
+  { id: 'chairman', name: 'Kasiraj Ganapathy', photo: publicUrl('/images/management/kasiraj-ganapathy-chairman.jpg'), width: 880, height: 1100 },
+  { id: 'managing-director', name: 'Rishi Kasiraj', photo: publicUrl('/images/management/rishi-kasiraj-managing-director.jpg'), width: 880, height: 1100 },
 ];
 
 // Icons for the three values, in the same order as management.values
@@ -21,18 +21,16 @@ export default function Management() {
     <>
       <PageHero
         title={t('about.management')}
-        lead={c.lead}
         image={img('2026/04/Untitled-design-13.png')}
         crumbs={[{ label: t('nav.about'), plain: true }, { label: t('about.management') }]}
       />
 
       <section className="section">
-        <div className="container mg-intro">
-          <Reveal as="p" effect="up" className="mg-intro__main">
-            {c.p1}
-          </Reveal>
-          <Reveal as="p" effect="up" delay={140} className="mg-intro__side">
-            {c.p2}
+        <div className="container mg-head">
+          <SectionHead title={c.lead} className="section-head--tight" />
+          <Reveal effect="up" delay={100}>
+            <p>{c.p1}</p>
+            <p>{c.p2}</p>
           </Reveal>
         </div>
       </section>
@@ -76,11 +74,11 @@ export default function Management() {
 
       <section className="section section--navy mg-values">
         <div className="container">
-          <div className="mg-values__head">
+          <div className="mg-head mg-head--cards">
             <SectionHead light title={c.valuesTitle} className="section-head--tight" />
             <Reveal effect="up" delay={100}>
               <p>{c.valuesText}</p>
-              <p className="mg-values__intro">{c.valuesIntro}</p>
+              <p>{c.valuesIntro}</p>
             </Reveal>
           </div>
           <ul className="mg-values__grid">

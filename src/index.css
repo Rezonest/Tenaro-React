@@ -5385,26 +5385,24 @@ a.co-info__value:hover {
 /* ==========================================================================
    Management
    ========================================================================== */
-.mg-intro {
+/* Text sizes on this page: --fs-section for headings, --fs-card for small titles, --fs-body for all text */
+/* Heading on one side, its paragraphs on the other */
+.mg-head {
   display: grid;
-  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
-  gap: clamp(24px, 5vw, 72px);
-  align-items: center;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: clamp(20px, 5vw, 72px);
+  align-items: start;
 }
-.mg-intro p {
+.mg-head--cards {
+  margin-bottom: clamp(32px, 4vw, 52px);
+}
+.mg-head .section-head,
+.mg-head .section-head__title,
+.mg-head p {
   margin: 0;
 }
-.mg-intro__main {
-  font-family: var(--font-head);
-  font-stretch: 104%;
-  font-weight: 600;
-  font-size: var(--fs-block);
-  line-height: 1.35;
-  color: var(--ink);
-}
-.mg-intro__side {
-  padding-inline-start: 24px;
-  border-inline-start: 3px solid var(--sky-400);
+.mg-head p + p {
+  margin-top: 16px;
 }
 
 .mg-leader {
@@ -5480,7 +5478,7 @@ a.co-info__value:hover {
   font-family: var(--font-head);
   font-stretch: 105%;
   font-weight: 600;
-  font-size: var(--fs-lead);
+  font-size: var(--fs-card);
 }
 .mg-leader__name {
   position: relative;
@@ -5534,10 +5532,6 @@ a.co-info__value:hover {
 .mg-leader__vision p {
   margin: 0;
   color: var(--ink);
-  font-family: var(--font-head);
-  font-stretch: 104%;
-  font-weight: 600;
-  line-height: 1.5;
 }
 
 .mg-values {
@@ -5562,23 +5556,6 @@ a.co-info__value:hover {
   to {
     transform: translate(-90px, 110px);
   }
-}
-.mg-values__head {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
-  gap: clamp(20px, 5vw, 72px);
-  align-items: start;
-  margin-bottom: clamp(32px, 4vw, 52px);
-}
-.mg-values__head .section-head,
-.mg-values__head .section-head__title,
-.mg-values__head p {
-  margin: 0;
-}
-.mg-values__head .mg-values__intro {
-  margin-top: 16px;
-  color: var(--white);
-  font-weight: 600;
 }
 .mg-values__grid {
   display: grid;
@@ -5621,15 +5598,14 @@ a.co-info__value:hover {
 .mg-value h3 {
   margin: 20px 0 8px;
   color: var(--white);
-  font-size: var(--fs-block);
+  font-size: var(--fs-card);
 }
 .mg-value p {
   margin: 0;
 }
 
 @media (max-width: 980px) {
-  .mg-intro,
-  .mg-values__head {
+  .mg-head {
     grid-template-columns: minmax(0, 1fr);
   }
   .mg-leader,
