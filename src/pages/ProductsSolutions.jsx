@@ -18,7 +18,7 @@ const VERTICALS = [
   { image: cap('03-turnkey-epc-energy'), icon: Layers },
   { image: cap('04-civil-erection'), pos: '50% 85%', icon: HardHat },
   { image: cap('05-revamping-retrofits'), pos: '50% 60%', icon: Wrench },
-  { image: cap('06-operations-maintenance'), pos: '50% 55%', icon: Zap },
+  { image: cap('06-om-field-services'), pos: '50% 55%', icon: Zap },
   { image: cap('07-sourcing-logistics'), pos: '50% 16%', icon: Package },
   { image: cap('08-quality-ndt'), icon: ClipboardCheck },
   { image: cap('09-industrial-staffing'), pos: '50% 78%', icon: Users },
