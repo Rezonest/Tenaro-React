@@ -8,7 +8,7 @@ import { RichText, useT } from '../i18n';
 // src/i18n/pages, in the same order. Portraits are 4:5.
 const LEADERS = [
   { id: 'chairman', name: 'Kasiraj Ganapathy', photo: publicUrl('/images/management/kasiraj-ganapathy-chairman.jpg'), width: 880, height: 1100 },
-  { id: 'managing-director', name: 'Rishi Kasiraj', photo: publicUrl('/images/management/rishi-kasiraj-managing-director.jpg'), width: 880, height: 1100 },
+  { id: 'managing-director', name: 'Rishi Kasiraj', photo: publicUrl('/images/management/rishi-kasiraj.jpg'), width: 336, height: 420 },
 ];
 
 // Icons for the three values, in the same order as management.values
