@@ -66,6 +66,7 @@ export const ABOUT_MENU = [
   { label: 'Company Profile', labelKey: 'about.companyProfile', to: '/company-profile', note: 'Who we are and what we do', noteKey: 'about.companyProfile.note' },
   { label: 'Our Mission ＆ Vision', labelKey: 'about.missionVision', to: '/mission-vision', note: 'Where we are headed', noteKey: 'about.missionVision.note' },
   { label: 'Our Legacy', labelKey: 'about.legacy', to: '/our-legacy', note: 'A strategic extension of the Dehu Group', noteKey: 'about.legacy.note' },
+  { label: 'Management', labelKey: 'about.management', to: '/management', note: 'The people who lead Tenaro', noteKey: 'about.management.note' },
   { label: 'Certifications', labelKey: 'about.certifications', to: '/certifications', note: 'ISO 9001, 14001 and 45001', noteKey: 'about.certifications.note' },
   { label: 'Our Partners', labelKey: 'about.partners', to: '/our-partners', note: 'Our industrial ecosystem', noteKey: 'about.partners.note' },
 ];

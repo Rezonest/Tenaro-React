@@ -26,6 +26,8 @@ const ar = {
   'about.missionVision.note': 'إلى أين نتجه',
   'about.legacy': 'إرثنا',
   'about.legacy.note': 'امتداد استراتيجي لمجموعة Dehu',
+  'about.management': 'الإدارة',
+  'about.management.note': 'قادة Tenaro',
   'about.certifications': 'الشهادات',
   'about.certifications.note': 'ISO 9001 و14001 و45001',
   'about.partners': 'شركاؤنا',
@@ -373,6 +375,9 @@ const ar = {
   'meta.companyProfile.description': 'شركة EPC متعددة القطاعات ذات خبرة هندسية وتجارية قوية.',
   'meta.missionVision.title': 'رسالتنا ورؤيتنا',
   'meta.missionVision.description': 'عن Tenaro Global EPC Private Limited — ما الذي نبنيه، وكيف نعتزم تحقيقه.',
+  'meta.management.title': 'الإدارة',
+  'meta.management.description':
+    'تعرّف على قيادة Tenaro Global EPC Private Limited: Kasiraj Ganapathy، رئيس مجلس الإدارة، وRishi Kasiraj، العضو المنتدب.',
   'meta.legacy.title': 'إرثنا',
   'meta.legacy.description': 'امتداد استراتيجي للطموحات الدولية لمجموعة شركات Dehu.',
   'meta.certifications.title': 'الشهادات',

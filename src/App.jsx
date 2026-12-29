@@ -13,6 +13,7 @@ import { COMPANY_PAGES, companyPath } from './data/companies';
 const CompanyProfile = lazy(() => import('./pages/CompanyProfile'));
 const MissionVision = lazy(() => import('./pages/MissionVision'));
 const OurLegacy = lazy(() => import('./pages/OurLegacy'));
+const Management = lazy(() => import('./pages/Management'));
 const Certifications = lazy(() => import('./pages/Certifications'));
 const OurPartners = lazy(() => import('./pages/OurPartners'));
 const OurGlobalPresence = lazy(() => import('./pages/OurGlobalPresence'));
@@ -32,6 +33,7 @@ const PAGE_META = {
   '/company-profile': 'companyProfile',
   '/mission-vision': 'missionVision',
   '/our-legacy': 'legacy',
+  '/management': 'management',
   '/certifications': 'certifications',
   '/our-partners': 'partners',
   '/our-global-presence': 'globalPresence',
@@ -112,6 +114,7 @@ export default function App() {
           <Route path="/company-profile" element={<CompanyProfile />} />
           <Route path="/mission-vision" element={<MissionVision />} />
           <Route path="/our-legacy" element={<OurLegacy />} />
+          <Route path="/management" element={<Management />} />
           <Route path="/certifications" element={<Certifications />} />
           <Route path="/our-partners" element={<OurPartners />} />
           <Route path="/our-global-presence" element={<OurGlobalPresence />} />

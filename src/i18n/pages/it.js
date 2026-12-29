@@ -71,6 +71,39 @@ const it = {
     ],
   },
 
+  management: {
+    lead: 'L’esperienza incontra l’imprenditorialità',
+    p1: 'Tenaro Global EPC Private Limited è guidata da due generazioni di imprenditori che uniscono decenni di esperienza industriale, una visione attuale del business e un obiettivo comune di crescita globale.',
+    p2: 'La nostra direzione unisce una consolidata competenza ingegneristica allo sviluppo del business internazionale, al pensiero strategico e a una comprensione in continua evoluzione della tecnologia e dei mercati industriali globali.',
+    leaders: [
+      {
+        role: 'Presidente',
+        text: [
+          'Ingegnere meccanico con tre decenni di esperienza industriale, Kasiraj Ganapathy ha iniziato il suo percorso professionale nel settore delle caldaie, per poi intraprendere quello imprenditoriale con la creazione di Dehu Engineering (India) Private Limited, di cui è fondatore e amministratore delegato.',
+          'La sua ampia esperienza nell’ingegneria, nella produzione e nello sviluppo del business industriale costituisce una base solida per Tenaro. Come presidente, apporta direzione strategica, conoscenza industriale e una prospettiva imprenditoriale allo sviluppo a lungo termine dell’azienda.',
+        ],
+        vision: '',
+      },
+      {
+        role: 'Amministratore delegato',
+        text: [
+          'Rishi Kasiraj ha conseguito un MSc in Management con indirizzo in finanza presso lo University College London (UCL). La sua formazione accademica in gestione aziendale e finanza, unita alla partecipazione alla creazione di uffici di rappresentanza internazionali, ha plasmato il suo approccio allo sviluppo del business globale.',
+          'Come amministratore delegato di Tenaro, apporta una prospettiva attuale alla crescita strategica, all’espansione internazionale, allo sviluppo del business e alle nuove opportunità tecnologiche.',
+        ],
+        vision: 'La sua visione a lungo termine è costruire un’impresa di origine indiana capace di offrire al mondo un’ampia gamma di soluzioni industriali e ingegneristiche.',
+      },
+    ],
+    valuesTitle: 'La nostra filosofia di leadership',
+    valuesText: 'Crediamo che esperienza e innovazione esprimano la loro massima forza quando si completano a vicenda. La nostra leadership unisce la saggezza maturata in decenni di imprenditoria industriale e le ambizioni di una nuova generazione, creando un equilibrio tra pratiche consolidate e idee rivolte al futuro.',
+    valuesIntro: 'Tre valori fondamentali guidano le nostre decisioni e le nostre relazioni.',
+    values: [
+      { title: 'Integrità', text: 'Condurre gli affari con onestà, trasparenza e convinzione etica.' },
+      { title: 'Responsabilità', text: 'Farci carico dei nostri impegni e riconoscere i nostri obblighi verso clienti, partner, dipendenti e portatori di interesse.' },
+      { title: 'Sostenibilità', text: 'Perseguire uno sviluppo industriale responsabile e la creazione di valore a lungo termine.' },
+    ],
+    statement: 'Insieme, i nostri leader sono impegnati a costruire un’organizzazione <span>connessa a livello globale, tecnicamente competente e radicata nelle sue origini indiane</span>.',
+  },
+
   legacy: {
     title: 'Tenaro è un’estensione strategica del Gruppo di aziende Dehu',
     lead: 'Costruiamo il futuro unendo le competenze.',

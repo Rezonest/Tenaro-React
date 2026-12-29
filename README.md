@@ -38,6 +38,7 @@ Requires Node 18+.
 | `/company-profile` | Company Profile |
 | `/mission-vision` | Our Mission & Vision |
 | `/our-legacy` | Our Legacy |
+| `/management` | Management (Chairman and Managing Director, leadership values) |
 | `/certifications` | Certifications (click a certificate to enlarge) |
 | `/our-partners` | Our Partners (Domestic / International / Associates) |
 | `/products-solutions` | Products & Solutions |

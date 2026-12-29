@@ -29,6 +29,8 @@ const en = {
   'about.missionVision.note': 'Where we are headed',
   'about.legacy': 'Our Legacy',
   'about.legacy.note': 'A strategic extension of the Dehu Group',
+  'about.management': 'Management',
+  'about.management.note': 'The people who lead Tenaro',
   'about.certifications': 'Certifications',
   'about.certifications.note': 'ISO 9001, 14001 and 45001',
   'about.partners': 'Our Partners',
@@ -410,6 +412,9 @@ const en = {
   'meta.missionVision.title': 'Our Mission ＆ Vision',
   'meta.missionVision.description':
     'About Tenaro Global EPC Private Limited — what we are building, and how we intend to deliver it.',
+  'meta.management.title': 'Management',
+  'meta.management.description':
+    'Meet the leadership of Tenaro Global EPC Private Limited: Kasiraj Ganapathy, Chairman, and Rishi Kasiraj, Managing Director.',
   'meta.legacy.title': 'Our Legacy',
   'meta.legacy.description': 'A strategic extension of the international ambitions of the Dehu Group of Companies.',
   'meta.certifications.title': 'Certifications',

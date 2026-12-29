@@ -26,6 +26,8 @@ const zh = {
   'about.missionVision.note': '我们的发展方向',
   'about.legacy': '我们的传承',
   'about.legacy.note': 'Dehu 集团的战略延伸',
+  'about.management': '管理层',
+  'about.management.note': 'Tenaro 的领导者',
   'about.certifications': '认证',
   'about.certifications.note': 'ISO 9001、14001 与 45001',
   'about.partners': '合作伙伴',
@@ -376,6 +378,9 @@ const zh = {
   'meta.companyProfile.description': '一家拥有雄厚工程与商务专业能力的跨行业 EPC 公司。',
   'meta.missionVision.title': '使命与愿景',
   'meta.missionVision.description': '关于 Tenaro Global EPC Private Limited——我们正在打造什么，以及我们打算如何实现。',
+  'meta.management.title': '管理层',
+  'meta.management.description':
+    '认识 Tenaro Global EPC Private Limited 的领导层：董事长 Kasiraj Ganapathy 与董事总经理 Rishi Kasiraj。',
   'meta.legacy.title': '我们的传承',
   'meta.legacy.description': 'Dehu 集团国际发展愿景的战略延伸。',
   'meta.certifications.title': '认证',
