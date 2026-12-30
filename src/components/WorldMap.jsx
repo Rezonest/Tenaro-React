@@ -5,6 +5,7 @@ import { HQ, REGIONS, REGIONAL_VIEW_BOUNDS, REGIONAL_VIEW_REGIONS } from '../dat
 import { REGION_DETAILS } from '../data/international';
 import { useT } from '../i18n';
 import { ArrowRight, CloseIcon } from './Icons';
+import { FX_START, drawFx, landColumns } from './worldMapFx';
 
 // Animated "Global Presence" map.
 // A dotted world (no network requests, no map library) with trade routes that draw out
@@ -12,7 +13,7 @@ import { ArrowRight, CloseIcon } from './Icons';
 // Choosing a region (filter, marker or list) opens its detail panel; Esc closes it and returns focus.
 // On phones the map can zoom between the world and a Europe, Africa & India view.
 // A band of light sweeps west to east across the map, lighting the land and making each Tenaro location
-// flare as it passes (one requestAnimationFrame loop drives beam and markers, so they stay in step).
+// flare as it passes. Everything that moves is drawn on a canvas (worldMapFx.js); the SVG layers stay still.
 
 const W = 1200;
 const LAT_TOP = DOT_LAT_TOP + DOT_STEP / 2;
@@ -28,16 +29,11 @@ const REGIONAL_VB = (() => {
 })();
 const ZOOM_MS = 650;
 
-// Light sweep: time for the beam to cross the visible map, pause between crossings, beam width (map units)
-const SWEEP_MS = 3800;
-const SWEEP_GAP_MS = 2400;
-const BAND = 240;
-const SWEEP_FIRST_DELAY_MS = 2600; // let the routes finish drawing first
-
 const TOTAL = REGIONS.reduce((n, r) => n + r.places.length, 0);
 const DETAILS = Object.fromEntries(REGION_DETAILS.map((d) => [d.region, d]));
 
-function arcPath([x1, y1], [x2, y2]) {
+// Route as an SVG path, plus the point it bends towards (the canvas pulses follow the same curve)
+function arc([x1, y1], [x2, y2]) {
   const mx = (x1 + x2) / 2;
   const my = (y1 + y2) / 2;
   const dx = x2 - x1;
@@ -50,7 +46,9 @@ function arcPath([x1, y1], [x2, y2]) {
     ny = -ny;
   }
   const lift = Math.min(dist * 0.32, 230);
-  return `M${x1.toFixed(1)} ${y1.toFixed(1)}Q${(mx + nx * lift).toFixed(1)} ${(my + ny * lift).toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+  const bend = [mx + nx * lift, my + ny * lift];
+  const d = `M${x1.toFixed(1)} ${y1.toFixed(1)}Q${bend[0].toFixed(1)} ${bend[1].toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+  return { d, bend };
 }
 
 function useMediaQuery(query) {
@@ -138,7 +136,7 @@ export default function WorldMap() {
     const list = REGIONS.flatMap((r) =>
       r.places.map((p) => {
         const to = project(p.lon, p.lat);
-        return { ...p, region: r.id, x: to[0], y: to[1], d: arcPath(hq, to) };
+        return { ...p, region: r.id, x: to[0], y: to[1], ...arc(hq, to) };
       })
     );
     const order = [...list].sort((a, b) => a.x - b.x);
@@ -164,7 +162,7 @@ export default function WorldMap() {
     return () => io.disconnect();
   }, []);
 
-  // Pause all map animation (CSS rings and SVG comets) while it is off-screen or the tab is hidden
+  // Pause all map animation while it is off-screen or the tab is hidden
   const [paused, setPaused] = useState(false);
   useEffect(() => {
     const el = wrapRef.current;
@@ -182,41 +180,34 @@ export default function WorldMap() {
       document.removeEventListener('visibilitychange', apply);
     };
   }, []);
-  useEffect(() => {
-    const svg = svgRef.current;
-    if (!svg?.pauseAnimations) return;
-    if (paused) svg.pauseAnimations();
-    else svg.unpauseAnimations();
-  }, [paused]);
 
-  // Light sweep. Moves two gradients and sets --glow (0–1) on each marker by its distance from the beam.
-  // Writes attributes directly (no React re-render per frame); stops while paused or with reduced motion.
-  const beamRef = useRef(null);
-  const litRef = useRef(null);
-  const hqRef = useRef(null);
-  const vbRef = useRef(vb);
+  // Moving layer: draws on the canvas directly (no React re-render per frame); stops while paused or with reduced motion
+  const fxRef = useRef(null);
+  const fxClock = useRef(FX_START);
+  const fxView = useRef({ vb, region });
   useLayoutEffect(() => {
-    vbRef.current = vb;
-  }, [vb]);
-  const sweepClock = useRef(-SWEEP_FIRST_DELAY_MS);
+    fxView.current = { vb, region };
+  }, [vb, region]);
   useEffect(() => {
-    if (!live || reduced || paused) return undefined;
+    const canvas = fxRef.current;
+    const ctx = canvas?.getContext('2d');
+    if (!ctx || !live || reduced || paused) return undefined;
+    const columns = landColumns(W);
+    const { fontSize, fontFamily } = getComputedStyle(canvas);
+    const font = `800 ${fontSize} ${fontFamily}`;
     let raf;
     let last = performance.now();
     const tick = (now) => {
-      sweepClock.current += now - last;
+      fxClock.current += Math.max(0, now - last);
       last = now;
-      const clock = sweepClock.current;
-      const [vx, , vw] = vbRef.current;
-      const cycle = clock < 0 ? Infinity : clock % (SWEEP_MS + SWEEP_GAP_MS);
-      // Between crossings the beam waits just off the left edge
-      const x = cycle < SWEEP_MS ? vx - BAND + (cycle / SWEEP_MS) * (vw + 2 * BAND) : vx - 2 * BAND;
-      const tr = `translate(${x.toFixed(1)} 0)`;
-      beamRef.current?.setAttribute('gradientTransform', tr);
-      litRef.current?.setAttribute('gradientTransform', tr);
-      const glowAt = (px) => Math.max(0, 1 - Math.abs(x - px) / (BAND * 0.5)).toFixed(3);
-      routes.forEach((r) => markerRefs.current[r.name]?.style.setProperty('--glow', glowAt(r.x)));
-      hqRef.current?.style.setProperty('--glow', glowAt(hq[0]));
+      const ratio = Math.min(window.devicePixelRatio || 1, 2);
+      const width = Math.round(canvas.clientWidth * ratio);
+      const height = Math.round(canvas.clientHeight * ratio);
+      if (canvas.width !== width || canvas.height !== height) {
+        canvas.width = width;
+        canvas.height = height;
+      }
+      if (width) drawFx(ctx, { ...fxView.current, clock: fxClock.current, routes, hq, columns, font });
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
@@ -339,6 +330,10 @@ export default function WorldMap() {
       )}
 
       <div className="wm__stage">
+        <svg className="wm__svg wm__svg--land" viewBox={vb.map((v) => v.toFixed(1)).join(' ')} aria-hidden="true" focusable="false">
+          <path d={dotPath} className="wm__land" />
+        </svg>
+        {!reduced && <canvas ref={fxRef} className="wm__fx" aria-hidden="true" />}
         <svg
           ref={svgRef}
           className="wm__svg"
@@ -355,59 +350,7 @@ export default function WorldMap() {
               <stop offset="0%" stopColor="#7cc4ff" />
               <stop offset="100%" stopColor="#d6ecff" />
             </linearGradient>
-            {/* sweep gradients: centred on x = 0, moved across the map by the sweep loop */}
-            <linearGradient
-              id="wm-beam"
-              ref={beamRef}
-              gradientUnits="userSpaceOnUse"
-              x1={-BAND / 2}
-              y1="0"
-              x2={BAND / 2}
-              y2="0"
-              gradientTransform={`translate(${-2 * BAND} 0)`}
-            >
-              <stop offset="0%" stopColor="#5cb3ff" stopOpacity="0" />
-              <stop offset="50%" stopColor="#7cc4ff" stopOpacity="0.16" />
-              <stop offset="100%" stopColor="#5cb3ff" stopOpacity="0" />
-            </linearGradient>
-            <linearGradient
-              id="wm-lit"
-              ref={litRef}
-              gradientUnits="userSpaceOnUse"
-              x1={-BAND / 2}
-              y1="0"
-              x2={BAND / 2}
-              y2="0"
-              gradientTransform={`translate(${-2 * BAND} 0)`}
-            >
-              <stop offset="0%" stopColor="#5cb3ff" stopOpacity="0" />
-              <stop offset="50%" stopColor="#d6ecff" stopOpacity="1" />
-              <stop offset="100%" stopColor="#5cb3ff" stopOpacity="0" />
-            </linearGradient>
-            {/* fades the light band out towards the top and bottom of the map */}
-            <linearGradient id="wm-beam-fade-g" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#fff" stopOpacity="0" />
-              <stop offset="25%" stopColor="#fff" stopOpacity="1" />
-              <stop offset="75%" stopColor="#fff" stopOpacity="1" />
-              <stop offset="100%" stopColor="#fff" stopOpacity="0" />
-            </linearGradient>
-            <mask id="wm-beam-fade" maskContentUnits="objectBoundingBox">
-              <rect width="1" height="1" fill="url(#wm-beam-fade-g)" />
-            </mask>
-            <radialGradient id="wm-flare">
-              <stop offset="0%" stopColor="#ffffff" stopOpacity="0.95" />
-              <stop offset="35%" stopColor="#9bd4ff" stopOpacity="0.6" />
-              <stop offset="100%" stopColor="#5cb3ff" stopOpacity="0" />
-            </radialGradient>
           </defs>
-
-          <path d={dotPath} className="wm__land" />
-          {!reduced && (
-            <g className="wm__sweep" aria-hidden="true">
-              <rect x={vb[0]} y={vb[1]} width={vb[2]} height={vb[3]} fill="url(#wm-beam)" mask="url(#wm-beam-fade)" />
-              <path d={dotPath} className="wm__land-lit" stroke="url(#wm-lit)" />
-            </g>
-          )}
 
           {/* soft light pools under every active location */}
           {routes.map((r) => (
@@ -420,13 +363,6 @@ export default function WorldMap() {
             <g key={`a-${r.name}`} className={`wm__route ${isOn(r) ? '' : 'is-dim'} ${isHot(r) ? 'is-hot' : ''}`}>
               <path d={r.d} className="wm__arc-glow" pathLength="1" style={{ '--d': `${r.i * 140}ms` }} />
               <path d={r.d} className="wm__arc" pathLength="1" style={{ '--d': `${r.i * 140}ms` }} />
-              {live && !reduced && isOn(r) && (
-                <circle r="3.2" className="wm__comet" opacity="0">
-                  {/* hidden until its first run, otherwise it waits at the SVG origin (top-left corner) */}
-                  <set attributeName="opacity" to="1" begin={`${1.4 + r.i * 0.14}s`} />
-                  <animateMotion dur={`${2.6 + (r.i % 4) * 0.45}s`} begin={`${1.4 + r.i * 0.14}s`} repeatCount="indefinite" path={r.d} keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines="0.45 0 0.55 1" />
-                </circle>
-              )}
             </g>
           ))}
 
@@ -479,24 +415,16 @@ export default function WorldMap() {
               onFocus={() => setHover(r.name)}
               onBlur={() => setHover(null)}
             >
-              <circle r="22" className="wm__flare" fill="url(#wm-flare)" />
               <circle r="13" className="wm__focus" />
               <circle r="8" className="wm__hit" />
-              <circle r="9" className="wm__ring" />
+              {reduced && <circle r="9" className="wm__ring" />}
               <circle r="4.2" className="wm__dot" />
-              {r.kind === 'office' && (
-                <text className="wm__brand" y="-14" textAnchor="middle" aria-hidden="true">
-                  TENARO
-                </text>
-              )}
             </g>
           ))}
 
           {/* head office */}
-          <g className="wm__hq" ref={hqRef} transform={`translate(${hq[0].toFixed(1)} ${hq[1].toFixed(1)})`}>
-            <circle r="34" className="wm__flare" fill="url(#wm-flare)" />
-            <circle r="10" className="wm__hq-ring" />
-            <circle r="10" className="wm__hq-ring wm__hq-ring--late" />
+          <g className="wm__hq" transform={`translate(${hq[0].toFixed(1)} ${hq[1].toFixed(1)})`}>
+            {reduced && <circle r="10" className="wm__hq-ring" />}
             <circle r="7.5" className="wm__hq-core" />
             <circle r="3" fill="#0a1f44" />
           </g>

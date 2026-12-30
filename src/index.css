@@ -1161,6 +1161,23 @@ button {
   height: auto;
   overflow: visible;
 }
+/* Still layers and the canvas of moving light, stacked: land, light, then routes and markers */
+.wm__stage > .wm__svg {
+  position: relative;
+}
+.wm__stage > .wm__svg--land,
+.wm__fx {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.wm__fx {
+  /* read by WorldMap.jsx for the TENARO name */
+  font-family: var(--font-head);
+  font-size: var(--fs-body);
+}
 .wm__land {
   fill: none;
   stroke: #2a4f8a;
@@ -1211,10 +1228,6 @@ button {
 .wm__route.is-hot .wm__arc-glow {
   opacity: 0.7;
 }
-.wm__comet {
-  fill: #fff;
-  filter: drop-shadow(0 0 4px #9bd4ff) drop-shadow(0 0 10px #5cb3ff);
-}
 .wm__marker {
   cursor: pointer;
   outline: none;
@@ -1242,10 +1255,7 @@ button {
   pointer-events: none;
   stroke: var(--sky-400);
   stroke-width: 1.5;
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: wm-ring 2.6s ease-out infinite;
-  animation-delay: var(--d, 0ms);
+  opacity: 0.4;
 }
 .wm__marker.is-hot .wm__dot,
 .wm__marker:focus-visible .wm__dot {
@@ -1277,32 +1287,7 @@ button {
   fill: rgba(92, 179, 255, 0.25);
   stroke: var(--sky-400);
   stroke-width: 1.5;
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: wm-hq 3s ease-out infinite;
-}
-.wm__hq-ring--late {
-  animation-delay: 1.5s;
-}
-@keyframes wm-ring {
-  0% {
-    transform: scale(0.5);
-    opacity: 0.9;
-  }
-  100% {
-    transform: scale(2.4);
-    opacity: 0;
-  }
-}
-@keyframes wm-hq {
-  0% {
-    transform: scale(0.6);
-    opacity: 0.9;
-  }
-  100% {
-    transform: scale(4.2);
-    opacity: 0;
-  }
+  opacity: 0.4;
 }
 .wm__label {
   position: absolute;
@@ -1602,12 +1587,6 @@ button {
   background: rgba(92, 179, 255, 0.14);
   color: var(--white);
 }
-.wm.is-reduced .wm__ring,
-.wm.is-reduced .wm__hq-ring {
-  animation: none;
-  opacity: 0.4;
-}
-
 /* Tenaro offices vs partner hubs: filled dot vs ring, on the map, in the lists and in the legend */
 .wm__marker--office .wm__dot {
   r: 5;
@@ -1640,54 +1619,6 @@ button {
   height: 8px;
   border-radius: 50%;
   background: var(--sky-400);
-}
-
-/* Light sweep (driven from WorldMap.jsx): beam + lit land dots, and a flare on each marker as it passes */
-.wm__sweep {
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.8s;
-}
-.wm.is-live .wm__sweep {
-  opacity: 1;
-}
-.wm__land-lit {
-  fill: none;
-  stroke-width: 3.1;
-  stroke-linecap: round;
-  transition: stroke-width 0.6s var(--ease);
-}
-.wm.is-zoomed .wm__land-lit {
-  stroke-width: 2.6;
-}
-.wm__flare {
-  pointer-events: none;
-  transform-box: fill-box;
-  transform-origin: center;
-  opacity: calc(var(--glow, 0) * 0.55);
-  transform: scale(calc(0.5 + var(--glow, 0) * 0.6));
-}
-.wm__marker--office .wm__flare,
-.wm__hq .wm__flare {
-  opacity: var(--glow, 0);
-  transform: scale(calc(0.5 + var(--glow, 0) * 0.9));
-}
-.wm__marker--office .wm__dot {
-  filter: drop-shadow(0 0 calc(var(--glow, 0) * 8px) #bfe3ff);
-}
-.wm__brand {
-  pointer-events: none;
-  fill: #fff;
-  font-family: var(--font-head);
-  font-size: var(--fs-body);
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  opacity: var(--glow, 0);
-  filter: drop-shadow(0 0 3px #1f6fd1) drop-shadow(0 0 8px #5cb3ff);
-}
-.wm.is-reduced .wm__flare,
-.wm.is-reduced .wm__brand {
-  display: none;
 }
 
 /* ---------- Export & logistics strip (Global Presence) ---------- */
@@ -3971,8 +3902,9 @@ ul.partner-grid {
   .wm__label--hq {
     transform: translate(-50%, -190%);
   }
+  /* Regional view: below the marker, because Dubai sits just above and to the left of it */
   .wm__label--hq.wm__label--flip {
-    transform: translate(-85%, -190%);
+    transform: translate(-85%, 90%);
   }
   .wm__land {
     stroke-width: 4;
@@ -4900,6 +4832,10 @@ html:lang(zh) :is(h1, h2, h3, h4) {
   /* Pins scale up around their tip (SVG transform origin is the pin point) */
   .gp-pin__shape {
     transform: scale(2.2);
+  }
+  /* Close neighbours lean apart; the tip stays on the exact location */
+  .gp-pin__head {
+    transform: rotate(var(--tilt, 0deg));
   }
 }
 @media (max-width: 560px) {

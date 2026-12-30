@@ -26,6 +26,8 @@ const MAP_Y = BOX.y0 + (BOX.y1 - BOX.y0 - MAP_H) / 2;
 const project = ([lon, lat]) => [BOX.x0 + ((lon + 180) / 360) * MAP_W, MAP_Y + ((LAT_TOP - lat) / LAT_SPAN) * MAP_H];
 
 const SLIDE_FROM = { left: ['-140%', '0'], right: ['140%', '0'], top: ['0', '-160%'], bottom: ['0', '160%'] };
+// On small screens these pins would cover each other, so they lean apart
+const COMPACT_TILT = { lon: '-28deg', fra: '28deg', jax: '48deg', tor: '-12deg' };
 const PIN_PATH = 'M0,0 C-7,-6 -11,-12 -11,-19 A11,11 0 1 1 11,-19 C11,-12 7,-6 0,0Z';
 
 function useMediaQuery(query) {
@@ -128,6 +130,23 @@ export default function OurGlobalPresence() {
     triggerRef.current = e.currentTarget;
     setOpenLoc(id);
   };
+  // Pins can sit closer together than a fingertip, so a click or tap opens the pin whose head is nearest to it
+  const openNearest = (id, e) => {
+    let best = id;
+    let trigger = e.currentTarget;
+    if (e.detail > 0) {
+      let bestDist = Infinity;
+      e.currentTarget.parentNode.querySelectorAll('.gp-pin').forEach((pin) => {
+        const box = pin.querySelector('.gp-hole').getBoundingClientRect();
+        const dist = Math.hypot(box.x + box.width / 2 - e.clientX, box.y + box.height / 2 - e.clientY);
+        if (dist >= bestDist) return;
+        bestDist = dist;
+        best = pin.dataset.loc;
+        trigger = pin;
+      });
+    }
+    open(best, { currentTarget: trigger });
+  };
   const pinKey = (id) => (e) => {
     if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
@@ -181,20 +200,23 @@ export default function OurGlobalPresence() {
               {pins.map((p, i) => (
                 <g
                   key={p.id}
+                  data-loc={p.id}
                   className="gp-pin"
                   transform={`translate(${p.xy[0].toFixed(1)} ${p.xy[1].toFixed(1)})`}
                   role="button"
                   tabIndex={0}
                   aria-label={t('globalPresence.pinLabel', { location: places[p.id] })}
-                  style={{ '--d': `${1.6 + i * 0.15}s` }}
-                  onClick={(e) => open(p.id, e)}
+                  style={{ '--d': `${1.6 + i * 0.15}s`, '--tilt': COMPACT_TILT[p.id] }}
+                  onClick={(e) => openNearest(p.id, e)}
                   onKeyDown={pinKey(p.id)}
                 >
                   <g className="gp-pin__shape">
                     <ellipse className="gp-ring" rx="9" ry="4" />
-                    <path className="gp-marker" d={PIN_PATH} />
-                    <circle className="gp-hole" cy="-19" r="4" />
-                    <circle className="gp-hit" cy="-12" r="22" />
+                    <g className="gp-pin__head">
+                      <path className="gp-marker" d={PIN_PATH} />
+                      <circle className="gp-hole" cy="-19" r="4" />
+                      <circle className="gp-hit" cy="-12" r="22" />
+                    </g>
                   </g>
                 </g>
               ))}
